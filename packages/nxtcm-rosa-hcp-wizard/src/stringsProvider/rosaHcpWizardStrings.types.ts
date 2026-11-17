@@ -184,6 +184,9 @@ export type RosaHcpWizardStrings = {
     backToReviewStep: string;
     exitWizard: string;
   };
+  createCluster: {
+    inProgressTitle: string;
+  };
   yamlEditor: {
     title: string;
     parseErrorTitle: string;
