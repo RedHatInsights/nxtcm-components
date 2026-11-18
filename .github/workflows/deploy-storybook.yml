@@ -31,6 +31,7 @@ jobs:
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       release-tag: ${{ steps.find.outputs.tag }}
       release-sha: ${{ steps.find.outputs.sha }}
@@ -64,6 +65,7 @@ jobs:
     name: 'Build root (/)'
     needs: resolve-release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -119,6 +121,7 @@ jobs:
     name: 'Build preview (/next/)'
     needs: resolve-release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -170,6 +173,7 @@ jobs:
     needs: [build-release, build-preview]
     if: github.repository == 'RedHatInsights/nxtcm-components'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
