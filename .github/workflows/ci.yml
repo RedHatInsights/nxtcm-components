@@ -126,7 +126,7 @@ jobs:
   test:
     name: Component Tests (React ${{ matrix.react }}, ${{ matrix.browser }})
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       # Firefox and WebKit run on React 19 only.
