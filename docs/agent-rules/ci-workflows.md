@@ -70,6 +70,13 @@ the component test job produces structured output consumed by downstream automat
 3. use `npm ci` (not `npm install`)
 4. upload artifacts with `retention-days` set (7 for reports, 30 for coverage)
 5. if job needs results from another job, use `needs:` and `download-artifact`
+6. set `timeout-minutes` on the job
+
+## job timeouts
+
+every job in every workflow file sets `timeout-minutes`. without it, GitHub waits up to 360 minutes before failing a hung job.
+
+pick the value from recent successful runs of that job, or of the closest existing job. use about twice the slowest run, rounded up to the next 5 minutes. use at least 10 minutes for a job that runs `npm ci` or only checks another job's result. a matrix job has one timeout, so size it for the slowest leg. write the measured runs and the chosen value in the pull request. raise the limit when a successful run gets close to it.
 
 ## environment variables
 
