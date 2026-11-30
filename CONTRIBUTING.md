@@ -133,6 +133,14 @@ if either step fails, the commit is blocked. see [docs/HUSKY_SETUP.md](docs/HUSK
 
 the `npm run test:*` commands above run Chromium only. to run the same CT/E2E specs on Firefox or WebKit, see [Browser coverage](#browser-coverage).
 
+### Documentation links
+
+With lychee 0.24.2 on your `PATH`, run `npm run check:links` from the repository root. CI installs the same version from its checksum-pinned release archive. [lychee releases](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2)
+
+- `npm run check:links -- --since origin/main` reproduces PR scope for committed changes. It checks local links and anchors across all Markdown, MDX and documentation HTML files, so renaming a heading also checks its incoming links. External checks cover changed documents and package sources, including static URL literals and the wizard’s resolved link catalog. Test fixtures and test application entry pages are outside the documentation inventory.
+- Manual and Monday runs check all external destinations. Broken links fail CI. The job summary lists each source and failure reason. Redirects include their hop statuses and final URL. Review temporary or sign-in redirects before changing a link. Full-run failures also go to Slack.
+- The checker uses GET with a 20-second request timeout and a maximum of eight redirect hops. Lychee retries transient transport errors up to twice. For HTTP 408, 429 and 5xx responses, the adapter retries failed destinations after one and two seconds. Host-specific settings, URL remaps, and example-host exclusions are documented in [lychee.toml](lychee.toml).
+
 ### Running specific tests
 
 ```bash
