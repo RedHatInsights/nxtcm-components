@@ -9,7 +9,7 @@ rules for modifying GitHub Actions workflows in this repo.
 | `ci.yml` | main CI — lint, type-check, unit test, CT, E2E, build, storybook, coverage contract | push to main, PRs |
 | `ct-triage-comment.yml` | posts classified failure comments on PRs | `workflow_run` (after CI completes) |
 | `deploy-storybook.yml` | deploys storybook to pages | push to main |
-| `check-links.yml` | validates external links in docs/code | scheduled + manual |
+| `check-links.yml` | validates documentation anchors and external links in docs/code | relevant PRs, scheduled + manual |
 
 ## action pinning (hard constraint)
 
@@ -94,7 +94,7 @@ workflows use least-privilege:
 ## workflow_run security boundary (mandatory)
 
 `ct-triage-comment.yml` is a privileged `workflow_run` job. treat everything produced by PR runs as untrusted.
-follow GitHub's `workflow_run` untrusted-content guidance as a hard boundary: [Secure use reference](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions).
+follow GitHub's `workflow_run` untrusted-content guidance as a hard boundary: [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions).
 
 - never checkout PR head code in this workflow
 - checkout only trusted default-branch helper files (`utils/ct-triage-comment.mjs` and `package.json`)
