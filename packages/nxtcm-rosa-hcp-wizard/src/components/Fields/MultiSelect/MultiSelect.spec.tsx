@@ -12,6 +12,7 @@ import type {
   MultiAriaDisabledSelectedHarness,
   MultiBadgeHarness,
   MultiGroupedHarness,
+  MultiKeyboardHarness,
   MultiLegacyToggleHarness,
   MultiLoadingHarness,
   MultiPlainHarness,
@@ -61,14 +62,18 @@ test.describe('MultiSelect', () => {
     await checkAccessibility({ component });
   });
 
-  test('toggles multiple options and updates value', async ({ mount, page }) => {
+  test('toggles multiple options and updates value', async ({
+    mount,
+    page,
+    expectFocusedAfterClick,
+  }) => {
     const component = await mount<typeof MultiPlainHarness>(
       'nxtcm-rosa-hcp-wizard/components/Fields/MultiSelect/MultiSelect/MultiPlainHarness'
     );
     const toggle = page.getByRole('button', { name: /^Zones / });
     await expect(toggle).toHaveAttribute('id', 'ct-multi-plain');
     await page.getByText('Zones', { exact: true }).click();
-    await expect(toggle).toBeFocused();
+    await expectFocusedAfterClick(toggle);
     await expect(toggle).toHaveAttribute('aria-haspopup', 'menu');
     const menu = page.getByRole('menu', { name: 'Zones', exact: true });
     await expect(menu).toBeVisible();
@@ -219,9 +224,9 @@ test.describe('MultiSelect', () => {
       'nxtcm-rosa-hcp-wizard/components/Fields/MultiSelect/MultiSelect/MultiLoadingHarness'
     );
     await page.getByRole('button', { name: /^loading/i }).click();
-    const listbox = page.locator('#ct-multi-loading-listbox');
-    await expect(listbox).toBeVisible();
-    await expect(listbox.getByText('Loading...')).toBeVisible();
+    const menu = page.getByRole('menu', { name: 'Loading list', exact: true });
+    await expect(menu).toBeVisible();
+    await expect(menu.getByText('Loading...')).toBeVisible();
     await checkMenuAccessibility(page);
   });
 
@@ -234,14 +239,14 @@ test.describe('MultiSelect', () => {
     );
     const toggle = page.getByRole('button', { name: /select the regions/i });
     await toggle.click();
-    const listbox = page.locator('#ct-multi-badge-listbox');
-    await expect(listbox).toBeVisible();
-    await listbox.getByText('us-east-1', { exact: true }).click();
-    await listbox.getByText('eu-west-1', { exact: true }).click();
+    const menu = page.getByRole('menu', { name: 'Regions', exact: true });
+    await expect(menu).toBeVisible();
+    await menu.getByText('us-east-1', { exact: true }).click();
+    await menu.getByText('eu-west-1', { exact: true }).click();
     await expect(toggle).toContainText('2');
     await expect(toggle).toHaveAccessibleName(/^Regions Select the regions 2\s*regions selected$/);
-    await listbox.getByText('us-east-1', { exact: true }).click();
-    await listbox.getByText('eu-west-1', { exact: true }).click();
+    await menu.getByText('us-east-1', { exact: true }).click();
+    await menu.getByText('eu-west-1', { exact: true }).click();
     await expect(toggle).toHaveAccessibleName('Regions Select the regions');
   });
 
@@ -252,12 +257,94 @@ test.describe('MultiSelect', () => {
     const toggle = page.getByRole('button', { name: /^Legacy toggle / });
     await expect(toggle).toHaveAccessibleName('Legacy toggle Select the legacy toggle');
     await toggle.click();
-    const listbox = page.locator('#ct-multi-legacy-listbox');
-    await expect(listbox).toBeVisible();
-    await listbox.getByText('solo', { exact: true }).click();
+    const menu = page.getByRole('menu', { name: 'Legacy toggle', exact: true });
+    await expect(menu).toBeVisible();
+    await menu.getByText('solo', { exact: true }).click();
     await expect(toggle).toHaveAccessibleName('Legacy toggle solo');
-    await listbox.getByText('pair-a', { exact: true }).click();
+    await menu.getByText('pair-a', { exact: true }).click();
     await expect(toggle).toHaveAccessibleName('Legacy toggle 2 selected');
     await expect(page.getByTestId('multi-legacy-val')).toHaveText('solo,pair-a');
+  });
+});
+
+test.describe('MultiSelect — keyboard and focus', () => {
+  const path =
+    'nxtcm-rosa-hcp-wizard/components/Fields/MultiSelect/MultiSelect/MultiKeyboardHarness';
+
+  for (const key of ['Enter', 'Space'] as const) {
+    test(`${key} opens the menu and keeps focus on the toggle`, async ({ mount, page }) => {
+      await mount<typeof MultiKeyboardHarness>(path);
+      const toggle = page.getByRole('button', { name: /^Zones/ });
+
+      await toggle.focus();
+      await page.keyboard.press(key);
+
+      await expect(page.getByRole('menu', { name: 'Zones', exact: true })).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(toggle).toBeFocused();
+    });
+  }
+
+  test('Tab from an open menu closes it without losing focus, and the next Tab moves on', async ({
+    mount,
+    page,
+    tabKey,
+  }) => {
+    await mount<typeof MultiKeyboardHarness>(path);
+    const toggle = page.getByRole('button', { name: /^Zones/ });
+    const menu = page.getByRole('menu', { name: 'Zones', exact: true });
+    await page.getByRole('button', { name: 'Before zones' }).focus();
+    await page.keyboard.press(tabKey);
+    await expect(toggle).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(menu).toBeVisible();
+
+    await page.keyboard.press(tabKey);
+    await expect(menu).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    await page.keyboard.press(tabKey);
+    await expect(page.getByRole('button', { name: 'After zones' })).toBeFocused();
+    await expect(page.getByTestId('multi-keyboard-val')).toHaveText('none');
+  });
+
+  test('a disabled multiselect is skipped by Tab in both directions', async ({
+    mount,
+    page,
+    tabKey,
+    shiftTabKey,
+  }) => {
+    await mount<typeof MultiKeyboardHarness>(path, { isDisabled: true });
+    const toggle = page.getByRole('button', { name: /^Zones/ });
+    const before = page.getByRole('button', { name: 'Before zones' });
+    const after = page.getByRole('button', { name: 'After zones' });
+    await expect(toggle).toBeDisabled();
+
+    await before.focus();
+    await page.keyboard.press(tabKey);
+    await expect(after).toBeFocused();
+    await page.keyboard.press(shiftTabKey);
+    await expect(before).toBeFocused();
+    await expect(toggle).not.toBeFocused();
+  });
+
+  test('a loading menu offers nothing to focus and Escape still returns focus to the toggle', async ({
+    mount,
+    page,
+  }) => {
+    await mount<typeof MultiKeyboardHarness>(path, { isLoading: true });
+    const toggle = page.getByRole('button', { name: /^Zones/ });
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    const menu = page.getByRole('menu', { name: 'Zones', exact: true });
+    await expect(menu.getByText('Loading...')).toBeVisible();
+
+    await page.keyboard.press('ArrowDown');
+    await expect(toggle).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(toggle).toBeFocused();
   });
 });

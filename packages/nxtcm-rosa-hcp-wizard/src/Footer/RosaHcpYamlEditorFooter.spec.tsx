@@ -158,7 +158,12 @@ test.describe('RosaHcpYamlEditorFooter', () => {
       });
     }
 
-    test('Tab and Shift+Tab keep focus inside the dialog', async ({ mount, page }) => {
+    test('Tab and Shift+Tab keep focus inside the dialog', async ({
+      mount,
+      page,
+      tabKey,
+      shiftTabKey,
+    }) => {
       const component = await mount<typeof YamlEditorFooterMount>(STORY);
       await component.getByRole('button', { name: s.discardChanges }).press('Enter');
 
@@ -169,11 +174,11 @@ test.describe('RosaHcpYamlEditorFooter', () => {
       await expect(close).toBeFocused();
 
       for (const next of [confirm, cancel, close]) {
-        await page.keyboard.press('Tab');
+        await page.keyboard.press(tabKey);
         await expect(next).toBeFocused();
       }
       for (const previous of [cancel, confirm, close]) {
-        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press(shiftTabKey);
         await expect(previous).toBeFocused();
       }
     });
@@ -251,6 +256,26 @@ test.describe('RosaHcpYamlEditorFooter', () => {
 
       await expect(component.getByTestId('onSubmit-count')).toHaveValue('0');
       await expect(createCluster).toBeFocused();
+    });
+
+    test('keeps focus on Create cluster, marked unavailable, while the submission is pending', async ({
+      mount,
+    }) => {
+      const component = await mount<typeof YamlEditorFooterMount>(STORY, {
+        yamlContent: 'kind: ROSAControlPlane',
+        onSubmit: true,
+        holdSubmit: true,
+      });
+      const createCluster = component.getByRole('button', { name: w.createCluster });
+
+      await createCluster.press('Enter');
+
+      await expect(component.getByTestId('onSubmit-count')).toHaveValue('1');
+      await expect(createCluster).toBeFocused();
+      await expect(createCluster).toHaveAttribute('aria-disabled', 'true');
+
+      await component.getByRole('button', { name: 'Finish submission', exact: true }).click();
+      await expect(createCluster).not.toHaveAttribute('aria-disabled', 'true');
     });
 
     test('Enter on Cancel cluster creation calls onCancel', async ({ mount }) => {

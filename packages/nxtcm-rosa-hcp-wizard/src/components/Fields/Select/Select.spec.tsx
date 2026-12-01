@@ -13,9 +13,11 @@ import {
   WIZ_SELECT_EXPLICIT_HELPER,
 } from '../../WizFields/WizSelect/WizSelect.story-data';
 import type {
+  AriaDisabledOptionHarness,
   DisabledTypeaheadHarness,
   GroupedLoadingTypeaheadHarness,
   GroupedTypeaheadHarness,
+  KeyboardPlainHarness,
   KeyboardTypeaheadHarness,
   LoadingTypeaheadHarness,
   PlainMenuHarness,
@@ -217,14 +219,18 @@ test.describe('Select', () => {
     await checkMenuAccessibility(page);
   });
 
-  test('selects an option from a plain menu and updates value', async ({ mount, page }) => {
+  test('selects an option from a plain menu and updates value', async ({
+    mount,
+    page,
+    expectFocusedAfterClick,
+  }) => {
     const component = await mount<typeof PlainMenuHarness>(
       'nxtcm-rosa-hcp-wizard/components/Fields/Select/Select/PlainMenuHarness'
     );
     const toggle = page.getByRole('button', { name: /^Region / });
     await expect(toggle).toHaveAttribute('id', 'ct-menu-plain');
     await page.getByText('Region', { exact: true }).click();
-    await expect(toggle).toBeFocused();
+    await expectFocusedAfterClick(toggle);
     await expect(page.getByRole('option', { name: 'eu-west-1' })).toBeVisible();
     await checkMenuAccessibility(page);
     await page.getByRole('option', { name: 'eu-west-1' }).click();
@@ -373,13 +379,13 @@ test.describe('Select', () => {
     await expect(combo).not.toHaveAttribute('aria-controls');
   });
 
-  test('Escape keeps input focus and Tab moves focus forward', async ({ mount, page }) => {
+  test('Escape keeps input focus and Tab moves focus forward', async ({ mount, page, tabKey }) => {
     await mount<typeof KeyboardTypeaheadHarness>(
       'nxtcm-rosa-hcp-wizard/components/Fields/Select/Select/KeyboardTypeaheadHarness'
     );
     const combo = page.getByRole('combobox', { name: 'Subnet' });
     await page.getByRole('button', { name: 'Before subnet' }).focus();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey);
     await expect(combo).toBeFocused();
 
     await page.keyboard.press('Enter');
@@ -394,7 +400,7 @@ test.describe('Select', () => {
     await page.keyboard.press('ArrowDown');
     await expectPopupReferences(page, combo);
     await checkMenuAccessibility(page);
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey);
     await expect(page.getByRole('button', { name: 'After subnet' })).toBeFocused();
     await expect(combo).not.toHaveAttribute('aria-controls');
   });
@@ -555,5 +561,137 @@ test.describe('Select', () => {
     );
     await page.getByRole('button', { name: 'Refresh' }).click();
     await expect(page.getByTestId('refresh-count')).toHaveText('1');
+  });
+
+  test('shows the description of an aria-disabled option', async ({ mount, page }) => {
+    await mount<typeof AriaDisabledOptionHarness>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/Select/Select/AriaDisabledOptionHarness'
+    );
+    await page.getByRole('button', { name: /Role/ }).click();
+
+    const option = page.getByRole('option', { name: /role-old/ });
+    await expect(option).toBeDisabled();
+    await expect(option).toContainText('Incompatible with this version.');
+    await checkMenuAccessibility(page);
+  });
+});
+
+test.describe('Select — plain menu keyboard', () => {
+  const path = 'nxtcm-rosa-hcp-wizard/components/Fields/Select/Select/KeyboardPlainHarness';
+
+  for (const key of ['Enter', 'Space'] as const) {
+    test(`${key} opens the menu and keeps focus on the toggle`, async ({ mount, page }) => {
+      await mount<typeof KeyboardPlainHarness>(path);
+      const toggle = page.getByRole('button', { name: /^Region / });
+
+      await toggle.focus();
+      await page.keyboard.press(key);
+
+      await expect(page.getByRole('option', { name: 'us-east-1' })).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(toggle).toBeFocused();
+    });
+  }
+
+  test('arrow keys skip disabled options, Enter selects, and focus returns to the toggle', async ({
+    mount,
+    page,
+  }) => {
+    await mount<typeof KeyboardPlainHarness>(path);
+    const toggle = page.getByRole('button', { name: /^Region / });
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('option', { name: 'us-east-1' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('option', { name: 'eu-west-1' })).toBeFocused();
+    await expect(page.getByRole('option', { name: 'Disabled region' })).toBeDisabled();
+
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('plain-keyboard-val')).toHaveText('eu-west-1');
+    await expect(page.getByRole('option', { name: 'eu-west-1' })).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test('Escape closes the menu without selecting and returns focus to the toggle', async ({
+    mount,
+    page,
+  }) => {
+    await mount<typeof KeyboardPlainHarness>(path);
+    const toggle = page.getByRole('button', { name: /^Region / });
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('option', { name: 'us-east-1' })).toBeFocused();
+
+    await page.keyboard.press('Escape');
+
+    await expect(page.getByRole('option', { name: 'us-east-1' })).toBeHidden();
+    await expect(page.getByTestId('plain-keyboard-val')).toHaveText('none');
+    await expect(toggle).toBeFocused();
+  });
+
+  test('Tab from an open menu closes it without losing focus, and the next Tab moves on', async ({
+    mount,
+    page,
+    tabKey,
+  }) => {
+    await mount<typeof KeyboardPlainHarness>(path);
+    const toggle = page.getByRole('button', { name: /^Region / });
+    await page.getByRole('button', { name: 'Before region' }).focus();
+    await page.keyboard.press(tabKey);
+    await expect(toggle).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('option', { name: 'us-east-1' })).toBeVisible();
+
+    await page.keyboard.press(tabKey);
+    await expect(page.getByRole('option', { name: 'us-east-1' })).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    await page.keyboard.press(tabKey);
+    await expect(page.getByRole('button', { name: 'After region' })).toBeFocused();
+    await expect(page.getByTestId('plain-keyboard-val')).toHaveText('none');
+  });
+
+  test('a disabled select is skipped by Tab in both directions', async ({
+    mount,
+    page,
+    tabKey,
+    shiftTabKey,
+  }) => {
+    await mount<typeof KeyboardPlainHarness>(path, { isDisabled: true });
+    const toggle = page.getByRole('button', { name: /^Region / });
+    const before = page.getByRole('button', { name: 'Before region' });
+    const after = page.getByRole('button', { name: 'After region' });
+    await expect(toggle).toBeDisabled();
+
+    await before.focus();
+    await page.keyboard.press(tabKey);
+    await expect(after).toBeFocused();
+    await page.keyboard.press(shiftTabKey);
+    await expect(before).toBeFocused();
+    await expect(toggle).not.toBeFocused();
+  });
+
+  test('a loading menu offers no focusable option and Escape still returns focus to the toggle', async ({
+    mount,
+    page,
+  }) => {
+    await mount<typeof KeyboardPlainHarness>(path, { isLoading: true });
+    const toggle = page.getByRole('button', { name: /^Region / });
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    const loadingOption = page.getByRole('option', { name: 'Loading...' });
+    await expect(loadingOption).toBeVisible();
+    await expect(loadingOption).toBeDisabled();
+
+    await page.keyboard.press('ArrowDown');
+    await expect(loadingOption).not.toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(loadingOption).toBeHidden();
+    await expect(toggle).toBeFocused();
   });
 });
