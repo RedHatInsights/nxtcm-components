@@ -31,7 +31,6 @@ async function requiredBox(
 test.describe('ROSAHCPWizardBody', () => {
   test('keeps an expanded drawer inside the step and scrolls its content without moving the wizard', async ({
     mount,
-    page,
   }) => {
     const component = await mount<typeof RosaHcpWizardBodyBoundedMount>(
       'nxtcm-rosa-hcp-wizard/ROSAHCPWizardBody/RosaHcpWizardBodyBoundedMount'
@@ -66,19 +65,18 @@ test.describe('ROSAHCPWizardBody', () => {
     const panelBefore = await requiredBox(dialog);
     expect(panelBefore.y + panelBefore.height).toBeLessThanOrEqual(nextBefore.y + 1);
 
-    await dialog.hover();
-    await page.mouse.wheel(0, -2000);
-    const closeAtTop = await requiredBox(
-      dialog.getByRole('button', { name: drawerStrings.closeButton, exact: true })
-    );
-    await page.mouse.wheel(0, 2000);
+    const intro = dialog.getByText(drawerStrings.introSts, { exact: true });
     const bottomClose = dialog.getByRole('button', {
       name: drawerStrings.closeButton,
       exact: true,
     });
+    await intro.scrollIntoViewIfNeeded();
+    const closeAtTopY = (await requiredBox(bottomClose)).y;
+
+    await bottomClose.scrollIntoViewIfNeeded();
     await expect
       .poll(async () => (await bottomClose.boundingBox())?.y ?? Infinity)
-      .toBeLessThan(closeAtTop.y);
+      .toBeLessThan(closeAtTopY);
     const fieldAfter = await requiredBox(field);
     const nextAfter = await requiredBox(next);
     expect(fieldAfter.y).toBeCloseTo(fieldBefore.y, 0);
