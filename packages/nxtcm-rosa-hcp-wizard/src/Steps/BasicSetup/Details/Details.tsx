@@ -114,12 +114,12 @@ export const Details = ({
   ]);
 
   return (
-    <Section label={d.sectionLabel}>
-      <DetailsStepDrawer
-        isDrawerExpanded={isDrawerExpanded}
-        setIsDrawerExpanded={setIsDrawerExpanded}
-        product={product}
-      >
+    <DetailsStepDrawer
+      isDrawerExpanded={isDrawerExpanded}
+      setIsDrawerExpanded={setIsDrawerExpanded}
+      product={product}
+    >
+      <Section label={d.sectionLabel}>
         <NestedFields>
           <FieldWrapper
             footer={
@@ -217,7 +217,7 @@ export const Details = ({
             />
           </FieldWrapper>
         </NestedFields>
-      </DetailsStepDrawer>
-    </Section>
+      </Section>
+    </DetailsStepDrawer>
   );
 };

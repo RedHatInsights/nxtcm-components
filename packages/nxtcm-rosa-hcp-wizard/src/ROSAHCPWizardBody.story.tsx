@@ -81,7 +81,18 @@ function RosaHcpWizardBodyMountComponent(props: RosaHcpWizardBodyMountProps = {}
   );
 }
 
-/** Lets tests report a Review submission error and clear it with Back. */
+/** Gives the wizard a bounded host height for drawer scrolling checks. */
+export function RosaHcpWizardBodyBoundedMount(
+  props: RosaHcpWizardBodyMountProps = {}
+): React.ReactElement {
+  return (
+    <div style={{ height: 480 }}>
+      <RosaHcpWizardBodyMountComponent {...props} />
+    </div>
+  );
+}
+
+/** Starts in submit error state and clears error when "Back to the wizard" is clicked. */
 export function RosaHcpWizardBodyErrorThenBackMount(props: RosaHcpWizardBodyMountProps = {}) {
   return <RosaHcpWizardBodyErrorTransitionMount {...props} />;
 }

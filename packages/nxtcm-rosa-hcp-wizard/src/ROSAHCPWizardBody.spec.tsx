@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 import { expect, type MountResult, test } from '@/playwright/ct-fixture';
 
@@ -18,7 +18,73 @@ const ERROR_MESSAGE = 'There has been an error creating the cluster';
 const rosaDocsBase = (version: string): string =>
   `https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/${version}/html`;
 
+async function requiredBox(
+  locator: Locator
+): Promise<{ x: number; y: number; width: number; height: number }> {
+  const box = await locator.boundingBox();
+  if (!box) {
+    throw new Error('Expected a visible layout box');
+  }
+  return box;
+}
+
 test.describe('ROSAHCPWizardBody', () => {
+  test('keeps an expanded drawer inside the step and scrolls its content without moving the wizard', async ({
+    mount,
+    page,
+  }) => {
+    const component = await mount<typeof RosaHcpWizardBodyBoundedMount>(
+      'nxtcm-rosa-hcp-wizard/ROSAHCPWizardBody/RosaHcpWizardBodyBoundedMount'
+    );
+    const field = component.getByRole('textbox', { name: /Cluster name/i });
+    const next = component.getByRole('button', { name: wizard.next, exact: true });
+    const drawerStrings = defaultRosaHcpWizardStrings.associateAwsDrawer;
+
+    await component
+      .getByRole('button', {
+        name: defaultRosaHcpWizardStrings.details.associateNewAccount,
+        exact: true,
+      })
+      .click();
+    const dialog = component.getByRole('dialog', { name: drawerStrings.panelTitle });
+    await expect(dialog).toBeVisible();
+
+    for (const title of [
+      drawerStrings.step1Title,
+      drawerStrings.step2Title,
+      drawerStrings.step3Title,
+    ]) {
+      await dialog.getByRole('button', { name: title, exact: true }).click();
+    }
+    await dialog.evaluate(async (element) => {
+      await new Promise(requestAnimationFrame);
+      await Promise.allSettled(element.getAnimations({ subtree: true }).map((a) => a.finished));
+    });
+
+    const fieldBefore = await requiredBox(field);
+    const nextBefore = await requiredBox(next);
+    const panelBefore = await requiredBox(dialog);
+    expect(panelBefore.y + panelBefore.height).toBeLessThanOrEqual(nextBefore.y + 1);
+
+    await dialog.hover();
+    await page.mouse.wheel(0, -2000);
+    const closeAtTop = await requiredBox(
+      dialog.getByRole('button', { name: drawerStrings.closeButton, exact: true })
+    );
+    await page.mouse.wheel(0, 2000);
+    const bottomClose = dialog.getByRole('button', {
+      name: drawerStrings.closeButton,
+      exact: true,
+    });
+    await expect
+      .poll(async () => (await bottomClose.boundingBox())?.y ?? Infinity)
+      .toBeLessThan(closeAtTop.y);
+    const fieldAfter = await requiredBox(field);
+    const nextAfter = await requiredBox(next);
+    expect(fieldAfter.y).toBeCloseTo(fieldBefore.y, 0);
+    expect(nextAfter.y).toBeCloseTo(nextBefore.y, 0);
+  });
+
   test('shows the wizard when onSubmitError is not set', async ({ mount }) => {
     const component = await mount<typeof RosaHcpWizardBodyMount>(
       'nxtcm-rosa-hcp-wizard/ROSAHCPWizardBody/RosaHcpWizardBodyMount'
