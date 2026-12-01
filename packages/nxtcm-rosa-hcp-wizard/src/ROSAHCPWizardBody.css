@@ -24,11 +24,6 @@
   overflow: hidden;
 }
 
-.rosa-hcp-wizard-details-drawer {
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
 /* Wizard shell adjustments when the YAML editor replaces the review step content. */
 .rosa-hcp-wizard--yaml-editor-open .pf-v6-c-wizard__nav,
 .rosa-hcp-wizard--yaml-editor-open .pf-v6-c-wizard__toggle {
