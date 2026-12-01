@@ -338,8 +338,15 @@ test.describe('ROSAHCPWizardBody', () => {
     test('shows Back to the wizard when onBackToReviewStep is provided', async ({ mount }) => {
       const component = await mount<typeof RosaHcpWizardBodyMount>(
         'nxtcm-rosa-hcp-wizard/ROSAHCPWizardBody/RosaHcpWizardBodyMount',
-        { onSubmitError: ERROR_MESSAGE, onBackToReviewStep: true }
+        {
+          onSubmitError: ERROR_MESSAGE,
+          onBackToReviewStep: true,
+          deferSubmitError: true,
+          enableAllWizardNavSteps: true,
+        }
       );
+      await component.getByRole('button', { name: wizard.stepLabels.review }).click();
+      await component.getByRole('button', { name: 'Simulate submission error' }).click();
 
       await expect(
         component.getByRole('button', { name: submitErrorStrings.backToReviewStep })
