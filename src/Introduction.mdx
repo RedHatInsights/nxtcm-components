@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# nxtcm-components
+
+Shared React component libraries for **Red Hat Advanced Cluster Management (ACM)** and **OpenShift Cluster Manager (OCM)** console UIs.
+
+This Storybook documents two packages:
+
+---
+
+## 📦 `@redhat-cloud-services/nxtcm-dashboard`
+
+PatternFly dashboard widget components for ACM and OCM console home views.
+
+Exported components include:
+
+- **Dashboard** — full dashboard layout
+- **TotalClusters** / **ClusterProviders** — cluster count and provider breakdown
+- **ClustersWithIssues** — clusters needing attention
+- **UpdateStatus** — cluster update state overview
+- **UpgradeRisks** — upgrade risk assessment
+- **ClusterRecommendations** — actionable cluster recommendations
+- **AdvisorCategories** / **AdvisorSeverity** — Insights advisor breakdowns
+- **CVECard** — security vulnerability summary
+- **CostManagement** — cost overview
+- **ResourceUtilization** — CPU, memory, and storage usage
+- **Subscriptions** — subscription status
+- **StorageCard** — storage overview
+- **Telemetry** — telemetry opt-in status
+- **NotificationsPanel** — recent notifications
+- **ExpiredTrials** — expired trial alerts
+
+Browse these under **Components / Dashboard** in the sidebar.
+
+---
+
+## 📦 `@redhat-cloud-services/nxtcm-rosa-hcp-wizard`
+
+PatternFly wizard component for ROSA HCP cluster creation in ACM and OCM.
+
+This package exports the **RosaHCPWizard** — a multi-step wizard that guides users
+through creating a Red Hat OpenShift Service on AWS (ROSA) with Hosted Control Planes (HCP) cluster.
+
+Browse it under **Wizards** in the sidebar.
+
+---
+
+## Getting started
+
+```bash
+# Install dependencies
+npm ci
+
+# Start Storybook locally (includes internal stories)
+npm run storybook
+```
+
+Use the **theme switcher** in the toolbar to preview components in light, dark, felt light, and felt dark themes.
