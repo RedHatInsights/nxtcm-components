@@ -216,7 +216,8 @@ npm run test:e2e:container          # all E2E tests, including screenshots
 
 The runner prefers Docker and falls back to Podman. Set `CONTAINER_ENGINE=podman` or
 `CONTAINER_ENGINE=docker` to select one explicitly. On ARM hosts it runs the amd64 image
-through the container runtime's emulation support.
+through the container runtime's emulation support; on Apple Silicon this must be Rosetta
+(see [Apple Silicon (macOS)](#apple-silicon-macos)).
 
 Dependencies are installed inside the image; host `node_modules` is not used or changed.
 Baselines remain in the spec's `*-snapshots/` directory, using `-e2e-chromium.png` names without
@@ -242,6 +243,32 @@ PLAYWRIGHT_BROWSER=firefox npm run test:e2e:container
 The image pins Node and Playwright in `playwright/visual.Dockerfile`. When upgrading
 Playwright, update its image version to match `package-lock.json` and regenerate the
 baselines in the new image. No extra browser installation is needed inside the container.
+
+#### Apple Silicon (macOS)
+
+The amd64 image must run under **Rosetta**. Under plain QEMU emulation Chromium crashes
+at launch (`qemu: uncaught target signal 5`, `GPU process isn't usable`) and every test
+fails with `browser.newContext: Target page, context or browser has been closed`.
+
+- **Docker Desktop:** enable _Settings → General → Use Rosetta for x86_64/amd64 emulation_.
+- **Podman:** the default `libkrun` machine does not support Rosetta. Use `applehv`:
+
+  ```toml
+  # ~/.config/containers/containers.conf
+  [machine]
+  provider = "applehv"
+  rosetta = true
+  ```
+
+  ```bash
+  podman machine init --cpus 6 --memory 8192 visual-rosetta
+  podman machine start visual-rosetta
+  podman machine inspect visual-rosetta | grep Rosetta   # expect "Rosetta": true
+  podman system connection default visual-rosetta        # if the runner can't find an engine
+  ```
+
+  Rosetta is only attached when a machine is created, so recreate existing machines.
+  Use the rootless connection, not `*-root`.
 
 ### Mutation testing (Stryker)
 
