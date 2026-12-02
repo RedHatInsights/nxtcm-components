@@ -80,9 +80,12 @@ test.describe('ROSAHCPWizardBody', () => {
       await expect(loadingView.getByRole('progressbar')).toBeVisible();
       await expect(wizardView).toBeAttached();
       expect(await wizardElement?.evaluate((element) => element.isConnected)).toBe(true);
-      await expect(component.getByRole('navigation', { name: wizard.createCluster })).toHaveCount(
-        0
-      );
+      const wizardNav = component.getByRole('navigation', {
+        name: 'Wizard steps',
+        includeHidden: true,
+      });
+      await expect(wizardNav).toHaveCount(1);
+      await expect(wizardNav).toBeHidden();
       await expect(component.getByRole('button', { name: wizard.createCluster })).toHaveCount(0);
       await expect(component.getByTestId('submitted-yaml')).not.toHaveValue('');
       await checkAccessibility({ component });

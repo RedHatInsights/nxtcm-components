@@ -4,7 +4,7 @@ import {
 } from '@patternfly/react-core/dist/dynamic/components/EmptyState';
 import { Spinner } from '@patternfly/react-core/dist/dynamic/components/Spinner';
 
-import { useRosaHcpWizardStrings } from './stringsProvider/RosaHcpWizardStringsContext';
+import { useRosaHcpWizardStrings } from '../stringsProvider/RosaHcpWizardStringsContext';
 
 type RosaWizardSubmittingStateProps = {
   createClusterTitleId: string;
@@ -20,7 +20,7 @@ export const RosaWizardSubmittingState = (props: RosaWizardSubmittingStateProps)
       headingLevel="h2"
     >
       <EmptyStateBody>
-        <Spinner />
+        <Spinner aria-label={str.createCluster.inProgressTitle} />
       </EmptyStateBody>
     </EmptyState>
   );

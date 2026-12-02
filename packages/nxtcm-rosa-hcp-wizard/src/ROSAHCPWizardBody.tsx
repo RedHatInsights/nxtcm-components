@@ -13,13 +13,13 @@ import { Spinner } from '@patternfly/react-core/dist/dynamic/components/Spinner'
 import { Wizard, WizardStep } from '@patternfly/react-core/dist/dynamic/components/Wizard';
 import { useFormContext, useWatch } from 'react-hook-form';
 
+import { RosaWizardSubmittingState } from './components/RosaWizardSubmittingState';
 import { FIELD_NAME, STEP_IDS } from './constants';
 import { useWizardFieldMetaChangeEffects } from './fieldMetaChangeEffects/useWizardFieldMetaChangeEffects';
 import { createRosaHcpWizardFooter } from './Footer/RosaHcpWizardFooter';
 import { RosaHcpYamlEditorFooter } from './Footer/RosaHcpYamlEditorFooter';
 import { useRosaHcpWizardSubmit } from './Footer/useRosaHcpWizardSubmit';
 import { RosaWizardSubmitError } from './RosaWizardSubmitError';
-import { RosaWizardSubmittingState } from './RosaWizardSubmittingState';
 import { ClusterWideProxy } from './Steps/BasicSetup/ClusterWideProxy/ClusterWideProxy';
 import { Details } from './Steps/BasicSetup/Details/Details';
 import { MachinePools } from './Steps/BasicSetup/MachinePools/MachinePools';
@@ -197,7 +197,6 @@ export const ROSAHCPWizardBody = (props: RosaHCPWizardProps) => {
             tabIndex={-1}
             role="status"
             aria-labelledby={createClusterTitleId}
-            aria-label={wizard.createCluster}
           >
             <RosaWizardSubmittingState createClusterTitleId={createClusterTitleId} />
           </section>
