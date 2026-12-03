@@ -76,7 +76,7 @@ export default [
       // jsx-a11y checks DOM elements. Map a component only when it always
       // renders one host element or one control. Skip components whose
       // element changes (AlertActionLink, Button, Flex, PageSection, Divider) and composite
-      // widgets (Alert, Drawer, Select, Pagination, FormGroup). FormGroupLabelHelp
+      // widgets (Alert, Drawer, Select, SelectList, SelectGroup, Pagination, FormGroup). FormGroupLabelHelp
       // keeps its button role inside PatternFly. Radio and PfRadio render
       // input type="radio", which this map cannot record.
       'jsx-a11y': {
@@ -113,8 +113,6 @@ export default [
           PfCheckbox: 'input',
           PfTextInput: 'input',
           SecurityGroupsRefreshButton: 'button',
-          SelectGroup: 'section',
-          SelectList: 'ul',
           Skeleton: 'div',
           Spinner: 'svg',
           Tbody: 'tbody',
