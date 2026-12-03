@@ -7,6 +7,7 @@ import {
   DrawerActions,
   DrawerCloseButton,
   DrawerContent,
+  DrawerContentBody,
   DrawerHead,
   DrawerPanelBody,
   DrawerPanelContent,
@@ -45,7 +46,11 @@ export const DetailsStepDrawer = (props: StepDrawerProps): React.ReactElement =>
   };
 
   return (
-    <Drawer isExpanded={isDrawerExpanded} onKeyDown={onEscape}>
+    <Drawer
+      className="rosa-hcp-wizard-details-drawer"
+      isExpanded={isDrawerExpanded}
+      onKeyDown={onEscape}
+    >
       <DrawerContent
         panelContent={
           <DrawerPanelContent
@@ -109,7 +114,7 @@ export const DetailsStepDrawer = (props: StepDrawerProps): React.ReactElement =>
           </DrawerPanelContent>
         }
       >
-        {props.children}
+        <DrawerContentBody hasPadding>{props.children}</DrawerContentBody>
       </DrawerContent>
     </Drawer>
   );

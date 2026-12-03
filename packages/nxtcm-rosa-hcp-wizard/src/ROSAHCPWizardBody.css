@@ -11,6 +11,27 @@
   min-height: 0;
 }
 
+/* WizardBody's inner wrapper has no sizing prop; bound Details so its drawer scrolls above the footer. */
+.rosa-hcp-wizard .rosa-hcp-wizard-details-main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rosa-hcp-wizard-details-main > .pf-v6-c-wizard__main-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Match the wizard body's original spacing while the drawer owns Details scrolling. */
+.rosa-hcp-wizard .rosa-hcp-wizard-details-drawer {
+  --pf-v6-c-drawer__body--m-padding--PaddingBlockStart: var(--pf-t--global--spacer--lg);
+  --pf-v6-c-drawer__body--m-padding--PaddingInlineEnd: var(--pf-t--global--spacer--lg);
+  --pf-v6-c-drawer__body--m-padding--PaddingBlockEnd: var(--pf-t--global--spacer--lg);
+  --pf-v6-c-drawer__body--m-padding--PaddingInlineStart: var(--pf-t--global--spacer--lg);
+}
+
 /* Wizard shell adjustments when the YAML editor replaces the review step content. */
 .rosa-hcp-wizard--yaml-editor-open .pf-v6-c-wizard__nav,
 .rosa-hcp-wizard--yaml-editor-open .pf-v6-c-wizard__toggle {
