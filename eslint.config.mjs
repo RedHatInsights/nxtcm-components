@@ -76,7 +76,8 @@ export default [
       // jsx-a11y checks DOM elements. Map a component only when it always
       // renders one host element or one control. Skip components whose
       // element changes (AlertActionLink, Button, Flex, PageSection, Divider) and composite
-      // widgets (Alert, Drawer, Select, Pagination, FormGroup).
+      // widgets (Alert, Drawer, Select, Pagination, FormGroup). FormGroupLabelHelp
+      // keeps its button role inside PatternFly.
       'jsx-a11y': {
         components: {
           ActionList: 'div',
@@ -97,7 +98,6 @@ export default [
           EmptyStateBody: 'div',
           EmptyStateFooter: 'div',
           Form: 'form',
-          FormGroupLabelHelp: 'span',
           FormHelperText: 'div',
           FormSection: 'section',
           Icon: 'span',
