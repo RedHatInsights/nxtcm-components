@@ -112,18 +112,35 @@ async function checkExternal(urls) {
   return results;
 }
 
-function redirectDescription(chain, url) {
-  let fragment = new URL(url).hash;
-  const hops = chain.map(({ url: location, code }) => {
-    const target = new URL(location);
-    if (location.includes('#')) fragment = target.hash;
-    else target.hash = fragment;
-    return `${code} → ${target.href}`;
-  });
+async function describeRedirects(chain, url, verifyFragment) {
+  let current = new URL(url);
+  const hops = [];
+  for (const hop of chain) {
+    let target = new URL(hop.url);
+    if (verifyFragment) {
+      const response = await fetch(current, {
+        redirect: 'manual',
+        headers: {
+          'User-Agent': current.hostname === 'docs.redhat.com' ? 'curl/8.7.1' : 'lychee/0.24.2',
+        },
+        signal: AbortSignal.timeout(20_000),
+      });
+      await response.body?.cancel();
+      const location = response.headers.get('location');
+      if (location === null || response.status !== hop.code)
+        throw new Error(`Redirect from ${current.href} changed during fragment check`);
+      target = new URL(location, current);
+      if (target.href.split('#')[0] !== hop.url.split('#')[0])
+        throw new Error(`Redirect destination from ${current.href} changed during fragment check`);
+    }
+    if (!target.href.includes('#')) target.hash = current.hash;
+    hops.push(`${hop.code} → ${target.href}`);
+    current = target;
+  }
   const kind = chain.every(({ code }) => code === 301 || code === 308)
     ? 'permanent'
     : 'includes a temporary redirect';
-  return `${kind}: ${hops.join(' → ')}`;
+  return { description: `${kind}: ${hops.join(' → ')}`, destination: current.href };
 }
 
 function displayUrl(url) {
@@ -160,7 +177,8 @@ async function main() {
     if (status.code === 404) notFound.add(url);
   }
 
-  const local = check(['--offline', '--root-dir', process.cwd(), '--', ...docs]);
+  const docPaths = docs.map((file) => file.replace(/[[\]*?]/g, '[$&]'));
+  const local = check(['--offline', '--root-dir', process.cwd(), '--', ...docPaths]);
   for (const row of entries(local.report.error_map))
     issue(`${row.file}:${row.span?.line ?? 1}`, row.url, row.status);
   // Offline mode parses Markdown/HTML once, retaining the location of every external link.
@@ -185,10 +203,26 @@ async function main() {
     for (const url of references.keys()) urls.add(url.split('#')[0]);
     const results = await checkExternal(urls);
     for (const [url, locations] of references) {
-      const row = results.get(url);
+      let row = results.get(url);
       const source = [...locations].join(', ');
       const chain = row.redirects ?? results.get(url.split('#')[0])?.redirects;
-      const hops = chain?.redirects.length ? redirectDescription(chain.redirects, url) : '';
+      let hops = '';
+      if (chain?.redirects.length) {
+        const verifyFragment = row.state === 'broken' && row.status.text === 'Cannot find fragment';
+        let redirect;
+        try {
+          redirect = await describeRedirects(chain.redirects, url, verifyFragment);
+        } catch (error) {
+          issue(source, url, row.status, `Could not verify redirect: ${error.message}`);
+          continue;
+        }
+        hops = redirect.description;
+        if (verifyFragment && new URL(redirect.destination).hash !== new URL(url).hash) {
+          row =
+            results.get(redirect.destination) ??
+            (await checkExternal([redirect.destination])).get(redirect.destination);
+        }
+      }
       if (row.state === 'broken') {
         issue(source, url, row.status, hops);
       } else if (row.state === 'excluded') {

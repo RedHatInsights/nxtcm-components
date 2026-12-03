@@ -3,10 +3,10 @@ name: Check documentation links
 on:
   pull_request:
     paths:
-      - '**/*.md'
-      - '**/*.mdx'
-      - '**/*.htm'
-      - '**/*.html'
+      - '**/*.[mM][dD]'
+      - '**/*.[mM][dD][xX]'
+      - '**/*.[hH][tT][mM]'
+      - '**/*.[hH][tT][mM][lL]'
       - 'packages/*/src/**/*.[jt]s'
       - 'packages/*/src/**/*.[jt]sx'
       - 'packages/*/src/**/*.[cm][jt]s'

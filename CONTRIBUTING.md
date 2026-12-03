@@ -135,7 +135,7 @@ the `npm run test:*` commands above run Chromium only. to run the same CT/E2E sp
 
 ### Documentation links
 
-With lychee 0.24.2 on your `PATH`, run `npm run check:links` from the repository root. CI installs the same version from its checksum-pinned release archive. [lychee releases](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2)
+Download the archive for your operating system and architecture from the [lychee 0.24.2 release](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2). Extract it and add the directory containing the `lychee` executable to your `PATH`. Check that `lychee --version` prints `lychee 0.24.2`, then run `npm run check:links` from the repository root. CI installs the same version from its checksum-pinned release archive.
 
 - `npm run check:links -- --since origin/main` reproduces PR scope for committed changes. It checks local links and anchors across all Markdown, MDX and documentation HTML files, so renaming a heading also checks its incoming links. External checks cover changed documents and package sources, including static URL literals and the wizard’s resolved link catalog. Test fixtures and test application entry pages are outside the documentation inventory.
 - Manual and Monday runs check all external destinations. Broken links fail CI. The job summary lists each source and failure reason. Redirects include their hop statuses and final URL. Review temporary or sign-in redirects before changing a link. Full-run failures also go to Slack.

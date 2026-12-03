@@ -94,7 +94,7 @@ workflows use least-privilege:
 ## workflow_run security boundary (mandatory)
 
 `ct-triage-comment.yml` is a privileged `workflow_run` job. treat everything produced by PR runs as untrusted.
-follow GitHub's `workflow_run` untrusted-content guidance as a hard boundary: [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions).
+follow GitHub's `workflow_run` untrusted-content guidance as a hard boundary: [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout).
 
 - never checkout PR head code in this workflow
 - checkout only trusted default-branch helper files (`utils/ct-triage-comment.mjs` and `package.json`)
