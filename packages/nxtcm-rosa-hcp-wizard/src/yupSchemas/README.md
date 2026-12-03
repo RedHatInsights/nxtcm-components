@@ -53,7 +53,7 @@ Nested fields (e.g. `machine_pools_subnets.0.machine_pool_subnet`) may also decl
 
 ### Presentation (form UI)
 
-Resolved by `Wiz*` fields through [`useWizFieldPresentation`](../components/WizFields/wizFieldPresentation.ts) and [`getYupFieldPresentationMeta`](../../../../src/utilities/yupFieldPresentationMeta.ts). Explicit props on a `Wiz*` component always win over meta.
+Resolved by `Wiz*` fields through [`useWizFieldPresentation`](../components/WizFields/wizFieldPresentation.ts) and [`getYupFieldPresentationMeta`](../utilities/yupFieldPresentationMeta.ts). Explicit props on a `Wiz*` component always win over meta.
 
 | Option | Type | Purpose |
 |--------|------|---------|
