@@ -53,9 +53,14 @@ custom KMS and etcd required-field errors, manual updates, and the open update-d
 dropdown. Autoscaling, advanced machine pool, CIDR errors, and custom encryption
 screenshots capture the entire step form, including fields below the viewport.
 
+The Details validation screenshot dismisses the account selector's transient tooltip
+with a hover/mouse-leave interaction while keeping focus on the first invalid field.
+Keep this state deterministic across React versions; do not capture the tooltip mid-transition.
+
 Viewport screenshots capture the top of the desktop viewport (1280 × 720), with
 the surrounding wizard layout; content below a scroll boundary is not included.
-Tests wait for the intended state and fonts, reset scroll positions, and use the
+Tests wait for the intended state and fonts, reset both scroll axes (including the
+Details drawer after focus/hover interactions), and use the
 shared animation, caret, and comparison settings from `playwright.config.ts`.
 The Roles step uses a fixed custom operator-role prefix entered through the UI,
 so its CLI command and the Review summary remain identical across runs.
@@ -64,16 +69,31 @@ so its CLI command and the Review summary remain identical across runs.
 npm run test:visual                          # compare committed baselines
 npm run test:visual:update                   # regenerate intentional changes
 npm run test:visual -- --reporter=list,html   # generate a report for inspection
+PLAYWRIGHT_BROWSER=firefox npm run test:visual
+PLAYWRIGHT_BROWSER=webkit npm run test:visual
+PLAYWRIGHT_BROWSER=firefox npm run test:visual:update
+PLAYWRIGHT_BROWSER=firefox npm run test:visual   # verify updated Firefox baselines
+PLAYWRIGHT_BROWSER=webkit npm run test:visual:update
+PLAYWRIGHT_BROWSER=webkit npm run test:visual    # verify updated WebKit baselines
 PLAYWRIGHT_REACT_VERSION=18 npm run test:e2e:container
 PLAYWRIGHT_REACT_VERSION=19 npm run test:e2e:container
 ```
 
 Generate baselines only in the pinned container. Inspect every added or changed PNG
 under `playwright/e2e/rosa-wizard-visual.spec.ts-snapshots/` before committing, then
-run `npm run test:visual` again without updates. Investigate unexpected differences
+run `npm run test:visual` again without updates, keeping the same `PLAYWRIGHT_BROWSER`
+assignment used for the update (omit it only for Chromium). Investigate unexpected differences
 using the HTML report and actual/expected/diff images; do not regenerate baselines
-just to clear a failure. CI compares the same baselines with React 18 and React 19
-and never updates them.
+just to clear a failure. Each browser has 17 baselines, named with its project suffix
+(`-e2e-chromium.png`, `-e2e-firefox.png`, or `-e2e-webkit.png`). CI compares Chromium
+with React 18 and React 19, and Firefox and WebKit with React 19; it never updates
+baselines. Native runs continue to exclude visual specs for every browser.
+
+CI uploads `playwright-report-react-<version>-<browser>` artifacts even on failure,
+retained for seven days. Download them from the workflow run's Artifacts section:
+`playwright-report/` contains the HTML report and `test-results/` contains JSON results
+and the raw expected/actual/diff PNGs. The required E2E summary fails if any matrix
+leg fails, including a screenshot comparison.
 
 ## selector audit (static review)
 
