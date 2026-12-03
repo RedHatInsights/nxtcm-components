@@ -75,14 +75,13 @@ export default [
       },
       // jsx-a11y checks DOM elements. Map a component only when it always
       // renders one host element or one control. Skip components whose
-      // element changes (Button, Flex, PageSection, Divider) and composite
+      // element changes (AlertActionLink, Button, Flex, PageSection, Divider) and composite
       // widgets (Alert, Drawer, Select, Pagination, FormGroup).
       'jsx-a11y': {
         components: {
           ActionList: 'div',
           ActionListGroup: 'div',
           ActionListItem: 'div',
-          AlertActionLink: 'button',
           AssociateNewAccountLink: 'button',
           Badge: 'span',
           DescriptionList: 'dl',
