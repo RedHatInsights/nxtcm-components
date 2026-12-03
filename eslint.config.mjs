@@ -77,7 +77,8 @@ export default [
       // renders one host element or one control. Skip components whose
       // element changes (AlertActionLink, Button, Flex, PageSection, Divider) and composite
       // widgets (Alert, Drawer, Select, Pagination, FormGroup). FormGroupLabelHelp
-      // keeps its button role inside PatternFly.
+      // keeps its button role inside PatternFly. Radio and PfRadio render
+      // input type="radio", which this map cannot record.
       'jsx-a11y': {
         components: {
           ActionList: 'div',
@@ -110,9 +111,7 @@ export default [
           PanelMain: 'div',
           PanelMainBody: 'div',
           PfCheckbox: 'input',
-          PfRadio: 'input',
           PfTextInput: 'input',
-          Radio: 'input',
           SecurityGroupsRefreshButton: 'button',
           SelectGroup: 'section',
           SelectList: 'ul',
