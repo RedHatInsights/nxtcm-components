@@ -3,6 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, type MountResult, test } from '@/playwright/ct-fixture';
 
 import type {
+  RosaHcpWizardBodyBoundedMount,
   RosaHcpWizardBodyErrorTransitionMount,
   RosaHcpWizardBodyMount,
   RosaHcpWizardBodyPendingSubmissionMount,
