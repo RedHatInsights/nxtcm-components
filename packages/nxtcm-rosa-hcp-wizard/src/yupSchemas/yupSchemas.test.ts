@@ -1,6 +1,35 @@
+import { vi } from 'vitest';
 import * as yup from 'yup';
 
-jest.mock('cidr-tools', () => ({
+import {
+  AWS_MACHINE_CIDR_MAX_MULTI_AZ,
+  AWS_MACHINE_CIDR_MAX_SINGLE_AZ,
+  AWS_MACHINE_CIDR_MIN,
+  HOST_PREFIX_MAX,
+  HOST_PREFIX_MIN,
+  IMDS,
+  MAX_CA_SIZE_BYTES,
+  MAX_CUSTOM_OPERATOR_ROLES_PREFIX_LENGTH,
+  POD_CIDR_MAX,
+  SERVICE_CIDR_MAX,
+} from '../constants';
+import { defaultRosaHcpWizardValidatorStrings } from '../stringsProvider/rosaHcpWizardStrings.defaults';
+import {
+  ClusterEncryptionKeys,
+  ClusterNetwork,
+  ClusterUpgrade,
+  ROSAHCPCluster,
+  Subnet,
+} from '../types';
+import { coerceAbsentRequiredFieldValues } from '../utilities/clusterValidationResolver';
+import {
+  clusterValidationSchema,
+  getClusterValidationSchemaDefaultValues,
+  wizardFieldMetaByPath,
+} from './index';
+import type { ValidationSchemaContext } from './types';
+
+vi.mock('cidr-tools', () => ({
   overlapCidr: (a: string, b: string): boolean => {
     const parse = (cidr: string): [number, number, number] => {
       const [ip, mask] = cidr.split('/');
@@ -31,46 +60,20 @@ jest.mock('cidr-tools', () => ({
   },
 }));
 
-jest.mock('ip-cidr', () => {
-  return class IPCIDR {
-    private ip: string;
-    constructor(cidr: string) {
-      this.ip = cidr.split('/')[0];
-    }
-    start(): { toString(): string } {
-      const { ip } = this;
-      return { toString: () => ip };
-    }
+vi.mock('ip-cidr', () => {
+  return {
+    default: class IPCIDR {
+      private ip: string;
+      constructor(cidr: string) {
+        this.ip = cidr.split('/')[0];
+      }
+      start(): { toString(): string } {
+        const { ip } = this;
+        return { toString: () => ip };
+      }
+    },
   };
 });
-
-import {
-  AWS_MACHINE_CIDR_MAX_MULTI_AZ,
-  AWS_MACHINE_CIDR_MAX_SINGLE_AZ,
-  AWS_MACHINE_CIDR_MIN,
-  HOST_PREFIX_MAX,
-  HOST_PREFIX_MIN,
-  IMDS,
-  MAX_CA_SIZE_BYTES,
-  MAX_CUSTOM_OPERATOR_ROLES_PREFIX_LENGTH,
-  POD_CIDR_MAX,
-  SERVICE_CIDR_MAX,
-} from '../constants';
-import { defaultRosaHcpWizardValidatorStrings } from '../stringsProvider/rosaHcpWizardStrings.defaults';
-import {
-  ClusterEncryptionKeys,
-  ClusterNetwork,
-  ClusterUpgrade,
-  ROSAHCPCluster,
-  Subnet,
-} from '../types';
-import { coerceAbsentRequiredFieldValues } from '../utilities/clusterValidationResolver';
-import {
-  clusterValidationSchema,
-  getClusterValidationSchemaDefaultValues,
-  wizardFieldMetaByPath,
-} from './index';
-import type { ValidationSchemaContext } from './types';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -1474,7 +1477,7 @@ BnRlc3RjYTBcMA0GCSqGSIb3DQEBAQUAAwIAATANBgkqhkiG9w0BAQsFAAMCAQA=
           }),
           { abortEarly: false, context }
         );
-        fail('Expected validation to throw');
+        throw new Error('Expected validation to throw');
       } catch (err) {
         expect(err).toBeInstanceOf(yup.ValidationError);
         const validationError = err as yup.ValidationError;

@@ -34,7 +34,7 @@ Components in this repo follow these principles:
 1. **Shared foundation**: built on PatternFly components, tokens, and layouts to stay consistent with ACM and OCM.
 2. **Flexible but opinionated**: generic enough for both ACM and OCM, but specific enough to provide value beyond raw PatternFly components.
 3. **Host-owned data**: components never make HTTP calls; consuming apps fetch data and pass it in through props.
-4. **Tested and documented**: components are covered by Playwright component tests (plus Jest where logic warrants it) and public components have Storybook stories.
+4. **Tested and documented**: components are covered by Playwright component tests (plus Vitest where logic warrants it) and public components have Storybook stories.
 5. **Accessible**: follow WCAG accessibility standards.
 6. **TypeScript first**: typed public APIs with exported prop interfaces.
 
@@ -44,7 +44,7 @@ Components in this repo follow these principles:
 - **PatternFly 6**: Red Hat's open source design system
 - **Vite**: library builds and dev server; `unplugin-dts` for bundled type declarations
 - **Storybook 9**: component documentation and visual review
-- **Jest** + **React Testing Library**: unit tests
+- **Vitest** + **React Testing Library**: unit tests
 - **Playwright**: component tests (CT) and E2E tests; **Stryker** for local mutation testing
 - **ESLint** + **Prettier**: linting (React, TypeScript, a11y rules) and formatting
 - **Husky** + **lint-staged**: pre-commit checks on staged files
@@ -167,9 +167,9 @@ The `@/` alias is **not consistent** across tools:
 | `tsconfig.json` | `./` (repo root) |
 | `.storybook/main.ts` | `src/` |
 | `playwright/vite.config.ts` | `./` (repo root) |
-| `jest.config.js` | `src/` |
+| `vitest.config.ts` | `./` (repo root, via `vite.config.ts`) |
 
-Because of this inconsistency, prefer the package aliases above for new code. Imports like `@/packages/...` can resolve in Vite/TypeScript/Playwright but fail in Jest/Storybook where `@/` resolves to `src/`.
+Because of this inconsistency, prefer the package aliases above for new code. Imports like `@/packages/...` can resolve in Vite/TypeScript/Vitest/Playwright but fail in Storybook where `@/` resolves to `src/`.
 
 ---
 

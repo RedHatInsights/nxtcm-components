@@ -1,5 +1,7 @@
-jest.mock('../../yupSchemas', () => ({
-  wizardFieldMetaByPath: jest.fn((path: string) => {
+import { vi } from 'vitest';
+
+vi.mock('../../yupSchemas', () => ({
+  wizardFieldMetaByPath: vi.fn((path: string) => {
     if (path === 'compute_root_volume') {
       return { unit: 'GiB' };
     }
@@ -94,7 +96,7 @@ describe('formatReviewFieldValue machine_pools_subnets', () => {
 
 describe('formatReviewFieldValue malformed values', () => {
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it.each([
@@ -111,27 +113,25 @@ describe('formatReviewFieldValue malformed values', () => {
       expected: 'production-vpc',
     },
   ])('uses the expected fallback for a $description', ({ value, expected }) => {
-    jest.spyOn(helpers, 'getNestedValue').mockReturnValueOnce(value);
+    vi.spyOn(helpers, 'getNestedValue').mockReturnValueOnce(value);
 
     expect(formatReviewFieldValue('selected_vpc', {}, strings, reviewOptions)).toBe(expected);
   });
 
   it('ignores malformed subnet entries and preserves trimmed valid labels in order', () => {
-    jest
-      .spyOn(helpers, 'getNestedValue')
-      .mockReturnValueOnce([
-        null,
-        undefined,
-        {},
-        'subnet-a',
-        { machine_pool_subnet: 123 },
-        { machine_pool_subnet: false },
-        { machine_pool_subnet: {} },
-        { machine_pool_subnet: '  subnet-b  ' },
-        { machine_pool_subnet: '' },
-        { machine_pool_subnet: '   ' },
-        { machine_pool_subnet: 'subnet-a' },
-      ]);
+    vi.spyOn(helpers, 'getNestedValue').mockReturnValueOnce([
+      null,
+      undefined,
+      {},
+      'subnet-a',
+      { machine_pool_subnet: 123 },
+      { machine_pool_subnet: false },
+      { machine_pool_subnet: {} },
+      { machine_pool_subnet: '  subnet-b  ' },
+      { machine_pool_subnet: '' },
+      { machine_pool_subnet: '   ' },
+      { machine_pool_subnet: 'subnet-a' },
+    ]);
 
     expect(formatReviewFieldValue('machine_pools_subnets', {}, strings, reviewOptions)).toBe(
       'private-subnet-b, private-subnet-a'
@@ -139,9 +139,11 @@ describe('formatReviewFieldValue malformed values', () => {
   });
 
   it('returns empty when every subnet entry is malformed', () => {
-    jest
-      .spyOn(helpers, 'getNestedValue')
-      .mockReturnValueOnce([null, {}, { machine_pool_subnet: 123 }]);
+    vi.spyOn(helpers, 'getNestedValue').mockReturnValueOnce([
+      null,
+      {},
+      { machine_pool_subnet: 123 },
+    ]);
 
     expect(formatReviewFieldValue('machine_pools_subnets', {}, strings, reviewOptions)).toBe('');
   });
