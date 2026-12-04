@@ -285,7 +285,12 @@ export const ROSAHCPWizardBody = (props: RosaHCPWizardProps) => {
           name={sl.basicSetup}
           id={STEP_IDS.BASIC_SETUP}
           steps={[
-            <WizardStep name={sl.details} id={STEP_IDS.DETAILS} key={STEP_IDS.DETAILS}>
+            <WizardStep
+              name={sl.details}
+              id={STEP_IDS.DETAILS}
+              key={STEP_IDS.DETAILS}
+              body={{ className: 'rosa-hcp-wizard-details-main', hasNoPadding: true }}
+            >
               <Details {...wizardData} product={product} />
             </WizardStep>,
             <WizardStep
