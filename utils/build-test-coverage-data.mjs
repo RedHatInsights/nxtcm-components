@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 
 /**
- * assembles unit (jest) + component (playwright CT) + e2e (playwright) results
+ * assembles unit (jest or vitest) + component (playwright CT) + e2e (playwright) results
  * into a single test-coverage-data.json artifact that EPD consumes.
  *
  * inputs (all optional — missing sources produce zeroed sections):
  *   --jest-results    path to jest JSON output (jest --json --outputFile=...)
+ *   --vitest-results  path to vitest JSON reporter output
  *   --ct-summary      path to playwright-ct-summary.json
  *   --e2e-results     path to playwright e2e JSON output
  *   --output          path to write test-coverage-data.json (default: test-coverage-data.json)
@@ -16,7 +17,8 @@ import path from 'node:path';
 
 function parseArgs(argv) {
   const opts = {
-    jestResults: null,
+    unitResults: null,
+    unitFramework: 'jest',
     ctSummary: null,
     e2eResults: null,
     output: 'test-coverage-data.json',
@@ -26,7 +28,12 @@ function parseArgs(argv) {
     const arg = argv[i];
     const next = argv[i + 1];
     if (arg === '--jest-results' && next) {
-      opts.jestResults = next;
+      opts.unitResults = next;
+      opts.unitFramework = 'jest';
+      i += 1;
+    } else if (arg === '--vitest-results' && next) {
+      opts.unitResults = next;
+      opts.unitFramework = 'vitest';
       i += 1;
     } else if (arg === '--ct-summary' && next) {
       opts.ctSummary = next;
@@ -57,8 +64,8 @@ function emptySuite(framework) {
   return { framework, total: 0, passed: 0, failed: 0, skipped: 0, duration_s: 0, files: [] };
 }
 
-function buildUnitSection(jestData) {
-  if (!jestData || !jestData.testResults) return emptySuite('jest');
+function buildUnitSection(unitData, framework) {
+  if (!unitData || !unitData.testResults) return emptySuite(framework);
 
   let total = 0;
   let passed = 0;
@@ -67,7 +74,7 @@ function buildUnitSection(jestData) {
   let durationMs = 0;
   const files = [];
 
-  for (const suite of jestData.testResults) {
+  for (const suite of unitData.testResults) {
     const fileTests = suite.assertionResults?.length || 0;
     const filePassed = suite.assertionResults?.filter((t) => t.status === 'passed').length || 0;
     const fileFailed = suite.assertionResults?.filter((t) => t.status === 'failed').length || 0;
@@ -96,7 +103,7 @@ function buildUnitSection(jestData) {
   }
 
   return {
-    framework: 'jest',
+    framework,
     total,
     passed,
     failed,
@@ -215,7 +222,7 @@ function buildE2eSection(playwrightData) {
 
 const opts = parseArgs(process.argv);
 
-const jestData = readJson(opts.jestResults);
+const unitData = readJson(opts.unitResults);
 const ctSummary = readJson(opts.ctSummary);
 const e2eData = readJson(opts.e2eResults);
 
@@ -223,7 +230,7 @@ const contract = {
   schemaVersion: '1.0',
   repo: 'RedHatInsights/nxtcm-components',
   generated_at: new Date().toISOString(),
-  unit: buildUnitSection(jestData),
+  unit: buildUnitSection(unitData, opts.unitFramework),
   component: buildCtSection(ctSummary),
   e2e: buildE2eSection(e2eData),
 };
