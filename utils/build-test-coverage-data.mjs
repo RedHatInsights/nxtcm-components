@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * assembles unit (jest or vitest) + component (playwright CT) + e2e (playwright) results
+ * assembles unit (vitest) + component (playwright CT) + e2e (playwright) results
  * into a single test-coverage-data.json artifact that EPD consumes.
  *
  * inputs (all optional — missing sources produce zeroed sections):
- *   --jest-results    path to jest JSON output (jest --json --outputFile=...)
  *   --vitest-results  path to vitest JSON reporter output
  *   --ct-summary      path to playwright-ct-summary.json
  *   --e2e-results     path to playwright e2e JSON output
@@ -18,7 +17,6 @@ import path from 'node:path';
 function parseArgs(argv) {
   const opts = {
     unitResults: null,
-    unitFramework: 'jest',
     ctSummary: null,
     e2eResults: null,
     output: 'test-coverage-data.json',
@@ -27,13 +25,8 @@ function parseArgs(argv) {
   for (let i = 2; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = argv[i + 1];
-    if (arg === '--jest-results' && next) {
+    if (arg === '--vitest-results' && next) {
       opts.unitResults = next;
-      opts.unitFramework = 'jest';
-      i += 1;
-    } else if (arg === '--vitest-results' && next) {
-      opts.unitResults = next;
-      opts.unitFramework = 'vitest';
       i += 1;
     } else if (arg === '--ct-summary' && next) {
       opts.ctSummary = next;
@@ -230,7 +223,7 @@ const contract = {
   schemaVersion: '1.0',
   repo: 'RedHatInsights/nxtcm-components',
   generated_at: new Date().toISOString(),
-  unit: buildUnitSection(unitData, opts.unitFramework),
+  unit: buildUnitSection(unitData, 'vitest'),
   component: buildCtSection(ctSummary),
   e2e: buildE2eSection(e2eData),
 };

@@ -21,9 +21,8 @@
     {
       "description": "Group test framework packages into a single PR",
       "matchPackageNames": [
-        "jest",
-        "jest-*",
-        "@jest/**",
+        "vitest",
+        "@vitest/**",
         "@playwright/**",
         "@axe-core/**",
         "@stryker-mutator/**"
