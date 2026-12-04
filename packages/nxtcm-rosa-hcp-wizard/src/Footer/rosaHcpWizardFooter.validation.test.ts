@@ -1,4 +1,5 @@
 import { createFormControl, type UseFormGetFieldState } from 'react-hook-form';
+import { vi } from 'vitest';
 
 import type { RosaHcpWizardReviewSection } from '../Steps/Review/rosaHcpWizardReviewSections.data';
 import { WizardFieldPath, WizardFormValues } from '../types';
@@ -11,7 +12,7 @@ import {
 const mockGetFieldState = (
   impl: (path: WizardFieldPath) => { invalid: boolean }
 ): UseFormGetFieldState<WizardFormValues> =>
-  jest.fn((path: WizardFieldPath) => ({
+  vi.fn((path: WizardFieldPath) => ({
     invalid: impl(path).invalid,
     isTouched: false,
     isDirty: false,
@@ -26,7 +27,7 @@ describe('touchInvalidPaths', () => {
     });
     form.setError('name', { type: 'required' });
 
-    const setValueSpy = jest.spyOn(form, 'setValue');
+    const setValueSpy = vi.spyOn(form, 'setValue');
 
     touchInvalidPaths(['name', 'region'], form.getFieldState, form.getValues, form.setValue);
 
@@ -41,8 +42,8 @@ describe('touchInvalidPaths', () => {
 describe('reconcileValidationAttemptedFlags', () => {
   it('clears attempted when trigger passes even if getFieldState still reports invalid', async () => {
     const getFieldState = mockGetFieldState(() => ({ invalid: true }));
-    const clearValidationAttempted = jest.fn();
-    const trigger = jest.fn().mockResolvedValue(true);
+    const clearValidationAttempted = vi.fn();
+    const trigger = vi.fn().mockResolvedValue(true);
 
     const becameValid = await reconcileValidationAttemptedFlags({
       isReviewStep: false,
@@ -62,8 +63,8 @@ describe('reconcileValidationAttemptedFlags', () => {
 
   it('clears attempted when trigger passes and fieldState is valid despite stale resolver errors', async () => {
     const getFieldState = mockGetFieldState(() => ({ invalid: false }));
-    const clearValidationAttempted = jest.fn();
-    const trigger = jest.fn().mockResolvedValue(true);
+    const clearValidationAttempted = vi.fn();
+    const trigger = vi.fn().mockResolvedValue(true);
 
     const becameValid = await reconcileValidationAttemptedFlags({
       isReviewStep: false,
@@ -83,8 +84,8 @@ describe('reconcileValidationAttemptedFlags', () => {
 
   it('clears attempted when trigger fails but getFieldState is valid (ignores stale resolver errors)', async () => {
     const getFieldState = mockGetFieldState(() => ({ invalid: false }));
-    const clearValidationAttempted = jest.fn();
-    const trigger = jest.fn().mockResolvedValue(false);
+    const clearValidationAttempted = vi.fn();
+    const trigger = vi.fn().mockResolvedValue(false);
 
     const becameValid = await reconcileValidationAttemptedFlags({
       isReviewStep: false,
@@ -104,8 +105,8 @@ describe('reconcileValidationAttemptedFlags', () => {
 
   it('on Review, reconciles sections after a single form trigger without per-section trigger', async () => {
     const getFieldState = mockGetFieldState((path) => ({ invalid: path === 'name' }));
-    const clearValidationAttempted = jest.fn();
-    const trigger = jest.fn().mockResolvedValue(false);
+    const clearValidationAttempted = vi.fn();
+    const trigger = vi.fn().mockResolvedValue(false);
     const reviewSections: RosaHcpWizardReviewSection[] = [
       { id: 'details', label: 'Details', fieldPaths: ['name'] },
       { id: 'networking', label: 'Networking', fieldPaths: ['region'] },
@@ -139,7 +140,7 @@ describe('markSectionsWithValidationErrors', () => {
 
   it('marks sections with invalid fields and an optional review step', () => {
     const getFieldState = mockGetFieldState((path) => ({ invalid: path === 'name' }));
-    const markValidationAttempted = jest.fn();
+    const markValidationAttempted = vi.fn();
 
     markSectionsWithValidationErrors(sections, getFieldState, {}, markValidationAttempted, {
       alsoMarkStepId: 'review',
