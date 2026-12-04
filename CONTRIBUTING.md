@@ -45,7 +45,7 @@ run all five checks before starting any work:
 ```bash
 npm run lint            # eslint — check only, no auto-fix
 npm run type-check      # tsc --noEmit
-npm run test:all        # jest + playwright CT
+npm run test:all        # vitest + playwright CT
 npm run build           # builds both workspace packages
 npm run prettier:check  # formatting — CI enforces this
 ```
@@ -73,7 +73,7 @@ ComponentName/
   ComponentName.stories.tsx      # storybook story (CSF3)
   ComponentName.spec.tsx         # playwright CT test
   ComponentName.story.tsx       # gallery story, providers, mock data
-  ComponentName.test.ts          # jest unit test (if logic warrants it)
+  ComponentName.test.ts          # vitest unit test (if logic warrants it)
   index.ts                       # barrel export
 ```
 
@@ -126,12 +126,12 @@ if either step fails, the commit is blocked. see [docs/HUSKY_SETUP.md](docs/HUSK
 
 | layer          | command            | what it tests                                      |
 | -------------- | ------------------ | -------------------------------------------------- |
-| jest (unit)    | `npm test`         | pure functions, hooks, utilities, validation logic |
+| vitest (unit)  | `npm test`         | pure functions, hooks, utilities, validation logic |
 | playwright CT  | `npm run test:ct`  | component rendering, interactions, visual states   |
 | playwright E2E | `npm run test:e2e` | full app integration flows                         |
-| unit + CT      | `npm run test:all` | runs jest + playwright CT (does not include E2E)   |
+| unit + CT      | `npm run test:all` | runs vitest + playwright CT (does not include E2E) |
 
-the `npm run test:*` commands above run Chromium only. to run the same CT/E2E specs on Firefox or WebKit, see [Browser coverage](#browser-coverage).
+the Playwright CT/E2E commands above run Chromium only. to run the same CT/E2E specs on Firefox or WebKit, see [Browser coverage](#browser-coverage).
 
 ### Documentation links
 
@@ -144,8 +144,8 @@ Download the archive for your operating system and architecture from the [lychee
 ### Running specific tests
 
 ```bash
-# single jest test file
-npx jest path/to/file.test.ts
+# single vitest test file
+npm test -- path/to/file.test.ts
 
 # single CT spec
 npm run test:ct -- path/to/Component.spec.tsx
@@ -374,13 +374,13 @@ run all six checks and make sure they pass:
 ```bash
 npm run lint
 npm run type-check
-npm run test:all        # jest + CT (not E2E)
+npm run test:all        # vitest + CT (not E2E)
 npm run test:e2e        # E2E separately
 npm run build
 npm run prettier:check  # formatting
 ```
 
-there's also the kitchen-sink script that runs prettier fix, lint fix, type-check, jest, and CT in one go:
+there's also the kitchen-sink script that runs prettier fix, lint fix, type-check, vitest, and CT in one go:
 
 ```bash
 npm run allthethings
@@ -438,7 +438,7 @@ Both packages use the shared `vite.config.ts`, which selects the entry point and
 | `tsconfig.json` | root TypeScript config (each package extends it) |
 | `vite.config.ts` | shared library build config for both packages |
 | `vite.e2e.config.ts` | Vite dev server used by the E2E tests |
-| `jest.config.js` / `jest.setup.js` / `babel.config.js` | Jest unit test setup |
+| `vitest.config.ts` | Vite-based unit test setup |
 | `playwright-ct.config.ts` | Playwright component tests |
 | `playwright.config.ts` | Playwright E2E tests |
 | `playwright/browsers.ts` | browser engines (Chromium, Firefox, WebKit) used to generate the per-engine Playwright projects |
@@ -475,8 +475,7 @@ if you're using an AI tool, it will pick up `AGENTS.md` automatically. keep rout
 | lint                              | `npm run lint`                                                  |
 | lint fix                          | `npm run lint:fix`                                              |
 | type-check                        | `npm run type-check`                                            |
-| jest tests                        | `npm test`                                                      |
-| jest coverage                     | `npm run test:coverage`                                         |
+| vitest unit tests                 | `npm test`                                                      |
 | playwright CT                     | `npm run test:ct`                                               |
 | playwright E2E                    | `npm run test:e2e`                                              |
 | playwright CT (Firefox / WebKit)  | `npm run test:ct:firefox`, `npm run test:ct:webkit`             |

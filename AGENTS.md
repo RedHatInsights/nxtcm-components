@@ -31,7 +31,7 @@ load the matching package overlay when the task is package-specific. load the fo
 
 - `@redhat-cloud-services/nxtcm-dashboard` → `packages/nxtcm-dashboard/src`
 - `@redhat-cloud-services/nxtcm-rosa-hcp-wizard` → `packages/nxtcm-rosa-hcp-wizard/src`
-- `@/*` → repo root. TypeScript and the root Vite config resolve it there (`ct-fixture.ts`, `test-helpers.ts`). Storybook, Playwright CT, and Jest still alias `@/` to `src/`, and that directory is not in this repo.
+- `@/*` → repo root. TypeScript, the root Vite config, and Vitest resolve it there (`ct-fixture.ts`, `test-helpers.ts`). Storybook still aliases `@/` to `src/`, and that directory is not in this repo.
 
 ## task routing
 
