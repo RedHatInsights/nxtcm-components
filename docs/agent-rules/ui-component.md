@@ -15,7 +15,7 @@ ComponentName/
   ComponentName.tsx           # the component
   ComponentName.stories.tsx   # storybook story (CSF3)
   ComponentName.spec.tsx      # playwright CT test
-  ComponentName.test.ts       # jest unit test (only if complex logic)
+  ComponentName.test.ts       # vitest unit test (only if complex logic)
   index.ts                    # local barrel in this folder:
                               # export { ComponentName } from './ComponentName';
                               # export type { ComponentNameProps } from './ComponentName';

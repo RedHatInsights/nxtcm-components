@@ -41,11 +41,11 @@ Base passes + your branch fails → you broke it, fix it. Base also fails → do
 Use these to iterate on a single file or component without running the full suite:
 
 ```bash
-# Unit test — single file (Jest)
+# Unit test — single file (Vitest)
 npm test -- packages/nxtcm-rosa-hcp-wizard/src/yupSchemas/yupSchemas.test.ts
 
 # Unit test — pattern match (runs all matching files)
-npm test -- --testPathPattern="Footer"
+npm test -- Footer
 
 # Component test — single spec (Playwright CT)
 npm run test:ct -- packages/nxtcm-rosa-hcp-wizard/src/Footer/RosaHcpWizardFooter.spec.tsx
