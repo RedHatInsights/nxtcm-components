@@ -1,0 +1,21 @@
+include_fragments = "anchor-only"
+accept = ["200..=299"]
+max_redirects = 8
+max_retries = 2
+max_concurrency = 8
+host_concurrency = 2
+
+# Illustrative hosts used in Storybook and documentation examples.
+exclude = ['^https?://([^/]+\.)?example\.(com|net|org)([:/?#]|$)']
+
+# SecurityGroups is an authenticated AWS console route. Check the entry page.
+remap = [
+  '^https://console\.aws\.amazon\.com/ec2/home#SecurityGroups$ https://console.aws.amazon.com/ec2/home',
+  # npm package pages block CI clients with 403. Check these published packages via the registry.
+  '^https://www\.npmjs\.com/package/(@redhat-cloud-services/nxtcm-(?:dashboard|rosa-hcp-wizard))$ https://registry.npmjs.org/$1/latest',
+]
+
+# The Red Hat CDN returns 403 to lychee's default User-Agent. This host-specific
+# header lets CI retrieve the public HTML and validate the actual section IDs.
+[hosts."docs.redhat.com"]
+headers = { "User-Agent" = "curl/8.7.1" }
