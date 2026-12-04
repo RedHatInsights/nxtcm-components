@@ -1,4 +1,5 @@
 import type { UseFormSetValue } from 'react-hook-form';
+import { vi } from 'vitest';
 
 import type { ROSAHCPCluster } from '../types';
 import { getClusterValidationSchemaDefaultValues } from '../yupSchemas';
@@ -6,7 +7,7 @@ import { resetFieldsToDefaultValues } from './resetFieldsToDefaultValues';
 
 describe('resetFieldsToDefaultValues', () => {
   it('sets each field from form defaults', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const defaults = getClusterValidationSchemaDefaultValues();
 
     resetFieldsToDefaultValues(setValue, ['name', 'autoscaling']);
@@ -24,7 +25,7 @@ describe('resetFieldsToDefaultValues', () => {
   });
 
   it('clears selected_vpc when it is omitted from form defaults', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     resetFieldsToDefaultValues(setValue, ['selected_vpc']);
 
@@ -36,7 +37,7 @@ describe('resetFieldsToDefaultValues', () => {
   });
 
   it('resets machine_pools_subnets to one empty subnet row', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const defaults = getClusterValidationSchemaDefaultValues();
 
     resetFieldsToDefaultValues(setValue, ['machine_pools_subnets']);
@@ -49,7 +50,7 @@ describe('resetFieldsToDefaultValues', () => {
   });
 
   it('skips setValue when array dependents already match schema defaults', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const defaults = getClusterValidationSchemaDefaultValues();
 
     resetFieldsToDefaultValues(

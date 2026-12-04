@@ -1,4 +1,5 @@
 import type { UseFormSetValue } from 'react-hook-form';
+import { vi } from 'vitest';
 
 import fixtures from '../ROSAHCPWizard.fixtures';
 import { createMockRosaHcpWizardData } from '../ROSAHCPWizard.stories.helpers';
@@ -49,7 +50,7 @@ describe('hasDerivedSyncSourceValue for VPC security groups', () => {
 
 describe('syncInstallerRoleDependentRoles', () => {
   it('sets support and worker ARNs from the matching installer role entry', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const installerArn = fixtures.mockRoles[0].installerRole.value;
 
     syncInstallerRoleDependentRoles(installerArn, fixtures.mockRoles, setValue);
@@ -67,7 +68,7 @@ describe('syncInstallerRoleDependentRoles', () => {
   });
 
   it('clears support and worker ARNs when installer role is empty', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncInstallerRoleDependentRoles('', fixtures.mockRoles, setValue);
 
@@ -83,7 +84,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
   const staleSg = 'sg-stale';
 
   it('prunes worker security group IDs that are no longer on the selected VPC', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const vpcList = [
       {
         ...fixtures.mockVPCs[0],
@@ -97,7 +98,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
   });
 
   it('does not setValue when all selected IDs remain available', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncSecurityGroupsWorkerWithVpc(vpcId, [sg1, sg2], fixtures.mockVPCs, setValue);
 
@@ -105,7 +106,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
   });
 
   it('no-ops when the selected VPC cannot be resolved', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncSecurityGroupsWorkerWithVpc('vpc-missing', [sg1], fixtures.mockVPCs, setValue);
 
@@ -113,7 +114,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
   });
 
   it.each(invalidVpcValues)('preserves the current selection for $description', ({ value }) => {
-    const setValue = jest.fn();
+    const setValue = vi.fn();
 
     syncSecurityGroupsWorkerWithVpc(value, [sg1, sg2], fixtures.mockVPCs, setValue);
 
@@ -123,7 +124,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
   it.each(retainedVpcValues)(
     'prunes stale security groups for $description using fresh list data',
     ({ value }) => {
-      const setValue = jest.fn();
+      const setValue = vi.fn();
       const vpcList = [
         {
           ...fixtures.mockVPCs[0],
@@ -145,7 +146,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
   it.each(retainedVpcValues)(
     'preserves the current selection when $description cannot be resolved',
     ({ value }) => {
-      const setValue = jest.fn();
+      const setValue = vi.fn();
 
       syncSecurityGroupsWorkerWithVpc(value, [sg1, staleSg], [], setValue);
 
@@ -154,7 +155,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
   );
 
   it('prunes stale security groups from a complete VPC object without a list lookup', () => {
-    const setValue = jest.fn();
+    const setValue = vi.fn();
     const selectedVpc = {
       ...fixtures.mockVPCs[0],
       aws_security_groups: fixtures.mockSecurityGroups.filter((group) => group.id === sg1),
@@ -173,7 +174,7 @@ describe('syncSecurityGroupsWorkerWithVpc', () => {
 
 describe('reapplyWizardFieldDerivedSyncs', () => {
   it('prunes retained VPC selections when fresh list data arrives', () => {
-    const setValue = jest.fn();
+    const setValue = vi.fn();
     const sg1 = fixtures.mockSecurityGroups[0].id;
     const formValues: Partial<ROSAHCPCluster> = {
       security_groups_worker: [sg1, 'sg-stale'],
@@ -181,7 +182,7 @@ describe('reapplyWizardFieldDerivedSyncs', () => {
     // Restored form values can contain only the VPC identity at runtime.
     Object.assign(formValues, { selected_vpc: { id: fixtures.mockVPCs[0].id } });
     const wizardData = createMockRosaHcpWizardData({
-      vpcList: { data: [], error: null, isFetching: false, fetch: jest.fn() },
+      vpcList: { data: [], error: null, isFetching: false, fetch: vi.fn() },
     });
     const reapply = (): void =>
       reapplyWizardFieldDerivedSyncs({
@@ -211,14 +212,14 @@ describe('reapplyWizardFieldDerivedSyncs', () => {
   });
 
   it('re-syncs support and worker ARNs when installer role is set', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const installerArn = fixtures.mockRoles[0].installerRole.value;
     const wizardData = createMockRosaHcpWizardData({
       roles: {
         data: fixtures.mockRoles,
         error: null,
         isFetching: false,
-        fetch: jest.fn(),
+        fetch: vi.fn(),
         ocmRoleError: null,
         userRoleError: null,
         ocmRoleARN: null,
@@ -240,7 +241,7 @@ describe('reapplyWizardFieldDerivedSyncs', () => {
   });
 
   it('prunes worker security groups when vpcList data changes for the selected VPC', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const vpcId = fixtures.mockVPCs[0].id;
     const sg1 = fixtures.mockSecurityGroups[0].id;
 
@@ -254,7 +255,7 @@ describe('reapplyWizardFieldDerivedSyncs', () => {
         ],
         error: null,
         isFetching: false,
-        fetch: jest.fn(),
+        fetch: vi.fn(),
       },
     });
 

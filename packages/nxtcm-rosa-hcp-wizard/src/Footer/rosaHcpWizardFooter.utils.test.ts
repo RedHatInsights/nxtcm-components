@@ -1,4 +1,5 @@
 import type { UseFormGetFieldState } from 'react-hook-form';
+import { vi } from 'vitest';
 
 import { STEP_IDS } from '../constants';
 import { WizardFieldPath, WizardFormValues } from '../types';
@@ -12,7 +13,7 @@ import {
 const mockGetFieldState = (
   impl: (path: WizardFieldPath) => { invalid: boolean }
 ): UseFormGetFieldState<WizardFormValues> =>
-  jest.fn((path: WizardFieldPath) => ({
+  vi.fn((path: WizardFieldPath) => ({
     invalid: impl(path).invalid,
     isTouched: false,
     isDirty: false,
@@ -121,7 +122,7 @@ describe('findFirstInvalidFocusTarget', () => {
 
   it('asks checkVisibility to include CSS visibility, so visibility-hidden controls are skipped', () => {
     // jsdom has no checkVisibility; this stub only reports visibility-hidden elements when asked to.
-    const checkVisibility = jest.fn(function (this: HTMLElement, options?: CheckVisibilityOptions) {
+    const checkVisibility = vi.fn(function (this: HTMLElement, options?: CheckVisibilityOptions) {
       return !(options?.visibilityProperty && this.style.visibility === 'hidden');
     });
     Object.defineProperty(HTMLElement.prototype, 'checkVisibility', {
