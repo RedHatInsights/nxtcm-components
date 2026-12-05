@@ -154,7 +154,9 @@ jobs:
         run: node scripts/setup-react-version.mjs ${{ matrix.react }}
 
       - name: Install Playwright ${{ matrix.browser }}
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        uses: ./.github/actions/playwright-install
+        with:
+          browser: ${{ matrix.browser }}
 
       - name: Run Playwright component tests
         id: ct_run
@@ -264,7 +266,9 @@ jobs:
           path: packages
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/playwright-install
+        with:
+          browser: chromium
 
       - name: Check the same packages with both React runtimes and types
         run: npm run test:react-compat
