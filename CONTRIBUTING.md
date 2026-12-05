@@ -217,9 +217,13 @@ enables these specs for both visual-only runs and the full E2E suite (`--all`).
 Start Docker or rootless Podman, then run:
 
 ```bash
-npm run test:visual                 # compare the two visual smoke tests
+npm run test:visual                 # compare all 17 visual scenarios (Chromium)
 npm run test:visual:update          # regenerate intentional changes
 npm run test:e2e:container          # all E2E tests, including screenshots
+PLAYWRIGHT_BROWSER=firefox npm run test:visual
+PLAYWRIGHT_BROWSER=webkit npm run test:visual
+PLAYWRIGHT_BROWSER=firefox npm run test:visual:update
+PLAYWRIGHT_BROWSER=webkit npm run test:visual:update
 ```
 
 The runner prefers Docker and falls back to Podman. Set `CONTAINER_ENGINE=podman` or
@@ -228,18 +232,27 @@ through the container runtime's emulation support; on Apple Silicon this must be
 (see [Apple Silicon (macOS)](#apple-silicon-macos)).
 
 Dependencies are installed inside the image; host `node_modules` is not used or changed.
-Baselines remain in the spec's `*-snapshots/` directory, using `-e2e-chromium.png` names without
-OS suffixes. Screenshot comparisons only exist for Chromium, so the Firefox and WebKit projects skip the
-visual specs. Reports and expected/actual/diff PNGs are written to `playwright-report/`
+Baselines remain in the spec's `*-snapshots/` directory, using `-e2e-chromium.png`,
+`-e2e-firefox.png`, and `-e2e-webkit.png` names without OS suffixes. Each browser compares
+the same 17 scenarios against its own baselines. Reports and expected/actual/diff PNGs are written to `playwright-report/`
 and `test-results/`. Comparison runs mount the baselines read-only. CI never creates
 or updates them; commit regenerated images after reviewing the changes.
 
-CI runs the same image against both supported React versions. To reproduce a matrix run:
+CI runs Chromium on React 18 and 19, plus Firefox and WebKit on React 19. Every matrix
+leg includes visual comparisons and must pass the required E2E check. To reproduce a matrix run:
 
 ```bash
 PLAYWRIGHT_REACT_VERSION=18 npm run test:e2e:container
 PLAYWRIGHT_REACT_VERSION=19 npm run test:e2e:container
+PLAYWRIGHT_REACT_VERSION=19 PLAYWRIGHT_BROWSER=firefox npm run test:e2e:container
+PLAYWRIGHT_REACT_VERSION=19 PLAYWRIGHT_BROWSER=webkit npm run test:e2e:container
 ```
+
+After a CI failure, open the run's **Artifacts** section and download
+`playwright-report-react-<version>-<browser>`. It contains the HTML report in
+`playwright-report/` and the raw expected, actual, and diff PNGs under `test-results/`.
+Artifacts are uploaded even when tests fail and are retained for seven days. Open
+the extracted HTML report with `npx playwright show-report <path>/playwright-report`.
 
 The image already includes all three engines. Set `PLAYWRIGHT_BROWSER=firefox` or `webkit` (default
 `chromium`) to run the E2E specs on another engine in it, as the CI matrix legs do:
