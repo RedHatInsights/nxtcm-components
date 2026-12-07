@@ -286,7 +286,7 @@ function RosaHcpWizardFooter({
           {showSkipToReview ? (
             <ActionListItem>
               <Button
-                variant={ButtonVariant.secondary}
+                variant={ButtonVariant.tertiary}
                 type="button"
                 isDisabled={isSubmitting}
                 onClick={handleSkipToReview}
