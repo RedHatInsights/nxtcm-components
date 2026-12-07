@@ -57,7 +57,7 @@ export default defineConfig({
 });
 ```
 
-For webpack, use `new URL('...', import.meta.url)` with `import.meta.webpackHot` worker handling or a dedicated worker loader instead. See the [monaco-yaml worker setup docs](https://www.npmjs.com/package/monaco-yaml#usage) for more details.
+For webpack, use `new URL('...', import.meta.url)` with `import.meta.webpackHot` worker handling or a dedicated worker loader instead. See the [monaco-yaml worker setup docs](https://github.com/remcohaszing/monaco-yaml#using-monaco-webpack-loader-plugin) for more details.
 
 **You must also point `@monaco-editor/react` at your local `monaco-editor` install.**
 
