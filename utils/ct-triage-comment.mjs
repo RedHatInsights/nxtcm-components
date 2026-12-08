@@ -80,6 +80,9 @@ function parseArgs(argv) {
       }
       parsed.sha = value.toLowerCase();
       index += 1;
+    } else if (arg === '--expected-runs') {
+      parsed.expectedRuns = readValue(argv, index, arg);
+      index += 1;
     }
   }
 
@@ -239,8 +242,29 @@ function readArtifacts(artifactsJson) {
   return artifacts;
 }
 
-function loadReports(reportsDir, artifacts) {
-  const names = new Set(artifacts.keys());
+// One report name per line, for every CT job in the CI run, so a job that uploaded nothing
+// still shows up as a run without a report.
+function readExpectedRuns(expectedRuns) {
+  if (!expectedRuns) {
+    return [];
+  }
+  try {
+    const stat = fs.statSync(expectedRuns);
+    if (!stat.isFile() || stat.size > 100_000) {
+      return [];
+    }
+    return fs
+      .readFileSync(expectedRuns, 'utf8')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => parseReportName(line));
+  } catch {
+    return [];
+  }
+}
+
+function loadReports(reportsDir, artifacts, expectedRuns) {
+  const names = new Set([...artifacts.keys(), ...expectedRuns]);
   try {
     for (const entry of fs.readdirSync(reportsDir, { withFileTypes: true })) {
       if (entry.isDirectory() && parseReportName(entry.name)) {
@@ -396,8 +420,10 @@ function buildFooter(context, reports) {
   if (expiries.length > 0) {
     parts.push(`reports expire ${formatDate(expiries[0])}`);
   }
-  parts.push('unzip a report, then run `npx playwright show-report playwright-report`');
-  return `<sub>${parts.join(' · ')}</sub>`;
+  if (reports.some((report) => report.summary || report.artifact)) {
+    parts.push('unzip a report, then run `npx playwright show-report playwright-report`');
+  }
+  return parts.length > 0 ? `<sub>${parts.join(' · ')}</sub>` : '';
 }
 
 function renderTestList(lines, tests, limit, renderTest) {
@@ -414,38 +440,10 @@ function renderTestList(lines, tests, limit, renderTest) {
   }
 }
 
-function buildFailingComment(reports, failures, context, limits) {
-  const { failed, flaky, groups } = failures;
-  const validReports = reports.filter((report) => report.summary);
-  // When a summary is missing records, no run can have fewer failures than the worst single run.
-  const complete = validReports.every((report) => report.summary.complete);
-  const maxFailed = Math.max(0, ...validReports.map((report) => report.summary.totals.failed));
-  const maxFlaky = Math.max(0, ...validReports.map((report) => report.summary.totals.flaky));
-  const failedCount = complete ? failed.length : Math.max(failed.length, maxFailed);
-  const flakyCount = complete ? flaky.length : Math.max(flaky.length, maxFlaky);
-  const open = failedCount + flakyCount <= EXPAND_THRESHOLD ? ' open' : '';
-
-  const multipleRuns = reports.length > 1;
-  const scope = multipleRuns ? ` across ${reports.length} test runs` : '';
-  const lines = [`${COMMENT_MARKER} state=failing -->`];
-  if (failedCount > 0) {
-    const flakySuffix = flakyCount > 0 ? `, ${pluralize(flakyCount, 'flaky test')}` : '';
-    lines.push(`## ❌ CT Triage: ${pluralize(failedCount, 'failing test')}${flakySuffix}${scope}`);
-  } else {
-    lines.push(`## ⚠️ CT Triage: ${pluralize(flakyCount, 'flaky test')}${scope}`);
-  }
-  lines.push('');
-
-  const onlyInRun = new Map();
-  for (const failure of failed) {
-    if (failure.reports.length === 1) {
-      const [report] = failure.reports;
-      onlyInRun.set(report, (onlyInRun.get(report) ?? 0) + 1);
-    }
-  }
-
+// `onlyInRun` maps a report to its count of failures seen nowhere else; null hides the column.
+function renderRunTable(lines, reports, context, onlyInRun) {
   const showLinks = reports.some((report) => artifactUrl(context, report.artifact));
-  const showOnlyInRun = multipleRuns && failed.length > 0;
+  const showOnlyInRun = onlyInRun !== null;
   const header = ['Test run', 'Failing in this run'];
   const align = ['---', '---:'];
   if (showOnlyInRun) {
@@ -484,6 +482,39 @@ function buildFailingComment(reports, failures, context, limits) {
     lines.push(`| ${cells.join(' | ')} |`);
   }
   lines.push('');
+}
+
+function buildFailingComment(reports, failures, context, limits) {
+  const { failed, flaky, groups } = failures;
+  const validReports = reports.filter((report) => report.summary);
+  // When a summary is missing records, no run can have fewer failures than the worst single run.
+  const complete = validReports.every((report) => report.summary.complete);
+  const maxFailed = Math.max(0, ...validReports.map((report) => report.summary.totals.failed));
+  const maxFlaky = Math.max(0, ...validReports.map((report) => report.summary.totals.flaky));
+  const failedCount = complete ? failed.length : Math.max(failed.length, maxFailed);
+  const flakyCount = complete ? flaky.length : Math.max(flaky.length, maxFlaky);
+  const open = failedCount + flakyCount <= EXPAND_THRESHOLD ? ' open' : '';
+
+  const multipleRuns = reports.length > 1;
+  const scope = multipleRuns ? ` across ${reports.length} test runs` : '';
+  const lines = [`${COMMENT_MARKER} state=failing -->`];
+  if (failedCount > 0) {
+    const flakySuffix = flakyCount > 0 ? `, ${pluralize(flakyCount, 'flaky test')}` : '';
+    lines.push(`## ❌ CT Triage: ${pluralize(failedCount, 'failing test')}${flakySuffix}${scope}`);
+  } else {
+    lines.push(`## ⚠️ CT Triage: ${pluralize(flakyCount, 'flaky test')}${scope}`);
+  }
+  lines.push('');
+
+  const onlyInRun = new Map();
+  for (const failure of failed) {
+    if (failure.reports.length === 1) {
+      const [report] = failure.reports;
+      onlyInRun.set(report, (onlyInRun.get(report) ?? 0) + 1);
+    }
+  }
+
+  renderRunTable(lines, reports, context, multipleRuns && failed.length > 0 ? onlyInRun : null);
   if (multipleRuns) {
     lines.push(
       '<sub>A test that fails or is flaky in several runs is counted in each of them.</sub>'
@@ -616,18 +647,38 @@ function buildPassingComment(reports, context) {
   return lines.join('\n');
 }
 
+// No failing or flaky tests, but some runs have no report (for example, setup failed before the
+// tests started), so the results are unknown rather than passing.
+function buildIncompleteComment(reports, context) {
+  const missing = reports.filter((report) => !report.summary).length;
+  const lines = [
+    `${COMMENT_MARKER} state=incomplete -->`,
+    `## ⚠️ CT Triage: no report from ${missing} of ${pluralize(reports.length, 'test run')}`,
+    '',
+  ];
+  renderRunTable(lines, reports, context, null);
+  lines.push(
+    'A run without a report stopped before its tests finished. Check the CI run for the error.'
+  );
+  lines.push('');
+  lines.push(buildFooter(context, reports));
+  return lines.join('\n');
+}
+
 function buildComment(reports, context = {}) {
-  const validReports = reports.filter((report) => report.summary);
-  if (validReports.length === 0) {
+  if (reports.length === 0) {
     return null;
   }
 
+  const validReports = reports.filter((report) => report.summary);
   const hasProblems = validReports.some(
     (report) => report.summary.totals.failed > 0 || report.summary.totals.flaky > 0
   );
   if (!hasProblems) {
     // Only report a pass when every run produced a summary.
-    return validReports.length === reports.length ? buildPassingComment(reports, context) : null;
+    return validReports.length === reports.length
+      ? buildPassingComment(reports, context)
+      : buildIncompleteComment(reports, context);
   }
 
   const failures = collectFailures(validReports);
@@ -644,7 +695,7 @@ function buildComment(reports, context = {}) {
 function main() {
   const args = parseArgs(process.argv);
   const artifacts = readArtifacts(args.artifactsJson);
-  const reports = loadReports(args.reportsDir, artifacts);
+  const reports = loadReports(args.reportsDir, artifacts, readExpectedRuns(args.expectedRuns));
   const comment = buildComment(reports, { repo: args.repo, runId: args.runId, sha: args.sha });
   if (comment) {
     process.stdout.write(comment);

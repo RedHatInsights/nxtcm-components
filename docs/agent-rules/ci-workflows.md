@@ -65,9 +65,10 @@ the component test job produces structured output consumed by downstream automat
    - the comment starts with a hidden `<!-- ct-triage-comment state=… -->` marker and is edited in place on later runs instead of posting a new one
    - it lists each leg with a download link to its report artifact, merges the same test across legs, and groups failures by the legs they failed in, inside `<details>` sections that start collapsed above 5 failing or flaky tests
    - a new comment is only created when CI fails with CT failures or flaky tests; once every leg passes, an existing comment is changed to a passing message that lists the legs checked
-   - a leg whose summary is missing, unreadable, or empty (the fallback written when Playwright produced no results) is shown as "no report" and never counts as passing
+   - the expected legs come from the run's `Component Tests (React <n>, <browser>)` jobs, so a leg that uploaded no artifact still appears
+   - a leg whose summary is missing, unreadable, or empty (the fallback written when Playwright produced no results) is shown as "no report" and never counts as passing; when no leg has failing or flaky tests, the comment says which legs have no report, and this only updates an existing comment
    - when CI passes and the PR has no triage comment, the job stops before downloading anything
-   - runs for a commit that is no longer the PR head are skipped, and a `concurrency` group stops two runs for the same branch editing the comment at once
+   - runs for a commit that is no longer the PR head are skipped, and a `concurrency` group queues runs for the same branch so they never edit the comment at once (queued, not cancelled, so a re-run of an older CI run can't cancel the current head's update)
 
 ## adding a new CI job
 
@@ -113,7 +114,7 @@ current implementation expectation:
 - `ct-triage-comment.yml` checks out default-branch files only via sparse checkout
 - artifact names are untrusted (the PR can change `ci.yml`): only names matching `playwright-ct-report-react-<n>-<browser>` are downloaded or shown, and when a re-run repeats a name the artifact with the highest id is used
 - artifacts are downloaded by id and only `test-results/playwright-ct-summary.json` is extracted (`unzip -p`, capped at 5 MB); the rest of the archive is never unpacked
-- downloaded summaries and the artifact list are parsed and validated by `utils/ct-triage-comment.mjs`
+- downloaded summaries, the artifact list, and the expected-legs list (CT job names from the jobs API, filtered to valid report names) are parsed and validated by `utils/ct-triage-comment.mjs`
 - comment content is emitted as escaped markdown text only; download links are built from GitHub API ids, never from artifact content
 - the existing comment is looked up by its marker among comments written by `github-actions[bot]` only
 

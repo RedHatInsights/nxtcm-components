@@ -13,7 +13,7 @@ function reportName(react, browser) {
 }
 
 // `reports` maps a report name to its summary: an object, a raw string, or null for no file.
-function runCommentScript(reports, { artifacts, args = [] } = {}) {
+function runCommentScript(reports, { artifacts, expectedRuns, args = [] } = {}) {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ct-triage-comment-'));
   const reportsDir = path.join(tempDir, 'ct-reports');
   fs.mkdirSync(reportsDir);
@@ -32,6 +32,11 @@ function runCommentScript(reports, { artifacts, args = [] } = {}) {
     const artifactsPath = path.join(tempDir, 'artifacts.json');
     fs.writeFileSync(artifactsPath, JSON.stringify({ artifacts }), 'utf8');
     scriptArgs.push('--artifacts-json', artifactsPath);
+  }
+  if (expectedRuns) {
+    const expectedPath = path.join(tempDir, 'expected-runs.txt');
+    fs.writeFileSync(expectedPath, expectedRuns.join('\n'), 'utf8');
+    scriptArgs.push('--expected-runs', expectedPath);
   }
 
   try {
@@ -414,7 +419,8 @@ describe('ct-triage-comment script', () => {
         [reportName(19, 'chromium')]: emptySummary,
       });
 
-      expect(output).toBe('');
+      expect(output.startsWith('<!-- ct-triage-comment state=incomplete -->\n')).toBe(true);
+      expect(output).not.toContain('state=passing');
     });
 
     test('shows a run that wrote no results as having no report', () => {
@@ -426,13 +432,57 @@ describe('ct-triage-comment script', () => {
       expect(output).toContain('| ⚠️ React 19 · chromium | no report | — | no report |');
     });
 
-    test('does not report a pass when a run has no summary', () => {
-      const output = runCommentScript({
-        [reportName(18, 'chromium')]: passingSummary(),
-        [reportName(19, 'chromium')]: null,
-      });
+    test('reports missing results instead of a pass when a run has no summary', () => {
+      const output = runCommentScript(
+        {
+          [reportName(18, 'chromium')]: passingSummary(),
+          [reportName(19, 'chromium')]: null,
+        },
+        { args: ['--repo', REPO, '--run-id', RUN_ID, '--sha', SHA] }
+      );
 
-      expect(output).toBe('');
+      expect(output.startsWith('<!-- ct-triage-comment state=incomplete -->\n')).toBe(true);
+      expect(output).toContain('## ⚠️ CT Triage: no report from 1 of 2 test runs');
+      expect(output).toContain('| ✅ React 18 · chromium | 0 | 0 |');
+      expect(output).toContain('| ⚠️ React 19 · chromium | no report | no report |');
+      expect(output).toContain('Check the CI run for the error.');
+      expect(output).toContain(`[CI run](https://github.com/${REPO}/actions/runs/${RUN_ID})`);
+    });
+
+    test('reports missing results when no run has a summary', () => {
+      const output = runCommentScript({ [reportName(19, 'chromium')]: null });
+
+      expect(output).toContain('## ⚠️ CT Triage: no report from 1 of 1 test run');
+      expect(output).not.toContain('show-report');
+    });
+
+    test('does not report a pass when an expected run uploaded nothing', () => {
+      const output = runCommentScript(
+        { [reportName(18, 'chromium')]: passingSummary() },
+        { expectedRuns: [reportName(18, 'chromium'), reportName(19, 'firefox')] }
+      );
+
+      expect(output).toContain('## ⚠️ CT Triage: no report from 1 of 2 test runs');
+      expect(output).toContain('| ⚠️ React 19 · firefox | no report | no report |');
+    });
+
+    test('lists an expected run that uploaded nothing next to failures', () => {
+      const output = runCommentScript(
+        { [reportName(18, 'chromium')]: summary([failedTest('a.spec.tsx', 'renders')]) },
+        { expectedRuns: [reportName(18, 'chromium'), reportName(19, 'webkit')] }
+      );
+
+      expect(output.startsWith('<!-- ct-triage-comment state=failing -->\n')).toBe(true);
+      expect(output).toContain('| ⚠️ React 19 · webkit | no report | — | no report |');
+    });
+
+    test('ignores expected run names that are not CT reports', () => {
+      const output = runCommentScript(
+        { [reportName(19, 'chromium')]: passingSummary() },
+        { expectedRuns: ['playwright-report-react-19-chromium', 'Component Tests', '../etc'] }
+      );
+
+      expect(output.startsWith('<!-- ct-triage-comment state=passing -->\n')).toBe(true);
     });
 
     test('outputs nothing when there are no reports', () => {
@@ -503,13 +553,27 @@ describe('ct-triage-comment script', () => {
       expect(output).toBe('');
     });
 
-    test('drops oversized summary artifacts before parsing', () => {
-      const oversized = `{"padding":"${'a'.repeat(5_000_100)}"}`;
-      expect(runCommentScript({ [reportName(19, 'chromium')]: oversized })).toBe('');
+    test('reads summaries up to 5,000,000 bytes and drops larger ones before parsing', () => {
+      // Pads a valid failing summary to an exact UTF-8 byte size; '€' is 3 bytes but 1 character.
+      const padded = (bytes) => {
+        const base = summary([failedTest('a.spec.tsx', 'renders')]);
+        const fixed = Buffer.byteLength(JSON.stringify({ ...base, padding: '' }), 'utf8');
+        const euros = Math.floor((bytes - fixed) / 3);
+        const padding = '€'.repeat(euros) + 'a'.repeat(bytes - fixed - euros * 3);
+        const content = JSON.stringify({ ...base, padding });
+        expect(Buffer.byteLength(content, 'utf8')).toBe(bytes);
+        return content;
+      };
+      const run = (bytes) => runCommentScript({ [reportName(19, 'chromium')]: padded(bytes) });
+
+      expect(run(5_000_000)).toContain('## ❌ CT Triage: 1 failing test');
+      expect(run(5_000_001)).toContain('## ⚠️ CT Triage: no report from 1 of 1 test run');
     });
 
     test('drops summaries that are not valid JSON', () => {
-      expect(runCommentScript({ [reportName(19, 'chromium')]: '{not json' })).toBe('');
+      expect(runCommentScript({ [reportName(19, 'chromium')]: '{not json' })).toContain(
+        '| ⚠️ React 19 · chromium | no report | no report |'
+      );
     });
 
     test('finds failures after the first 1000 tests', () => {
@@ -600,7 +664,8 @@ describe('ct-triage-comment script', () => {
         },
       });
 
-      expect(output).toBe('');
+      expect(output).not.toContain('1e+100');
+      expect(output).toContain('| ⚠️ React 19 · chromium | no report | no report |');
     });
 
     test('shows at most 6 groups of runs', () => {
