@@ -2,6 +2,7 @@ import React, { act, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { useForm } from 'react-hook-form';
+import { vi } from 'vitest';
 
 import {
   stringLabelFromYupMeta,
@@ -80,7 +81,7 @@ describe('wizFieldShowsErrorMessage', () => {
 
 describe('useWizRhfControl', () => {
   it('throws at render when WizTextInput is used without FormProvider or a control prop', () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
 
     const container = document.createElement('div');
     const root = createRoot(container);
@@ -97,11 +98,11 @@ describe('useWizRhfControl', () => {
     );
 
     root.unmount();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('throws at render when validateOnBlur is used with control-only mount (no FormProvider)', () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
 
     function ControlOnlyValidateOnBlurHarness() {
       const methods = useForm({ defaultValues: { notes: '' } });
@@ -123,6 +124,6 @@ describe('useWizRhfControl', () => {
     );
 
     root.unmount();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });

@@ -23,13 +23,13 @@ enabled.
   [keyboard model](#keyboard-model)); after that, `page.keyboard.type()` reaches the model.
 - **CT:** `setValue()` reaches `onCodeChange`. The missing alert is the
   `showBanner: false` suppression above, not a missing Monaco event.
-- **Jest:** test pure validators and parsers without Monaco.
+- **Vitest:** test pure validators and parsers without Monaco.
 
 ## what to test where
 
 | Layer | Tool | Responsibilities |
 |-------|------|------------------|
-| Unit | Jest | Schema/YAML validators, error messages, parsing (`yamlValidation.test.ts`, etc.) |
+| Unit | Vitest | Schema/YAML validators, error messages, parsing (`yamlValidation.test.ts`, etc.) |
 | Component | Playwright CT | Mount, Monaco visible, language/options, copy/download controls, **mock-driven** validation display, a11y where stable |
 | E2E | Playwright | Wizard navigation to YAML step, initial YAML from form, discard modals, editor readiness via `window.monacoEditor`, keyboard entry/exit and typed edits |
 | Manual | — | Screen reader announcements, error squiggle rendering |

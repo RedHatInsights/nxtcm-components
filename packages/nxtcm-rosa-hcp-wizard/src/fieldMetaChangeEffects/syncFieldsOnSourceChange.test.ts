@@ -1,4 +1,5 @@
 import type { UseFormSetValue } from 'react-hook-form';
+import { vi } from 'vitest';
 
 import type { ROSAHCPCluster } from '../types';
 import {
@@ -27,7 +28,7 @@ const setDefaultsWithValidateOpts = { shouldDirty: true, shouldTouch: false, sho
 
 describe('syncFieldsOnSourceChange', () => {
   it('sets replica defaults and clears compute count when autoscaling is enabled', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncFieldsOnSourceChange(setValue, autoscalingSyncRules, true);
 
@@ -45,7 +46,7 @@ describe('syncFieldsOnSourceChange', () => {
   });
 
   it('restores compute count and clears replicas when autoscaling is disabled', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncFieldsOnSourceChange(setValue, autoscalingSyncRules, false);
 
@@ -59,7 +60,7 @@ describe('syncFieldsOnSourceChange', () => {
   });
 
   it('clears inactive fields without applying setDefaults when clearOnly is set', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncFieldsOnSourceChange(setValue, autoscalingSyncRules, true, { clearOnly: true });
 
@@ -77,7 +78,7 @@ describe('syncFieldsOnSourceChange', () => {
   });
 
   it('applies shouldValidate when writing synced defaults for every sync branch', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncFieldsOnSourceChange(setValue, cidrDefaultSyncRules, true);
 
@@ -104,7 +105,7 @@ describe('syncFieldsOnSourceChange', () => {
   });
 
   it('does nothing when the current value matches no branch', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     syncFieldsOnSourceChange(setValue, autoscalingSyncRules, undefined);
 
