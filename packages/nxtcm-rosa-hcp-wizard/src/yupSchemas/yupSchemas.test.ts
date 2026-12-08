@@ -1,4 +1,3 @@
-import { vi } from 'vitest';
 import * as yup from 'yup';
 
 import {
@@ -28,52 +27,6 @@ import {
   wizardFieldMetaByPath,
 } from './index';
 import type { ValidationSchemaContext } from './types';
-
-vi.mock('cidr-tools', () => ({
-  overlapCidr: (a: string, b: string): boolean => {
-    const parse = (cidr: string): [number, number, number] => {
-      const [ip, mask] = cidr.split('/');
-      const bits = parseInt(mask, 10);
-      const num = ip.split('.').reduce((acc, octet) => (acc << 8) + parseInt(octet, 10), 0);
-      const maskVal = bits === 0 ? 0 : -(1 << (32 - bits));
-      return [num, bits, maskVal];
-    };
-    const [numA, , maskA] = parse(a);
-    const [numB, , maskB] = parse(b);
-    const startA = numA & maskA;
-    const startB = numB & maskB;
-    const wider = maskA > maskB ? maskA : maskB;
-    return (startA & wider) === (startB & wider);
-  },
-  containsCidr: (parent: string, child: string): boolean => {
-    const [parentIp, parentMask] = parent.split('/');
-    const parentBits = parseInt(parentMask, 10);
-    const parentNum = parentIp
-      .split('.')
-      .reduce((acc: number, o: string) => (acc << 8) + parseInt(o, 10), 0);
-    const maskVal = parentBits === 0 ? 0 : -(1 << (32 - parentBits));
-    const childIp = child.split('/')[0];
-    const childNum = childIp
-      .split('.')
-      .reduce((acc: number, o: string) => (acc << 8) + parseInt(o, 10), 0);
-    return (childNum & maskVal) === (parentNum & maskVal);
-  },
-}));
-
-vi.mock('ip-cidr', () => {
-  return {
-    default: class IPCIDR {
-      private ip: string;
-      constructor(cidr: string) {
-        this.ip = cidr.split('/')[0];
-      }
-      start(): { toString(): string } {
-        const { ip } = this;
-        return { toString: () => ip };
-      }
-    },
-  };
-});
 
 // ---------------------------------------------------------------------------
 // Helpers
