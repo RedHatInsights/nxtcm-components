@@ -7,7 +7,7 @@
   },
   "include": [
     "playwright/**/*",
-    "playwright.config.ts",
+    "playwright-e2e.config.ts",
     "playwright-ct.config.ts",
     "vite.e2e.config.ts",
     "e2e-app/**/*",

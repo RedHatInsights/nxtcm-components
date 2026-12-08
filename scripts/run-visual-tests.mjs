@@ -27,9 +27,13 @@ if (args.includes('--inside-container')) {
     throw new Error('PLAYWRIGHT_BROWSER must be chromium, firefox or webkit.');
   }
   process.exit(
-    run('npx', ['playwright', 'test', `--project=e2e-${browser}`, ...args], {
-      env: { ...process.env, PLAYWRIGHT_INCLUDE_VISUAL_TESTS: 'true' },
-    })
+    run(
+      'npx',
+      ['playwright', 'test', '-c', 'playwright-e2e.config.ts', `--project=e2e-${browser}`, ...args],
+      {
+        env: { ...process.env, PLAYWRIGHT_INCLUDE_VISUAL_TESTS: 'true' },
+      }
+    )
   );
 }
 

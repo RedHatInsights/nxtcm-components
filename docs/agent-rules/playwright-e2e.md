@@ -17,7 +17,7 @@ playwright/
   focus-fixtures.ts          # tabKey, shiftTabKey, expectFocusedAfterClick; shared with CT, set per engine in browsers.ts
   focus-helpers.ts           # tabUntilFocused, focusWithKeyboard, expectFocusVisible; shared with CT
   index.tsx                  # E2E app entry
-playwright.config.ts         # root E2E config (port ~3200)
+playwright-e2e.config.ts     # root E2E config (port 3200); pass it with -c to direct playwright calls
 ```
 
 Package context: [`packages/nxtcm-rosa-hcp-wizard/AGENTS.md`](../../packages/nxtcm-rosa-hcp-wizard/AGENTS.md).
@@ -56,7 +56,7 @@ screenshots capture the entire step form, including fields below the viewport.
 Viewport screenshots capture the top of the desktop viewport (1280 × 720), with
 the surrounding wizard layout; content below a scroll boundary is not included.
 Tests wait for the intended state and fonts, reset scroll positions, and use the
-shared animation, caret, and comparison settings from `playwright.config.ts`.
+shared animation, caret, and comparison settings from `playwright-e2e.config.ts`.
 The Roles step uses a fixed custom operator-role prefix entered through the UI,
 so its CLI command and the Review summary remain identical across runs.
 
