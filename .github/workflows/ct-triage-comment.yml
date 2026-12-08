@@ -12,8 +12,11 @@ permissions:
 concurrency:
   group: ct-triage-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
   # queue rather than cancel: a re-run of an older CI run must not cancel the current head's
-  # update. the queued run skips itself once it sees the PR head has moved.
+  # update, whether it is running or waiting. queued runs skip themselves once the PR head has
+  # moved. `queue: max` keeps every waiting run (the default keeps one); actionlint 1.7.12
+  # doesn't know the key yet: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency
   cancel-in-progress: false
+  queue: max
 
 jobs:
   comment:
@@ -106,12 +109,11 @@ jobs:
           mkdir -p ct-reports
 
           # every CT job in the run, so a job that uploaded nothing still counts as a run
-          # without a report instead of being left out of the comment.
-          if ! gh api --paginate "repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" \
+          # without a report instead of being left out of the comment. without this list a
+          # missing run can't be told apart from a passing one, so a failed lookup stops the job.
+          gh api --paginate "repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" \
             --jq '.jobs[].name | capture("^Component Tests \\(React (?<react>[0-9]{1,3}), (?<browser>[a-z]{1,20})\\)$")
-              | "playwright-ct-report-react-\(.react)-\(.browser)"' > expected-runs.txt; then
-            : > expected-runs.txt
-          fi
+              | "playwright-ct-report-react-\(.react)-\(.browser)"' > expected-runs.txt
 
           if ! gh api "repos/${REPO}/actions/runs/${RUN_ID}/artifacts?per_page=100" > artifacts.json; then
             echo '{}' > artifacts.json

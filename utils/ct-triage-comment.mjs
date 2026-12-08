@@ -494,6 +494,8 @@ function buildFailingComment(reports, failures, context, limits) {
   const failedCount = complete ? failed.length : Math.max(failed.length, maxFailed);
   const flakyCount = complete ? flaky.length : Math.max(flaky.length, maxFlaky);
   const open = failedCount + flakyCount <= EXPAND_THRESHOLD ? ' open' : '';
+  // A test can only be called exclusive to some runs when every run has all its records.
+  const exclusive = complete && validReports.length === reports.length;
 
   const multipleRuns = reports.length > 1;
   const scope = multipleRuns ? ` across ${reports.length} test runs` : '';
@@ -514,7 +516,8 @@ function buildFailingComment(reports, failures, context, limits) {
     }
   }
 
-  renderRunTable(lines, reports, context, multipleRuns && failed.length > 0 ? onlyInRun : null);
+  const showOnlyInRun = multipleRuns && failed.length > 0 && exclusive;
+  renderRunTable(lines, reports, context, showOnlyInRun ? onlyInRun : null);
   if (multipleRuns) {
     lines.push(
       '<sub>A test that fails or is flaky in several runs is counted in each of them.</sub>'
@@ -546,10 +549,10 @@ function buildFailingComment(reports, failures, context, limits) {
     let title;
     if (validCount === 1) {
       title = 'Failing tests';
-    } else if (group.reports.length === validCount) {
+    } else if (group.reports.length === reports.length) {
       title = `Fail in all ${validCount} runs`;
     } else {
-      title = `Only in ${labels.join(', ')}`;
+      title = `${exclusive ? 'Only' : 'Seen'} in ${labels.join(', ')}`;
     }
 
     lines.push(`<details${open}>`);

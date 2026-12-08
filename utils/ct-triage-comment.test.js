@@ -277,7 +277,7 @@ describe('ct-triage-comment script', () => {
         [reportName(19, 'chromium')]: null,
       });
 
-      expect(output).toContain('| ⚠️ React 19 · chromium | no report | — | no report |');
+      expect(output).toContain('| ⚠️ React 19 · chromium | no report | no report |');
     });
   });
 
@@ -329,7 +329,7 @@ describe('ct-triage-comment script', () => {
       );
 
       expect(output).toContain(
-        `| ⚠️ React 19 · chromium | no report | — | no report | [download](https://github.com/${REPO}/actions/runs/${RUN_ID}/artifacts/102) |`
+        `| ⚠️ React 19 · chromium | no report | no report | [download](https://github.com/${REPO}/actions/runs/${RUN_ID}/artifacts/102) |`
       );
     });
 
@@ -429,7 +429,7 @@ describe('ct-triage-comment script', () => {
         [reportName(19, 'chromium')]: { ...passingSummary(), reporterOutputFound: false },
       });
 
-      expect(output).toContain('| ⚠️ React 19 · chromium | no report | — | no report |');
+      expect(output).toContain('| ⚠️ React 19 · chromium | no report | no report |');
     });
 
     test('reports missing results instead of a pass when a run has no summary', () => {
@@ -473,7 +473,7 @@ describe('ct-triage-comment script', () => {
       );
 
       expect(output.startsWith('<!-- ct-triage-comment state=failing -->\n')).toBe(true);
-      expect(output).toContain('| ⚠️ React 19 · webkit | no report | — | no report |');
+      expect(output).toContain('| ⚠️ React 19 · webkit | no report | no report |');
     });
 
     test('ignores expected run names that are not CT reports', () => {
@@ -594,6 +594,39 @@ describe('ct-triage-comment script', () => {
 
       expect(output).toContain('## ❌ CT Triage: 100 failing tests');
       expect(output).toContain('file\\-1100\\.spec\\.tsx');
+    });
+
+    test('does not call failures exclusive to a run when a summary is missing records', () => {
+      // Run B reports 1,001 failures but keeps only the first 1,000 records, so the shared
+      // last test is dropped from B and looks like it only fails in A.
+      const tests = Array.from({ length: 1_001 }, (_, index) =>
+        failedTest(`file-${index}.spec.tsx`, `test-${index}`)
+      );
+      const output = runCommentScript({
+        [reportName(19, 'chromium')]: summary([tests[1_000]]),
+        [reportName(19, 'firefox')]: { totals: { total: 1001, failed: 1001, flaky: 0 }, tests },
+      });
+
+      expect(output).not.toContain('Only in this run');
+      expect(output).not.toContain('Only in React');
+      expect(output).toContain('<summary><b>Seen in React 19 · chromium (1)</b>');
+      expect(output).toContain('<summary><b>Seen in React 19 · firefox (1000)</b>');
+    });
+
+    test('does not call failures exclusive or shared by all runs when a run has no report', () => {
+      const shared = failedTest('shared.spec.tsx', 'fails everywhere');
+      const output = runCommentScript({
+        [reportName(18, 'chromium')]: summary([shared]),
+        [reportName(19, 'chromium')]: summary([shared, failedTest('b.spec.tsx', 'only here')]),
+        [reportName(19, 'firefox')]: null,
+      });
+
+      expect(output).not.toContain('Only in');
+      expect(output).not.toContain('Fail in all');
+      expect(output).toContain(
+        '<summary><b>Seen in React 18 · chromium, React 19 · chromium (1)</b>'
+      );
+      expect(output).toContain('<summary><b>Seen in React 19 · chromium (1)</b>');
     });
 
     test('keeps at most 1000 failure records per run and reports the rest as unlisted', () => {

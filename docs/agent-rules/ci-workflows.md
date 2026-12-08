@@ -65,10 +65,11 @@ the component test job produces structured output consumed by downstream automat
    - the comment starts with a hidden `<!-- ct-triage-comment state=… -->` marker and is edited in place on later runs instead of posting a new one
    - it lists each leg with a download link to its report artifact, merges the same test across legs, and groups failures by the legs they failed in, inside `<details>` sections that start collapsed above 5 failing or flaky tests
    - a new comment is only created when CI fails with CT failures or flaky tests; once every leg passes, an existing comment is changed to a passing message that lists the legs checked
-   - the expected legs come from the run's `Component Tests (React <n>, <browser>)` jobs, so a leg that uploaded no artifact still appears
+   - the expected legs come from the run's `Component Tests (React <n>, <browser>)` jobs, so a leg that uploaded no artifact still appears; if that job list can't be fetched, the job stops and leaves the comment unchanged
+   - a failure is only labelled as exclusive to some legs ("Only in …", the "Only in this run" column) when every leg has a complete summary; otherwise groups are titled "Seen in …" and the column is hidden
    - a leg whose summary is missing, unreadable, or empty (the fallback written when Playwright produced no results) is shown as "no report" and never counts as passing; when no leg has failing or flaky tests, the comment says which legs have no report, and this only updates an existing comment
    - when CI passes and the PR has no triage comment, the job stops before downloading anything
-   - runs for a commit that is no longer the PR head are skipped, and a `concurrency` group queues runs for the same branch so they never edit the comment at once (queued, not cancelled, so a re-run of an older CI run can't cancel the current head's update)
+   - runs for a commit that is no longer the PR head are skipped, and a `concurrency` group queues runs for the same branch so they never edit the comment at once (`cancel-in-progress: false` with `queue: max`, so a re-run of an older CI run can't cancel the current head's running or waiting update; actionlint 1.7.12 doesn't recognize `queue` yet)
 
 ## adding a new CI job
 
