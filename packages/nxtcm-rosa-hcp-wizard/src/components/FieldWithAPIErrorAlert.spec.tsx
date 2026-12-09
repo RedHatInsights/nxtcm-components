@@ -2,15 +2,15 @@ import { expect, test } from '@/playwright/ct-fixture';
 
 import { defaultRosaHcpWizardStrings } from '../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../test-helpers';
-import type { FieldWithAPIErrorAlertStory } from './FieldWithAPIErrorAlert.story';
+import type { FieldWithAPIErrorAlertGallery } from './FieldWithAPIErrorAlert.gallery';
 
 test.describe('FieldWithAPIErrorAlert', () => {
   test('passes accessibility check with error details and retry action', async ({
     mount,
     page,
   }) => {
-    const component = await mount<typeof FieldWithAPIErrorAlertStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertStory',
+    const component = await mount<typeof FieldWithAPIErrorAlertGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertGallery',
       { error: 'There has been an error', retry: true }
     );
 
@@ -35,8 +35,8 @@ test.describe('FieldWithAPIErrorAlert', () => {
   });
 
   test('shows alert and message body when string error is provided', async ({ mount, page }) => {
-    const component = await mount<typeof FieldWithAPIErrorAlertStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertStory',
+    const component = await mount<typeof FieldWithAPIErrorAlertGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertGallery',
       { error: 'There has been an error' }
     );
 
@@ -50,8 +50,8 @@ test.describe('FieldWithAPIErrorAlert', () => {
     mount,
     page,
   }) => {
-    const component = await mount<typeof FieldWithAPIErrorAlertStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertStory',
+    const component = await mount<typeof FieldWithAPIErrorAlertGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertGallery',
       { error: true }
     );
 
@@ -63,8 +63,8 @@ test.describe('FieldWithAPIErrorAlert', () => {
   });
 
   test('does not show alert when isFetching is true', async ({ mount, page }) => {
-    const component = await mount<typeof FieldWithAPIErrorAlertStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertStory',
+    const component = await mount<typeof FieldWithAPIErrorAlertGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWithAPIErrorAlert/FieldWithAPIErrorAlertGallery',
       { error: 'There has been an error', isFetching: true, isValidation: true }
     );
 

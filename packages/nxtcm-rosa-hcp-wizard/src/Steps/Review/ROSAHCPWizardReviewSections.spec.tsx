@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { ROSAHCPWizardReviewSectionsMount } from './ROSAHCPWizardReviewSections.story';
+import type { ROSAHCPWizardReviewSectionsMount } from './ROSAHCPWizardReviewSections.gallery';
 
 test.describe('ROSAHCPWizardReviewSections', () => {
   test('should render hook output with sections', async ({ mount }) => {

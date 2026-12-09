@@ -8,13 +8,13 @@ import type {
   YamlEditorStepMount,
   YamlEditorStepNoPrimarySchemaMount,
   YamlEditorStepValidationMount,
-} from './RosaHcpYamlEditorStep.story';
+} from './RosaHcpYamlEditorStep.gallery';
 
 const s = defaultRosaHcpWizardStrings.yamlEditor;
 const EDITOR_NAME = s.title;
-const VALIDATION_STORY =
+const VALIDATION_GALLERY =
   'nxtcm-rosa-hcp-wizard/Steps/YamlEditor/RosaHcpYamlEditorStep/YamlEditorStepValidationMount';
-const NO_PRIMARY_STORY =
+const NO_PRIMARY_GALLERY =
   'nxtcm-rosa-hcp-wizard/Steps/YamlEditor/RosaHcpYamlEditorStep/YamlEditorStepNoPrimarySchemaMount';
 
 type MonacoTestHandle = { getValue: () => string; setValue: (value: string) => void };
@@ -48,7 +48,7 @@ async function showSchemaErrors(component: Locator): Promise<void> {
 // Helper to wait for Monaco editor to be ready
 
 async function waitForMonaco(component: Locator): Promise<void> {
-  // Some stories have no generated YAML, so wait for the accessible editor itself.
+  // Some galleries have no generated YAML, so wait for the accessible editor itself.
   await component.getByRole('textbox', { name: EDITOR_NAME }).waitFor({ timeout: 10000 });
 }
 
@@ -100,7 +100,7 @@ test.describe('RosaHcpYamlEditorStep - Monaco Integration', () => {
     });
 
     test('hides the schema toggle when no schema is primary', async ({ mount }) => {
-      const component = await mount<typeof YamlEditorStepNoPrimarySchemaMount>(NO_PRIMARY_STORY);
+      const component = await mount<typeof YamlEditorStepNoPrimarySchemaMount>(NO_PRIMARY_GALLERY);
 
       await waitForMonaco(component);
 
@@ -409,7 +409,7 @@ test.describe('RosaHcpYamlEditorStep - Monaco Integration', () => {
 
   test.describe('Validation Feedback', () => {
     test('renders an empty polite live region before any error is shown', async ({ mount }) => {
-      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_STORY);
+      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_GALLERY);
 
       await waitForMonaco(component);
 
@@ -420,7 +420,7 @@ test.describe('RosaHcpYamlEditorStep - Monaco Integration', () => {
     });
 
     test('shows the validation alert inside the live region', async ({ mount }) => {
-      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_STORY);
+      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_GALLERY);
 
       await waitForMonaco(component);
       await showSchemaErrors(component);
@@ -432,7 +432,7 @@ test.describe('RosaHcpYamlEditorStep - Monaco Integration', () => {
     });
 
     test('pluralizes the error count', async ({ mount }) => {
-      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_STORY, {
+      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_GALLERY, {
         invalidLineCount: 2,
       });
 
@@ -445,7 +445,7 @@ test.describe('RosaHcpYamlEditorStep - Monaco Integration', () => {
     });
 
     test('clears the alert once the YAML is valid again', async ({ mount, page }) => {
-      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_STORY);
+      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_GALLERY);
 
       await waitForMonaco(component);
       await showSchemaErrors(component);
@@ -476,7 +476,7 @@ test.describe('RosaHcpYamlEditorStep - Monaco Integration', () => {
     test('has no accessibility violations while the validation alert is shown', async ({
       mount,
     }) => {
-      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_STORY);
+      const component = await mount<typeof YamlEditorStepValidationMount>(VALIDATION_GALLERY);
 
       await waitForMonaco(component);
       await showSchemaErrors(component);

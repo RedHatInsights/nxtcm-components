@@ -4,7 +4,7 @@ import { IMDS } from '../../../constants';
 import rosaHcpWizardFixtures from '../../../ROSAHCPWizard.fixtures';
 import { defaultRosaHcpWizardStrings } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../../test-helpers';
-import type { MachinePoolsAdvancedSectionMount } from './MachinePoolsAdvancedSection.story';
+import type { MachinePoolsAdvancedSectionMount } from './MachinePoolsAdvancedSection.gallery';
 
 const mp = defaultRosaHcpWizardStrings.machinePools;
 const sg = defaultRosaHcpWizardStrings.securityGroups;

@@ -4,7 +4,7 @@ import { checkAccessibility } from '../../test-helpers';
 import type {
   ReviewFieldValueWithComplexChildren,
   ReviewFieldValueWithLockMount,
-} from './ReviewFieldRowShared.story';
+} from './ReviewFieldRowShared.gallery';
 
 test.describe('ReviewFieldValueWithLock', () => {
   test('should render children content', async ({ mount }) => {

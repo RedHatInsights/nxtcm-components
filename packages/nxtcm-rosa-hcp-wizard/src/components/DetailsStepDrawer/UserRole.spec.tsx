@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { UserRoleMount } from './UserRole.story';
+import type { UserRoleMount } from './UserRole.gallery';
 
 test.describe('UserRole', () => {
   test('should render check linked section', async ({ mount }) => {

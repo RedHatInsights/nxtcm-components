@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { TabGroupMount } from './TabGroup.story';
+import type { TabGroupMount } from './TabGroup.gallery';
 
 test.describe('TabGroup', () => {
   test('should render all tab buttons', async ({ mount }) => {

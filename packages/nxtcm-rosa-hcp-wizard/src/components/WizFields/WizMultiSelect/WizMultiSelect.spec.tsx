@@ -12,7 +12,7 @@ import type {
   WizMultiSelectSecurityGroupsHarness,
   WizMultiSelectSubmitValidationHarness,
   WizMultiSelectYupMetaHarness,
-} from './WizMultiSelect.story';
+} from './WizMultiSelect.gallery';
 import {
   WIZ_MULTI_API_ERROR_DETAIL,
   WIZ_MULTI_API_ERROR_FIELD_LABEL,
@@ -26,7 +26,7 @@ import {
   WIZ_MULTI_VALUE_STATUS_LABEL,
   WIZ_MULTI_YUP_META_HELPER,
   WIZ_MULTI_YUP_META_LABEL,
-} from './WizMultiSelect.story-data';
+} from './WizMultiSelect.gallery-data';
 
 // Scan the field together with portalled menus, tooltips, and error details.
 async function checkOverlayAccessibility(page: Page): Promise<void> {

@@ -1,28 +1,28 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { TotalClustersStory } from './TotalClusters.story';
+import type { TotalClustersGallery } from './TotalClusters.gallery';
 
 test.describe('TotalClusters', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 67 } }
     );
     await checkAccessibility({ component });
   });
 
   test('should display the total cluster count', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 67 } }
     );
     await expect(component.getByTestId('total-clusters')).toContainText('67');
   });
 
   test('should render the default title', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 67 } }
     );
     const title = component.getByTestId('total-clusters-title');
@@ -31,48 +31,48 @@ test.describe('TotalClusters', () => {
   });
 
   test('should display the total label', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 67 } }
     );
     await expect(component.getByText('managed clusters')).toBeVisible();
   });
 
   test('should render with zero total', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 0 } }
     );
     await expect(component.getByTestId('total-clusters')).toContainText('0');
   });
 
   test('should render with high counts', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 9999 } }
     );
     await expect(component.getByTestId('total-clusters')).toContainText('9999');
   });
 
   test('should render count as plain text when onViewMore is not provided', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 67 } }
     );
     await expect(component.getByRole('button', { name: '67' })).toBeHidden();
   });
 
   test('should render count as clickable link when onViewMore is provided', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { data: { total: 67 }, onViewMore: true }
     );
     await expect(component.getByRole('button', { name: '67' })).toBeVisible();
   });
 
   test('should call onViewMore when count is clicked', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       {
         data: { total: 67 },
         onViewMore: true,
@@ -89,8 +89,8 @@ test.describe('TotalClusters', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading cluster count')).toBeVisible();
@@ -98,16 +98,16 @@ test.describe('TotalClusters', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading cluster count')).toBeVisible();
   });
 
   test('should still show title when loading', async ({ mount }) => {
-    const component = await mount<typeof TotalClustersStory>(
-      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersStory',
+    const component = await mount<typeof TotalClustersGallery>(
+      'nxtcm-dashboard/TotalClusters/TotalClusters/TotalClustersGallery',
       { isLoading: true }
     );
     await expect(component.getByTestId('total-clusters-title')).toBeVisible();

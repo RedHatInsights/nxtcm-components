@@ -1,30 +1,31 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { CVECardStory } from './CVECard.story';
+import type { CVECardGallery } from './CVECard.gallery';
 
-const mockCVEData: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> =
-  [
-    {
-      severity: 'critical',
-      count: 24,
-      label: 'Critical severity CVEs on your associated',
-      onViewClick: true,
-      viewLinkText: 'View critical CVEs',
-    },
-    {
-      severity: 'important',
-      count: 147,
-      label: 'Important severity CVEs on your associated',
-      onViewClick: true,
-      viewLinkText: 'View important CVEs',
-    },
-  ];
+const mockCVEData: NonNullable<
+  NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
+> = [
+  {
+    severity: 'critical',
+    count: 24,
+    label: 'Critical severity CVEs on your associated',
+    onViewClick: true,
+    viewLinkText: 'View critical CVEs',
+  },
+  {
+    severity: 'important',
+    count: 147,
+    label: 'Important severity CVEs on your associated',
+    onViewClick: true,
+    viewLinkText: 'View important CVEs',
+  },
+];
 
 test.describe('CVECard', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -33,8 +34,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render the card with default title', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -43,8 +44,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render custom title when provided', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
         title: 'Security Vulnerabilities',
@@ -54,8 +55,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render the default description', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -65,8 +66,8 @@ test.describe('CVECard', () => {
 
   test('should render custom description when provided', async ({ mount }) => {
     const customDescription = 'Custom CVE description';
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
         description: customDescription,
@@ -76,8 +77,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render the correct count for critical CVEs', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -91,8 +92,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render the correct count for important CVEs', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -106,8 +107,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render severity labels correctly', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -117,8 +118,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render view links when onViewClick is provided', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -129,7 +130,7 @@ test.describe('CVECard', () => {
   });
 
   test('should call onViewClick when critical CVE link is clicked', async ({ mount }) => {
-    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> = [
+    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']> = [
       {
         severity: 'critical',
         count: 24,
@@ -139,8 +140,8 @@ test.describe('CVECard', () => {
       },
     ];
 
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: data,
       }
@@ -158,7 +159,7 @@ test.describe('CVECard', () => {
   });
 
   test('should call onViewClick when important CVE link is clicked', async ({ mount }) => {
-    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> = [
+    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']> = [
       {
         severity: 'important',
         count: 147,
@@ -168,8 +169,8 @@ test.describe('CVECard', () => {
       },
     ];
 
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: data,
       }
@@ -187,7 +188,7 @@ test.describe('CVECard', () => {
   });
 
   test('should not render view link when onViewClick is not provided', async ({ mount }) => {
-    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> = [
+    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']> = [
       {
         severity: 'critical',
         count: 10,
@@ -195,8 +196,8 @@ test.describe('CVECard', () => {
       },
     ];
 
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: data,
       }
@@ -205,8 +206,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render multiple CVE severities', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
       }
@@ -216,8 +217,8 @@ test.describe('CVECard', () => {
   });
 
   test('should apply custom className when provided', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: mockCVEData,
         className: 'custom-class',
@@ -230,7 +231,7 @@ test.describe('CVECard', () => {
   });
 
   test('should use default view link text when not provided', async ({ mount }) => {
-    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> = [
+    const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']> = [
       {
         severity: 'critical',
         count: 5,
@@ -239,8 +240,8 @@ test.describe('CVECard', () => {
       },
     ];
 
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         cveData: data,
       }
@@ -258,8 +259,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         isLoading: true,
         cveData: mockCVEData,
@@ -270,8 +271,8 @@ test.describe('CVECard', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof CVECardStory>(
-      'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+    const component = await mount<typeof CVECardGallery>(
+      'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
       {
         isLoading: true,
       }
@@ -281,18 +282,19 @@ test.describe('CVECard', () => {
 });
 
 test('should render with single CVE severity', async ({ mount }) => {
-  const singleData: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> =
-    [
-      {
-        severity: 'critical',
-        count: 10,
-        label: 'Critical severity CVEs',
-        onViewClick: true,
-      },
-    ];
+  const singleData: NonNullable<
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
+  > = [
+    {
+      severity: 'critical',
+      count: 10,
+      label: 'Critical severity CVEs',
+      onViewClick: true,
+    },
+  ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: singleData,
     }
@@ -302,8 +304,8 @@ test('should render with single CVE severity', async ({ mount }) => {
 });
 
 test('should render with empty cveData array', async ({ mount }) => {
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     { cveData: [] }
   );
   await expect(component.getByText('CVEs').first()).toBeVisible();
@@ -311,7 +313,7 @@ test('should render with empty cveData array', async ({ mount }) => {
 });
 
 test('should render CVE with count of 0', async ({ mount }) => {
-  const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> = [
+  const data: NonNullable<NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']> = [
     {
       severity: 'critical',
       count: 0,
@@ -319,16 +321,16 @@ test('should render CVE with count of 0', async ({ mount }) => {
       onViewClick: true,
     },
   ];
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     { cveData: data }
   );
   await expect(component.getByText('0')).toBeVisible();
 });
 
 test('should render links as buttons with correct role', async ({ mount }) => {
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mockCVEData,
     }
@@ -338,8 +340,8 @@ test('should render links as buttons with correct role', async ({ mount }) => {
 });
 
 test('should apply custom className when provided', async ({ mount }) => {
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mockCVEData,
       className: 'custom-class',
@@ -349,8 +351,8 @@ test('should apply custom className when provided', async ({ mount }) => {
 });
 
 test('should render icons for different severity levels', async ({ mount }) => {
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mockCVEData,
     }
@@ -360,7 +362,7 @@ test('should render icons for different severity levels', async ({ mount }) => {
 
 test('should handle multiple CVE severities in order', async ({ mount }) => {
   const multiSeverityData: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'critical',
@@ -375,8 +377,8 @@ test('should handle multiple CVE severities in order', async ({ mount }) => {
       onViewClick: true,
     },
   ];
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: multiSeverityData,
     }
@@ -388,7 +390,7 @@ test('should handle multiple CVE severities in order', async ({ mount }) => {
 
 test('should render with only critical severity data', async ({ mount }) => {
   const criticalOnly: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'critical',
@@ -398,8 +400,8 @@ test('should render with only critical severity data', async ({ mount }) => {
     },
   ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: criticalOnly,
     }
@@ -410,7 +412,7 @@ test('should render with only critical severity data', async ({ mount }) => {
 
 test('should render with only important severity data', async ({ mount }) => {
   const importantOnly: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'important',
@@ -420,8 +422,8 @@ test('should render with only important severity data', async ({ mount }) => {
     },
   ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: importantOnly,
     }
@@ -432,7 +434,7 @@ test('should render with only important severity data', async ({ mount }) => {
 
 test('should handle large CVE counts', async ({ mount }) => {
   const largeCountData: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'critical',
@@ -442,8 +444,8 @@ test('should handle large CVE counts', async ({ mount }) => {
     },
   ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: largeCountData,
     }
@@ -452,8 +454,8 @@ test('should handle large CVE counts', async ({ mount }) => {
 });
 
 test('should render view links with proper button role', async ({ mount }) => {
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mockCVEData,
     }
@@ -467,7 +469,7 @@ test('should render view links with proper button role', async ({ mount }) => {
 
 test('should not render buttons when no onViewClick provided', async ({ mount }) => {
   const dataWithoutCallback: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'critical',
@@ -476,8 +478,8 @@ test('should not render buttons when no onViewClick provided', async ({ mount })
     },
   ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: dataWithoutCallback,
     }
@@ -486,8 +488,8 @@ test('should not render buttons when no onViewClick provided', async ({ mount })
 });
 
 test('should render custom title and description', async ({ mount }) => {
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mockCVEData,
       title: 'Custom Title',
@@ -501,8 +503,8 @@ test('should render custom title and description', async ({ mount }) => {
 
 test('should render with very long custom description', async ({ mount }) => {
   const longDescription = 'This is a very long description '.repeat(10);
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mockCVEData,
       description: longDescription,
@@ -514,7 +516,7 @@ test('should render with very long custom description', async ({ mount }) => {
 
 test('should handle CVE data with custom view link text', async ({ mount }) => {
   const customTextData: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'critical',
@@ -525,8 +527,8 @@ test('should handle CVE data with custom view link text', async ({ mount }) => {
     },
   ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: customTextData,
     }
@@ -535,24 +537,25 @@ test('should handle CVE data with custom view link text', async ({ mount }) => {
 });
 
 test('should render multiple CVE types with different counts', async ({ mount }) => {
-  const mixedData: NonNullable<NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']> =
-    [
-      {
-        severity: 'critical',
-        count: 5,
-        label: 'Critical Issues',
-        onViewClick: true,
-      },
-      {
-        severity: 'important',
-        count: 150,
-        label: 'Important Issues',
-        onViewClick: true,
-      },
-    ];
+  const mixedData: NonNullable<
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
+  > = [
+    {
+      severity: 'critical',
+      count: 5,
+      label: 'Critical Issues',
+      onViewClick: true,
+    },
+    {
+      severity: 'important',
+      count: 150,
+      label: 'Important Issues',
+      onViewClick: true,
+    },
+  ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mixedData,
     }
@@ -563,7 +566,7 @@ test('should render multiple CVE types with different counts', async ({ mount })
 
 test('should render with minimal props', async ({ mount }) => {
   const minimalData: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'critical',
@@ -572,8 +575,8 @@ test('should render with minimal props', async ({ mount }) => {
     },
   ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: minimalData,
     }
@@ -584,7 +587,7 @@ test('should render with minimal props', async ({ mount }) => {
 
 test('should handle clicking view link multiple times', async ({ mount }) => {
   const dataWithCounter: NonNullable<
-    NonNullable<React.ComponentProps<typeof CVECardStory>>['cveData']
+    NonNullable<React.ComponentProps<typeof CVECardGallery>>['cveData']
   > = [
     {
       severity: 'critical',
@@ -594,8 +597,8 @@ test('should handle clicking view link multiple times', async ({ mount }) => {
     },
   ];
 
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: dataWithCounter,
     }
@@ -616,8 +619,8 @@ test('should handle clicking view link multiple times', async ({ mount }) => {
 });
 
 test('should display correct icon colors for severity levels', async ({ mount }) => {
-  const component = await mount<typeof CVECardStory>(
-    'nxtcm-dashboard/CVECard/CVECard/CVECardStory',
+  const component = await mount<typeof CVECardGallery>(
+    'nxtcm-dashboard/CVECard/CVECard/CVECardGallery',
     {
       cveData: mockCVEData,
     }

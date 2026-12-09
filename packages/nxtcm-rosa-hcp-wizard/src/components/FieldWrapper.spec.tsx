@@ -2,12 +2,12 @@ import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../test-helpers';
 import { type FieldWrapperSize } from './FieldWrapper';
-import type { FieldWrapperStory } from './FieldWrapper.story';
+import type { FieldWrapperGallery } from './FieldWrapper.gallery';
 
 test.describe('FieldWrapper', () => {
   test('passes accessibility check with a labeled field', async ({ mount }) => {
-    const component = await mount<typeof FieldWrapperStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperStory',
+    const component = await mount<typeof FieldWrapperGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperGallery',
       { variant: 'field' }
     );
 
@@ -16,8 +16,8 @@ test.describe('FieldWrapper', () => {
   });
 
   test('passes accessibility check with field footer and additional content', async ({ mount }) => {
-    const component = await mount<typeof FieldWrapperStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperStory',
+    const component = await mount<typeof FieldWrapperGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperGallery',
       { variant: 'footer' }
     );
 
@@ -30,8 +30,8 @@ test.describe('FieldWrapper', () => {
   });
 
   test('renders field content', async ({ mount }) => {
-    const component = await mount<typeof FieldWrapperStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperStory',
+    const component = await mount<typeof FieldWrapperGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperGallery',
       { variant: 'field' }
     );
 
@@ -39,8 +39,8 @@ test.describe('FieldWrapper', () => {
   });
 
   test('renders additional content below the field', async ({ mount }) => {
-    const component = await mount<typeof FieldWrapperStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperStory',
+    const component = await mount<typeof FieldWrapperGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperGallery',
       { variant: 'additional' }
     );
 
@@ -57,8 +57,8 @@ test.describe('FieldWrapper', () => {
       mount,
       page,
     }) => {
-      await mount<typeof FieldWrapperStory>(
-        'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperStory',
+      await mount<typeof FieldWrapperGallery>(
+        'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperGallery',
         {
           variant: 'sized',
           size,
@@ -83,8 +83,8 @@ test.describe('FieldWrapper', () => {
   }
 
   test('renders full-width blocks alongside fields', async ({ mount }) => {
-    const component = await mount<typeof FieldWrapperStory>(
-      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperStory',
+    const component = await mount<typeof FieldWrapperGallery>(
+      'nxtcm-rosa-hcp-wizard/components/FieldWrapper/FieldWrapperGallery',
       { variant: 'full' }
     );
 

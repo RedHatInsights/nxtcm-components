@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import rosaHcpWizardFixtures from '../../../ROSAHCPWizard.fixtures';
-import type { RosaHcpWizardBodyMount } from '../../../ROSAHCPWizardBody.story';
+import type { RosaHcpWizardBodyMount } from '../../../ROSAHCPWizardBody.gallery';
 import { defaultRosaHcpWizardStrings } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../../test-helpers';
 import type { Resource, Role } from '../../../types';
@@ -12,7 +12,7 @@ import {
   mockVersionsLatestDefaultPrevious,
   rolesWithInstallerVersion412,
 } from './Details.fixtures';
-import type { DetailsMount } from './Details.story';
+import type { DetailsMount } from './Details.gallery';
 
 const mockResource = <TData,>(data: TData): Resource<TData> => ({
   data,

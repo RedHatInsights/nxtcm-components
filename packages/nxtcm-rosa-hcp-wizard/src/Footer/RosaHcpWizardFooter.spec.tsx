@@ -12,7 +12,7 @@ import {
   defaultRosaHcpWizardValidatorStrings,
 } from '../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../test-helpers';
-import type { RosaHcpWizardValidationMount } from './RosaHcpWizardFooter.story';
+import type { RosaHcpWizardValidationMount } from './RosaHcpWizardFooter.gallery';
 import {
   VALID_DETAILS_FORM_VALUES,
   VALID_REVIEW_SUBMIT_FORM_VALUES,

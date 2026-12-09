@@ -3,9 +3,9 @@ import { checkAccessibility } from '@/playwright/test-helpers';
 
 import { ClustersWithIssuesProps } from './ClustersWithIssues';
 import type {
-  ClustersWithIssuesStory,
+  ClustersWithIssuesGallery,
   ClustersWithIssuesWithConsoleLink,
-} from './ClustersWithIssues.story';
+} from './ClustersWithIssues.gallery';
 
 const defaultData: ClustersWithIssuesProps['data'] = {
   totalUnhealthy: 4,
@@ -28,32 +28,32 @@ const paginatedData: ClustersWithIssuesProps['data'] = {
 
 test.describe('ClustersWithIssues', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
     await checkAccessibility({ component });
   });
 
   test('should display the total unhealthy count', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
     await expect(component.getByTestId('unhealthy-count')).toContainText('4');
   });
 
   test('should display the danger icon', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
     await expect(component.getByTestId('unhealthy-icon')).toBeVisible();
   });
 
   test('should render cluster names in the table', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
 
@@ -64,8 +64,8 @@ test.describe('ClustersWithIssues', () => {
   });
 
   test('should render issue counts in the table', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
 
@@ -76,16 +76,16 @@ test.describe('ClustersWithIssues', () => {
   });
 
   test('should render the card title', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
     await expect(component.getByRole('heading', { name: 'Clusters with issues' })).toBeVisible();
   });
 
   test('should render a divider after the cluster count', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
     const countSection = component.getByTestId('unhealthy-count');
@@ -93,8 +93,8 @@ test.describe('ClustersWithIssues', () => {
   });
 
   test('should render table headers', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
 
@@ -105,8 +105,8 @@ test.describe('ClustersWithIssues', () => {
   test('should render cluster names as links when onClusterClick is provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       {
         data: defaultData,
         onClusterClick: true,
@@ -118,8 +118,8 @@ test.describe('ClustersWithIssues', () => {
   });
 
   test('should call onClusterClick when a cluster name is clicked', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       {
         data: defaultData,
         onClusterClick: true,
@@ -142,8 +142,8 @@ test.describe('ClustersWithIssues', () => {
   test('should render cluster names as plain text when onClusterClick is not provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
 
@@ -152,8 +152,8 @@ test.describe('ClustersWithIssues', () => {
   });
 
   test('should show empty state when no clusters', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: { totalUnhealthy: 0, clusters: [] } }
     );
 
@@ -162,8 +162,8 @@ test.describe('ClustersWithIssues', () => {
   });
 
   test('should not show pagination when no clusters', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: { totalUnhealthy: 0, clusters: [] } }
     );
 
@@ -175,8 +175,8 @@ test.describe('ClustersWithIssues', () => {
       totalUnhealthy: 1,
       clusters: [{ id: 'c1', name: 'prod-east', issues: 3 }],
     };
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: data }
     );
 
@@ -190,8 +190,8 @@ test.describe('ClustersWithIssues', () => {
       totalUnhealthy: 999,
       clusters: [{ id: 'c1', name: 'big-cluster', issues: 500 }],
     };
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: data }
     );
 
@@ -222,8 +222,8 @@ test.describe('ClustersWithIssues — open console link', () => {
   });
 
   test('should not render console column when onOpenConsole is not provided', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
 
@@ -244,24 +244,24 @@ test.describe('ClustersWithIssues — open console link', () => {
 
 test.describe('ClustersWithIssues — title tooltip', () => {
   test('should render the tooltip icon by default', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
     await expect(component.getByTestId('title-tooltip-icon')).toBeVisible();
   });
 
   test('should hide the tooltip icon when titleTooltip is empty', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData, titleTooltip: '' }
     );
     await expect(component.getByTestId('title-tooltip-icon')).toHaveCount(0);
   });
 
   test('should have an accessible label on the tooltip icon', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData }
     );
     await expect(
@@ -272,8 +272,8 @@ test.describe('ClustersWithIssues — title tooltip', () => {
 
 test.describe('ClustersWithIssues — pagination', () => {
   test('should show only first page of clusters by default', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: paginatedData, perPage: 5 }
     );
 
@@ -285,8 +285,8 @@ test.describe('ClustersWithIssues — pagination', () => {
   });
 
   test('should show pagination controls', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: paginatedData, perPage: 5 }
     );
 
@@ -294,8 +294,8 @@ test.describe('ClustersWithIssues — pagination', () => {
   });
 
   test('should navigate to next page', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: paginatedData, perPage: 5 }
     );
 
@@ -307,8 +307,8 @@ test.describe('ClustersWithIssues — pagination', () => {
   });
 
   test('should navigate to last page', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: paginatedData, perPage: 5 }
     );
 
@@ -329,8 +329,8 @@ test.describe('ClustersWithIssues — pagination', () => {
         { id: 'c3', name: 'c', issues: 3 },
       ],
     };
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: smallData, perPage: 5 }
     );
 
@@ -340,8 +340,8 @@ test.describe('ClustersWithIssues — pagination', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading clusters with issues')).toBeVisible();
@@ -349,8 +349,8 @@ test.describe('ClustersWithIssues — pagination', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading clusters with issues')).toBeVisible();
@@ -359,8 +359,8 @@ test.describe('ClustersWithIssues — pagination', () => {
   test('should render skeleton when isLoading is true even if data is provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof ClustersWithIssuesStory>(
-      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+    const component = await mount<typeof ClustersWithIssuesGallery>(
+      'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
       { data: defaultData, isLoading: true }
     );
     await expect(component.getByText('Loading clusters with issues')).toBeVisible();

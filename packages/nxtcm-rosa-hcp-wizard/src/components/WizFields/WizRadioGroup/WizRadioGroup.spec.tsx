@@ -11,7 +11,7 @@ import type {
   WizRadioGroupNumericMetaLabelHarness,
   WizRadioGroupSubmitValidationHarness,
   WizRadioGroupYupMetaHarness,
-} from './WizRadioGroup.story';
+} from './WizRadioGroup.gallery';
 import {
   WIZ_RADIO_GROUP_CALLER_ARIA_LABEL,
   WIZ_RADIO_GROUP_CONTROL_ONLY_STATUS,
@@ -29,7 +29,7 @@ import {
   WIZ_RADIO_GROUP_VALUE_STATUS_LABEL,
   WIZ_RADIO_GROUP_YUP_META_HELPER,
   WIZ_RADIO_GROUP_YUP_META_LABEL,
-} from './WizRadioGroup.story-data';
+} from './WizRadioGroup.gallery-data';
 
 test.describe('WizRadioGroup', () => {
   test('passes accessibility check', async ({ mount }) => {

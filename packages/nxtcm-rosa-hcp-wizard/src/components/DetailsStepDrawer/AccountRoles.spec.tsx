@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { AccountRolesMount } from './AccountRoles.story';
+import type { AccountRolesMount } from './AccountRoles.gallery';
 
 test.describe('AccountRoles', () => {
   test('should render account roles copy instruction', async ({ mount }) => {

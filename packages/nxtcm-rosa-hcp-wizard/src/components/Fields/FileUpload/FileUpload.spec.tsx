@@ -1,11 +1,11 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { FileUploadHarness } from './FileUpload.story';
+import type { FileUploadHarness } from './FileUpload.gallery';
 import {
   FILE_UPLOAD_HARNESS_HELPER_TEXT,
   FILE_UPLOAD_HARNESS_LABEL,
-} from './FileUpload.story-data';
+} from './FileUpload.gallery-data';
 
 test.describe('FileUpload', () => {
   test('passes accessibility check', async ({ mount }) => {

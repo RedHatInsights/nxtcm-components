@@ -5,7 +5,7 @@ import { expect, type MountResult, test } from '@/playwright/ct-fixture';
 import fixtures from '../../../ROSAHCPWizard.fixtures';
 import { defaultRosaHcpWizardStrings } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../../test-helpers';
-import type { RolesAndPoliciesMount } from './RolesAndPolicies.story';
+import type { RolesAndPoliciesMount } from './RolesAndPolicies.gallery';
 
 const rp = defaultRosaHcpWizardStrings.rolesAndPolicies;
 const oidcHint = defaultRosaHcpWizardStrings.oidcHint;

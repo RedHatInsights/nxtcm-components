@@ -1,9 +1,9 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../test-helpers';
-import type { UseGetDocsVersionMount } from './links.story';
+import type { UseGetDocsVersionMount } from './links.gallery';
 
-const story = 'nxtcm-rosa-hcp-wizard/constants/links/UseGetDocsVersionMount';
+const gallery = 'nxtcm-rosa-hcp-wizard/constants/links/UseGetDocsVersionMount';
 
 /** Builds a regex matching the literal base URL for a given docs major version. */
 const rosaDocsBase = (version: string): RegExp =>
@@ -16,7 +16,7 @@ const rosaDocsBase = (version: string): RegExp =>
 
 test.describe('useGetDocsVersion', () => {
   test('rendered documentation links pass accessibility check', async ({ mount }) => {
-    const component = await mount<typeof UseGetDocsVersionMount>(story);
+    const component = await mount<typeof UseGetDocsVersionMount>(gallery);
 
     await expect(component.getByRole('link')).toHaveCount(19);
     await expect(component.getByRole('link', { name: 'IAM RESOURCES', exact: true })).toBeVisible();
@@ -25,14 +25,14 @@ test.describe('useGetDocsVersion', () => {
 
   test.describe('version resolution — fallback behavior (no published overrides)', () => {
     test('should default to v4 docs when no clusterVersion is provided', async ({ mount }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story);
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery);
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
       ).toHaveAttribute('href', rosaDocsBase('4'));
     });
 
     test('should resolve to v4 docs for a v4 cluster version', async ({ mount }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story, {
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '4.16.2',
       });
       await expect(
@@ -41,7 +41,7 @@ test.describe('useGetDocsVersion', () => {
     });
 
     test('should fall back to v4 docs when cluster major is not published', async ({ mount }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story, {
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '5.1.0',
       });
       await expect(
@@ -50,7 +50,7 @@ test.describe('useGetDocsVersion', () => {
     });
 
     test('should fall back to v4 docs for an empty string cluster version', async ({ mount }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story, { clusterVersion: '' });
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery, { clusterVersion: '' });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
       ).toHaveAttribute('href', rosaDocsBase('4'));
@@ -61,7 +61,7 @@ test.describe('useGetDocsVersion', () => {
     test('should resolve to v4 docs when v4 cluster is selected and both v4 and v5 are published', async ({
       mount,
     }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story, {
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '4.16.2',
         docsVersions: ['4', '5'],
       });
@@ -73,7 +73,7 @@ test.describe('useGetDocsVersion', () => {
     test('should resolve to v5 docs when v5 cluster is selected and v5 is published', async ({
       mount,
     }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story, {
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '5.1.0',
         docsVersions: ['5'],
       });
@@ -85,7 +85,7 @@ test.describe('useGetDocsVersion', () => {
     test('should resolve to v5 docs when v5 cluster is selected and both v4 and v5 are published', async ({
       mount,
     }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story, {
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '5.1.0',
         docsVersions: ['4', '5'],
       });
@@ -97,7 +97,7 @@ test.describe('useGetDocsVersion', () => {
     test('should fall back to v4 docs when cluster major is 6 and only v4 and v5 are published', async ({
       mount,
     }) => {
-      const component = await mount<typeof UseGetDocsVersionMount>(story, {
+      const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '6.0.0',
         docsVersions: ['4', '5'],
       });
@@ -132,7 +132,7 @@ test.describe('useGetDocsVersion', () => {
 
     for (const key of linkKeys) {
       test(`${key} should contain the v5 docs base URL when v5 is resolved`, async ({ mount }) => {
-        const component = await mount<typeof UseGetDocsVersionMount>(story, {
+        const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
           clusterVersion: '5.1.0',
           docsVersions: ['5'],
         });

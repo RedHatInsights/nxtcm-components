@@ -8,8 +8,9 @@
   "exclude": [
     "**/*.spec.tsx",
     "**/*.spec-helpers.tsx",
-    "**/*.story.tsx",
-    "**/*.story-data.ts",
+    "**/*.gallery.tsx",
+    "**/*.gallery-data.ts",
+    "**/*.fixtures.ts",
     "**/*.stories.tsx",
     "**/*.test.ts",
     "**/*.test.tsx"
