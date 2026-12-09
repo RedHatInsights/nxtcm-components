@@ -91,19 +91,17 @@ jobs:
       - name: Install and verify React ${{ matrix.react }}
         run: node scripts/setup-react-version.mjs ${{ matrix.react }}
 
-      - name: Run Jest unit tests
+      - name: Run Vitest unit tests
         run: |
           mkdir -p test-results
-          npm test -- --coverage --json --outputFile=test-results/jest-results.json
+          npm test -- --reporter=default --reporter=json --outputFile=test-results/vitest-results.json
 
-      - name: Upload coverage artifact
+      - name: Upload unit results artifact
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: jest-coverage-react-${{ matrix.react }}
-          path: |
-            coverage/
-            test-results/jest-results.json
+          name: vitest-results-react-${{ matrix.react }}
+          path: test-results/vitest-results.json
           retention-days: 14
 
   # Keep these summary names stable: the main branch ruleset requires them.
@@ -345,11 +343,11 @@ jobs:
           node-version-file: 'package.json'
           cache: 'npm'
 
-      - name: Download jest coverage artifact
+      - name: Download Vitest results artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: jest-coverage-react-${{ matrix.react }}
-          path: artifacts/jest-coverage
+          name: vitest-results-react-${{ matrix.react }}
+          path: artifacts/vitest-results
         continue-on-error: true
 
       # Chromium only, so the contract totals do not change.
@@ -370,7 +368,7 @@ jobs:
       - name: Build test-coverage-data.json
         run: |
           node utils/build-test-coverage-data.mjs \
-            --jest-results artifacts/jest-coverage/test-results/jest-results.json \
+            --vitest-results artifacts/vitest-results/vitest-results.json \
             --ct-summary artifacts/playwright-ct-report/test-results/playwright-ct-summary.json \
             --e2e-results artifacts/playwright-report/test-results/playwright-e2e-results.json \
             --output test-coverage-data.json
