@@ -1,49 +1,5 @@
 import * as yup from 'yup';
 
-jest.mock('cidr-tools', () => ({
-  overlapCidr: (a: string, b: string): boolean => {
-    const parse = (cidr: string): [number, number, number] => {
-      const [ip, mask] = cidr.split('/');
-      const bits = parseInt(mask, 10);
-      const num = ip.split('.').reduce((acc, octet) => (acc << 8) + parseInt(octet, 10), 0);
-      const maskVal = bits === 0 ? 0 : -(1 << (32 - bits));
-      return [num, bits, maskVal];
-    };
-    const [numA, , maskA] = parse(a);
-    const [numB, , maskB] = parse(b);
-    const startA = numA & maskA;
-    const startB = numB & maskB;
-    const wider = maskA > maskB ? maskA : maskB;
-    return (startA & wider) === (startB & wider);
-  },
-  containsCidr: (parent: string, child: string): boolean => {
-    const [parentIp, parentMask] = parent.split('/');
-    const parentBits = parseInt(parentMask, 10);
-    const parentNum = parentIp
-      .split('.')
-      .reduce((acc: number, o: string) => (acc << 8) + parseInt(o, 10), 0);
-    const maskVal = parentBits === 0 ? 0 : -(1 << (32 - parentBits));
-    const childIp = child.split('/')[0];
-    const childNum = childIp
-      .split('.')
-      .reduce((acc: number, o: string) => (acc << 8) + parseInt(o, 10), 0);
-    return (childNum & maskVal) === (parentNum & maskVal);
-  },
-}));
-
-jest.mock('ip-cidr', () => {
-  return class IPCIDR {
-    private ip: string;
-    constructor(cidr: string) {
-      this.ip = cidr.split('/')[0];
-    }
-    start(): { toString(): string } {
-      const { ip } = this;
-      return { toString: () => ip };
-    }
-  };
-});
-
 import {
   AWS_MACHINE_CIDR_MAX_MULTI_AZ,
   AWS_MACHINE_CIDR_MAX_SINGLE_AZ,
@@ -1474,7 +1430,7 @@ BnRlc3RjYTBcMA0GCSqGSIb3DQEBAQUAAwIAATANBgkqhkiG9w0BAQsFAAMCAQA=
           }),
           { abortEarly: false, context }
         );
-        fail('Expected validation to throw');
+        throw new Error('Expected validation to throw');
       } catch (err) {
         expect(err).toBeInstanceOf(yup.ValidationError);
         const validationError = err as yup.ValidationError;

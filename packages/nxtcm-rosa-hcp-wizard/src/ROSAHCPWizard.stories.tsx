@@ -376,6 +376,7 @@ function SubmitErrorEmptyStateWrapper(props: React.ComponentProps<typeof ROSAHCP
 }
 
 export const SubmitErrorEmptyState: Story = {
+  tags: ['!autodocs'],
   render: (args) => <SubmitErrorEmptyStateWrapper {...args} />,
   args: {
     title: 'Create ROSA Cluster',

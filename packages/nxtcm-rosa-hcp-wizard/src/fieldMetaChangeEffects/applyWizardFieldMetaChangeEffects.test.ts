@@ -1,4 +1,5 @@
 import type { UseFormSetValue } from 'react-hook-form';
+import { type MockedFunction, vi } from 'vitest';
 
 import fixtures from '../ROSAHCPWizard.fixtures';
 import type { ROSAHCPCluster, ROSAHCPWizardData, VPC } from '../types';
@@ -11,40 +12,40 @@ import { applyWizardFieldDerivedSync } from './wizardFieldDerivedSyncs';
 const autoscalingSyncRules = getWizardFieldSyncsForSourceField('autoscaling');
 const cidrDefaultSyncRules = getWizardFieldSyncsForSourceField('cidr_default');
 
-jest.mock('./resetFieldsToDefaultValues', () => ({
-  resetFieldsToDefaultValues: jest.fn(),
+vi.mock('./resetFieldsToDefaultValues', () => ({
+  resetFieldsToDefaultValues: vi.fn(),
 }));
 
-jest.mock('./syncFieldsOnSourceChange', () => ({
-  syncFieldsOnSourceChange: jest.fn(),
+vi.mock('./syncFieldsOnSourceChange', () => ({
+  syncFieldsOnSourceChange: vi.fn(),
 }));
 
-jest.mock('./wizardFieldDerivedSyncs', () => {
-  const actual = jest.requireActual<typeof import('./wizardFieldDerivedSyncs')>(
+vi.mock('./wizardFieldDerivedSyncs', async () => {
+  const actual = await vi.importActual<typeof import('./wizardFieldDerivedSyncs')>(
     './wizardFieldDerivedSyncs'
   );
   return {
     ...actual,
-    applyWizardFieldDerivedSync: jest.fn(),
+    applyWizardFieldDerivedSync: vi.fn(),
   };
 });
 
-const resetFieldsToDefaultValuesMock = resetFieldsToDefaultValues as jest.MockedFunction<
+const resetFieldsToDefaultValuesMock = resetFieldsToDefaultValues as MockedFunction<
   typeof resetFieldsToDefaultValues
 >;
-const syncFieldsOnSourceChangeMock = syncFieldsOnSourceChange as jest.MockedFunction<
+const syncFieldsOnSourceChangeMock = syncFieldsOnSourceChange as MockedFunction<
   typeof syncFieldsOnSourceChange
 >;
-const applyWizardFieldDerivedSyncMock = applyWizardFieldDerivedSync as jest.MockedFunction<
+const applyWizardFieldDerivedSyncMock = applyWizardFieldDerivedSync as MockedFunction<
   typeof applyWizardFieldDerivedSync
 >;
 
 function makeWizardData(
   overrides: Partial<{
-    vpcListFetch: jest.Mock;
+    vpcListFetch: ROSAHCPWizardData['vpcList']['fetch'];
     vpcListData: VPC[];
-    machineTypesFetch: jest.Mock;
-    regionsFetch: jest.Mock;
+    machineTypesFetch: ROSAHCPWizardData['machineTypes']['fetch'];
+    regionsFetch: ROSAHCPWizardData['regions']['fetch'];
   }> = {}
 ): ROSAHCPWizardData {
   return {
@@ -54,30 +55,30 @@ function makeWizardData(
       data: [],
       error: null,
       isFetching: false,
-      fetch: overrides.regionsFetch ?? jest.fn(),
+      fetch: overrides.regionsFetch ?? vi.fn(),
     },
-    versions: { data: { releases: [] }, error: null, isFetching: false, fetch: jest.fn() },
+    versions: { data: { releases: [] }, error: null, isFetching: false, fetch: vi.fn() },
     machineTypes: {
       data: [],
       error: null,
       isFetching: false,
-      fetch: overrides.machineTypesFetch ?? jest.fn(),
+      fetch: overrides.machineTypesFetch ?? vi.fn(),
     },
     roles: {
       data: fixtures.mockRoles,
       error: null,
       isFetching: false,
-      fetch: jest.fn(),
+      fetch: vi.fn(),
       ocmRoleError: null,
       ocmRoleARN: null,
       userRoleError: null,
     },
-    oidcConfig: { data: [], error: null, isFetching: false, fetch: jest.fn() },
+    oidcConfig: { data: [], error: null, isFetching: false, fetch: vi.fn() },
     vpcList: {
       data: overrides.vpcListData ?? [],
       error: null,
       isFetching: false,
-      fetch: overrides.vpcListFetch ?? jest.fn(),
+      fetch: overrides.vpcListFetch ?? vi.fn(),
     },
     clusterNameValidation: { error: null, isFetching: false },
   };
@@ -85,13 +86,13 @@ function makeWizardData(
 
 describe('applyWizardFieldMetaChangeEffects', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('refetches resources on initial value without resetting dependents', () => {
-    const vpcListFetch = jest.fn();
-    const machineTypesFetch = jest.fn();
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const vpcListFetch = vi.fn();
+    const machineTypesFetch = vi.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'region',
@@ -118,9 +119,9 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('skips composed vpcList refetch when a required field is empty', () => {
-    const vpcListFetch = jest.fn();
-    const machineTypesFetch = jest.fn();
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const vpcListFetch = vi.fn();
+    const machineTypesFetch = vi.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'region',
@@ -141,9 +142,9 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('resets dependents and refetches when a tracked field changes', () => {
-    const vpcListFetch = jest.fn();
-    const machineTypesFetch = jest.fn();
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const vpcListFetch = vi.fn();
+    const machineTypesFetch = vi.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'region',
@@ -185,7 +186,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('resets no_proxy_domains when http_proxy_url changes', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'http_proxy_url',
@@ -205,7 +206,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('syncs CIDR defaults when cidr_default is re-checked', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'cidr_default',
@@ -226,7 +227,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('does not reset CIDR fields when cidr_default is unchecked', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'cidr_default',
@@ -247,7 +248,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('syncs autoscaling dependent fields when autoscaling toggles', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'autoscaling',
@@ -268,7 +269,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('clears inactive autoscaling fields on initial mount without applying setDefaults', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'autoscaling',
@@ -292,7 +293,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('does not sync autoscaling setDefaults on initial mount when autoscaling is disabled', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'autoscaling',
@@ -312,7 +313,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('applies derived sync when installer role changes', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const installerArn = fixtures.mockRoles[0].installerRole.value;
     const wizardData = makeWizardData();
 
@@ -335,7 +336,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('applies derived sync on initial mount when installer role is prefilled', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const installerArn = fixtures.mockRoles[0].installerRole.value;
     const wizardData = makeWizardData();
 
@@ -363,7 +364,7 @@ describe('applyWizardFieldMetaChangeEffects', () => {
     // Restored form values can contain only the VPC identity at runtime.
     Object.assign(formValues, { selected_vpc: currentValue });
     const wizardData = makeWizardData({ vpcListData: fixtures.mockVPCs });
-    const setValue = jest.fn();
+    const setValue = vi.fn();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'selected_vpc',
@@ -384,8 +385,8 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('does not run effects when the source value is semantically unchanged', () => {
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
-    const vpcListFetch = jest.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
+    const vpcListFetch = vi.fn();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'selected_vpc',
@@ -406,8 +407,8 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('passes argFromField to fetch and skips empty args', () => {
-    const regionsFetch = jest.fn();
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const regionsFetch = vi.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
 
     applyWizardFieldMetaChangeEffects({
       sourceField: 'associated_aws_id',
@@ -429,9 +430,9 @@ describe('applyWizardFieldMetaChangeEffects', () => {
       value: { id: 'vpc-123', aws_subnets: [{ availability_zone: 'old-zone' }] },
     },
   ])('resolves availability zones from fresh VPC list data for $description', ({ value }) => {
-    const machineTypesFetch = jest.fn();
-    const vpcListFetch = jest.fn();
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const machineTypesFetch = vi.fn();
+    const vpcListFetch = vi.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const vpcListData: VPC[] = [
       {
         id: 'vpc-123',
@@ -488,8 +489,8 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('resolves availability zones from VPC object when selected_vpc is already resolved', () => {
-    const machineTypesFetch = jest.fn();
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const machineTypesFetch = vi.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const vpcObj: VPC = {
       id: 'vpc-456',
       name: 'resolved-vpc',
@@ -533,8 +534,8 @@ describe('applyWizardFieldMetaChangeEffects', () => {
   });
 
   it('skips machineTypes refetch when VPC has no subnets', () => {
-    const machineTypesFetch = jest.fn();
-    const setValue = jest.fn() as jest.MockedFunction<UseFormSetValue<Partial<ROSAHCPCluster>>>;
+    const machineTypesFetch = vi.fn();
+    const setValue = vi.fn<UseFormSetValue<Partial<ROSAHCPCluster>>>();
     const vpcListData: VPC[] = [{ id: 'vpc-empty', name: 'empty-vpc', aws_subnets: [] }];
 
     applyWizardFieldMetaChangeEffects({

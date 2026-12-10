@@ -9,9 +9,6 @@ packages/
 *.config.js
 *.config.ts
 tsconfig*.json
-babel.config.js
-jest.config.js
-jest.setup.js
 
 # Test files
 **/*.test.tsx

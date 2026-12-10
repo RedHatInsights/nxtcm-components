@@ -1,4 +1,5 @@
 import type { UseFormGetFieldState } from 'react-hook-form';
+import { vi } from 'vitest';
 
 import { STEP_IDS } from '../constants';
 import {
@@ -35,7 +36,7 @@ const visibleStepIds = buildVisibleWizardStepIds(allReviewSections, false);
 const mockGetFieldState = (
   impl: (path: WizardFieldPath) => { invalid: boolean; isTouched: boolean; isValidating?: boolean }
 ): UseFormGetFieldState<WizardFormValues> =>
-  jest.fn((path: WizardFieldPath) => ({
+  vi.fn((path: WizardFieldPath) => ({
     invalid: impl(path).invalid,
     isTouched: impl(path).isTouched,
     isDirty: false,

@@ -34,7 +34,7 @@ Components in this repo follow these principles:
 1. **Shared foundation**: built on PatternFly components, tokens, and layouts to stay consistent with ACM and OCM.
 2. **Flexible but opinionated**: generic enough for both ACM and OCM, but specific enough to provide value beyond raw PatternFly components.
 3. **Host-owned data**: components never make HTTP calls; consuming apps fetch data and pass it in through props.
-4. **Tested and documented**: components are covered by Playwright component tests (plus Jest where logic warrants it) and public components have Storybook stories.
+4. **Tested and documented**: components are covered by Playwright component tests (plus Vitest where logic warrants it) and public components have Storybook stories.
 5. **Accessible**: follow WCAG accessibility standards.
 6. **TypeScript first**: typed public APIs with exported prop interfaces.
 
@@ -44,7 +44,7 @@ Components in this repo follow these principles:
 - **PatternFly 6**: Red Hat's open source design system
 - **Vite**: library builds and dev server; `unplugin-dts` for bundled type declarations
 - **Storybook 9**: component documentation and visual review
-- **Jest** + **React Testing Library**: unit tests
+- **Vitest** + **React Testing Library**: unit tests
 - **Playwright**: component tests (CT) and E2E tests; **Stryker** for local mutation testing
 - **ESLint** + **Prettier**: linting (React, TypeScript, a11y rules) and formatting
 - **Husky** + **lint-staged**: pre-commit checks on staged files
@@ -167,9 +167,9 @@ The `@/` alias is **not consistent** across tools:
 | `tsconfig.json` | `./` (repo root) |
 | `.storybook/main.ts` | `src/` |
 | `playwright/vite.config.ts` | `./` (repo root) |
-| `jest.config.js` | `src/` |
+| `vitest.config.ts` | `./` (repo root, via `vite.config.ts`) |
 
-Because of this inconsistency, prefer the package aliases above for new code. Imports like `@/packages/...` can resolve in Vite/TypeScript/Playwright but fail in Jest/Storybook where `@/` resolves to `src/`.
+Because of this inconsistency, prefer the package aliases above for new code. Imports like `@/packages/...` can resolve in Vite/TypeScript/Vitest/Playwright but fail in Storybook where `@/` resolves to `src/`.
 
 ---
 
@@ -191,13 +191,13 @@ Storybook is the shared visual dev/review surface. It is the quickest way to val
 
 Main CI runs lint, type-check, unit tests, CT, E2E, build, and storybook in parallel. Unit tests, CT, and E2E each run the full suite across both workspaces on a React 18/19 matrix with fail-fast disabled; CT and E2E also run on Firefox and WebKit for React 19 only, with one runner per engine (CT legs install only that engine; E2E legs run in the pinned Playwright container). After `npm ci`, `scripts/setup-react-version.mjs` installs matching React runtime and type majors without modifying the manifests or lockfile, then verifies runtime versions and shared resolution from the root and both workspaces. The separate `test:react-compat` job still validates the published packages.
 
-Test artifacts have a `-react-18` or `-react-19` suffix, and CT/E2E report artifacts add the browser (for example `playwright-ct-report-react-19-firefox`). `coverage-contract` waits for all unit/CT/E2E jobs, then assembles `test-coverage-data.json` separately for each React version. It uploads `test-coverage-data-react-18` and `test-coverage-data-react-19`; React 19 also supplies the unchanged `test-coverage-data` artifact consumed by EPD, avoiding double-counting. CT triage mirrors the CT matrix: each leg downloads its own report and labels its comment and artifact reference with the React version and browser. As a `workflow_run` workflow, triage uses trusted default-branch helpers, so its matrix changes take effect after merge.
+Test artifacts have a `-react-18` or `-react-19` suffix, and CT/E2E report artifacts add the browser (for example `playwright-ct-report-react-19-firefox`). `coverage-contract` waits for all unit/CT/E2E jobs, then assembles `test-coverage-data.json` separately for each React version. It uploads `test-coverage-data-react-18` and `test-coverage-data-react-19`; React 19 also supplies the unchanged `test-coverage-data` artifact consumed by EPD, avoiding double-counting. CT triage runs as one job that reads every CT leg's summary and keeps a single PR comment up to date, merging failures across legs and linking each leg's report artifact. As a `workflow_run` workflow, triage uses trusted default-branch helpers, so its changes take effect after merge.
 
 Additional workflows:
 
 | workflow | trigger | purpose |
 |----------|---------|---------|
-| `ct-triage-comment.yml` | `workflow_run` after CI completes (failure + PR) | posts CT failure summaries as PR comments |
+| `ct-triage-comment.yml` | `workflow_run` after CI completes (failure or success + PR) | keeps one CT failure summary comment up to date on the PR |
 | `publish-package.yml` | release published | publishes workspace packages to npm |
 | `deploy-storybook.yml` | push to main, after publish, manual | deploys combined Storybook to GitHub Pages (`/` = release, `/next/` = preview) |
 | `check-links.yml` | schedule + manual | validates external links and reports failures |
