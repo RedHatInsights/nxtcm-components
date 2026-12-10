@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { CollapsedReviewSection, ExpandedReviewSection } from './ReviewExpandSection.story';
+import type { CollapsedReviewSection, ExpandedReviewSection } from './ReviewExpandSection.gallery';
 
 test.describe('ReviewExpandSection', () => {
   test('passes accessibility check when initially expanded', async ({ mount }) => {

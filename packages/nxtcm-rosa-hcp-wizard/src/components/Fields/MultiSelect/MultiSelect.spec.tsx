@@ -6,8 +6,8 @@ import { checkAccessibility } from '@/playwright/test-helpers';
 import type {
   WizMultiSelectExplicitHarness,
   WizMultiSelectSubmitValidationHarness,
-} from '../../WizFields/WizMultiSelect/WizMultiSelect.story';
-import { WIZ_MULTI_EXPLICIT_HELPER } from '../../WizFields/WizMultiSelect/WizMultiSelect.story-data';
+} from '../../WizFields/WizMultiSelect/WizMultiSelect.gallery';
+import { WIZ_MULTI_EXPLICIT_HELPER } from '../../WizFields/WizMultiSelect/WizMultiSelect.gallery-data';
 import type {
   MultiAriaDisabledSelectedHarness,
   MultiBadgeHarness,
@@ -17,7 +17,7 @@ import type {
   MultiLoadingHarness,
   MultiPlainHarness,
   MultiRefreshHarness,
-} from './MultiSelect.story';
+} from './MultiSelect.gallery';
 
 // Include the trigger and any portalled menu content in the same scan.
 async function checkMenuAccessibility(page: Page): Promise<void> {

@@ -2,7 +2,7 @@ import { expect, test } from '@/playwright/ct-fixture';
 
 import { defaultRosaHcpWizardStrings } from '../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../test-helpers';
-import type { YamlEditorFooterMount } from './RosaHcpYamlEditorFooter.story';
+import type { YamlEditorFooterMount } from './RosaHcpYamlEditorFooter.gallery';
 
 const w = defaultRosaHcpWizardStrings.wizard;
 const s = defaultRosaHcpWizardStrings.yamlEditor;
@@ -139,14 +139,14 @@ test.describe('RosaHcpYamlEditorFooter', () => {
   });
 
   test.describe('Keyboard', () => {
-    const STORY = 'nxtcm-rosa-hcp-wizard/Footer/RosaHcpYamlEditorFooter/YamlEditorFooterMount';
+    const GALLERY = 'nxtcm-rosa-hcp-wizard/Footer/RosaHcpYamlEditorFooter/YamlEditorFooterMount';
 
     for (const key of ['Enter', 'Space'] as const) {
       test(`${key} on Discard changes opens the dialog and focuses its first control`, async ({
         mount,
         page,
       }) => {
-        const component = await mount<typeof YamlEditorFooterMount>(STORY);
+        const component = await mount<typeof YamlEditorFooterMount>(GALLERY);
 
         await component.getByRole('button', { name: s.discardChanges }).press(key);
 
@@ -164,7 +164,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
       tabKey,
       shiftTabKey,
     }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY);
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY);
       await component.getByRole('button', { name: s.discardChanges }).press('Enter');
 
       const dialog = page.getByRole('dialog', { name: s.discardConfirmTitle });
@@ -187,7 +187,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
       mount,
       page,
     }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY, { onClose: true });
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY, { onClose: true });
       const discard = component.getByRole('button', { name: s.discardChanges });
       await discard.press('Enter');
       await expect(page.getByRole('dialog')).toBeVisible();
@@ -203,7 +203,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
       mount,
       page,
     }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY, { onClose: true });
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY, { onClose: true });
       const discard = component.getByRole('button', { name: s.discardChanges });
       await discard.press('Enter');
 
@@ -218,7 +218,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
     });
 
     test('Enter on Yes closes the dialog and calls onClose', async ({ mount, page }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY, { onClose: true });
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY, { onClose: true });
       await component.getByRole('button', { name: s.discardChanges }).press('Enter');
 
       await page
@@ -232,7 +232,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
 
     for (const key of ['Enter', 'Space'] as const) {
       test(`${key} on Create cluster submits the YAML`, async ({ mount }) => {
-        const component = await mount<typeof YamlEditorFooterMount>(STORY, {
+        const component = await mount<typeof YamlEditorFooterMount>(GALLERY, {
           yamlContent: 'kind: ROSAControlPlane',
           onSubmit: true,
         });
@@ -246,7 +246,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
     test('Enter on Create cluster does not submit while the YAML has schema errors', async ({
       mount,
     }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY, {
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY, {
         hasSchemaErrors: true,
         onSubmit: true,
       });
@@ -261,7 +261,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
     test('keeps focus on Create cluster, marked unavailable, while the submission is pending', async ({
       mount,
     }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY, {
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY, {
         yamlContent: 'kind: ROSAControlPlane',
         onSubmit: true,
         holdSubmit: true,
@@ -279,7 +279,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
     });
 
     test('Enter on Cancel cluster creation calls onCancel', async ({ mount }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY, { onCancel: true });
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY, { onCancel: true });
 
       await component.getByRole('button', { name: s.cancelCreation }).press('Enter');
 
@@ -290,7 +290,7 @@ test.describe('RosaHcpYamlEditorFooter', () => {
       mount,
       page,
     }) => {
-      const component = await mount<typeof YamlEditorFooterMount>(STORY);
+      const component = await mount<typeof YamlEditorFooterMount>(GALLERY);
       await component.getByRole('button', { name: s.discardChanges }).press('Enter');
 
       // The Modal renders outside the component root.

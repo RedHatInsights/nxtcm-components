@@ -14,7 +14,7 @@ import type {
   WizSelectSubmitValidationHarness,
   WizSelectTypeaheadClearHarness,
   WizSelectYupMetaHarness,
-} from './WizSelect.story';
+} from './WizSelect.gallery';
 import {
   WIZ_SELECT_CONTROL_ONLY_STATUS,
   WIZ_SELECT_DEFER_REVEAL_BUTTON,
@@ -38,7 +38,7 @@ import {
   WIZ_SELECT_VPC_SUBNET_FORM_VALUE_LABEL,
   WIZ_SELECT_YUP_META_HELPER,
   WIZ_SELECT_YUP_META_LABEL,
-} from './WizSelect.story-data';
+} from './WizSelect.gallery-data';
 
 // Scan the field together with portalled menus, tooltips, and error details.
 async function checkOverlayAccessibility(page: Page): Promise<void> {

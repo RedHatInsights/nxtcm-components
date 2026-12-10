@@ -8,7 +8,7 @@ import type {
   WizNumberInputNestedFallbackHarness,
   WizNumberInputSubmitValidationHarness,
   WizNumberInputYupMetaHarness,
-} from './WizNumberInput.story';
+} from './WizNumberInput.gallery';
 import {
   WIZ_NUMBER_INPUT_CONTROL_ONLY_LABEL,
   WIZ_NUMBER_INPUT_CONTROL_ONLY_STATUS,
@@ -20,7 +20,7 @@ import {
   WIZ_NUMBER_INPUT_VALUE_STATUS_LABEL,
   WIZ_NUMBER_INPUT_YUP_META_HELPER,
   WIZ_NUMBER_INPUT_YUP_META_LABEL,
-} from './WizNumberInput.story-data';
+} from './WizNumberInput.gallery-data';
 
 test.describe('WizNumberInput', () => {
   test('passes accessibility check', async ({ mount }) => {

@@ -143,9 +143,9 @@ export default [
     },
   },
 
-  // Playwright gallery stories use named function exports, not Storybook CSF defaults.
+  // Playwright galleries use named function exports, not Storybook CSF defaults.
   {
-    files: ['**/*.story.tsx', '**/*.story.ts'],
+    files: ['**/*.gallery.tsx', '**/*.gallery.ts'],
     rules: {
       'storybook/default-exports': 'off',
     },

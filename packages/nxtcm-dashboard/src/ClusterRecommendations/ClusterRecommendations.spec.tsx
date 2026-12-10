@@ -3,7 +3,7 @@ import type { Locator } from '@playwright/test';
 import { expect, MountResult, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { ClusterRecommendationsStory } from './ClusterRecommendations.story';
+import type { ClusterRecommendationsGallery } from './ClusterRecommendations.gallery';
 
 const defaultProps = {
   count: 25,
@@ -21,16 +21,16 @@ const getCriticalCount = (component: MountResult, value: string): Locator => {
 
 test.describe('ClusterRecommendations', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps }
     );
     await checkAccessibility({ component });
   });
 
   test('should render both Critical and RecommendationByCategory components', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps }
     );
 
@@ -49,8 +49,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should display View recommendations button', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps }
     );
 
@@ -61,8 +61,8 @@ test.describe('ClusterRecommendations', () => {
   test('should call onViewRecommendations when View recommendations button is clicked', async ({
     mount,
   }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       {
         ...defaultProps,
         onViewRecommendations: true,
@@ -83,8 +83,8 @@ test.describe('ClusterRecommendations', () => {
   test('should display all category counts in RecommendationByCategory section', async ({
     mount,
   }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps }
     );
 
@@ -95,8 +95,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should call onCategoryClick when a category is clicked', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       {
         ...defaultProps,
         onCategoryClick: true,
@@ -118,8 +118,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should render with different critical count', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps, count: 100 }
     );
     const criticalCount = getCriticalCount(component, '100');
@@ -128,8 +128,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should render with zero critical recommendations', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps, count: 0 }
     );
     const criticalCount = getCriticalCount(component, '0');
@@ -149,8 +149,8 @@ test.describe('ClusterRecommendations', () => {
       faultTolerance: 5,
     };
 
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...customProps }
     );
     await expect(component.getByText(/Service availability/)).toContainText('50');
@@ -160,8 +160,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should render critical icons', async ({ mount, page }) => {
-    await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps }
     );
 
@@ -171,8 +171,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should have proper component structure with both sections', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { ...defaultProps }
     );
 
@@ -189,8 +189,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should handle multiple category clicks', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       {
         ...defaultProps,
         onCategoryClick: true,
@@ -210,8 +210,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       { isLoading: true, ...defaultProps }
     );
     await expect(component.getByText('Loading cluster recommendations')).toBeVisible();
@@ -219,8 +219,8 @@ test.describe('ClusterRecommendations', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof ClusterRecommendationsStory>(
-      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsStory',
+    const component = await mount<typeof ClusterRecommendationsGallery>(
+      'nxtcm-dashboard/ClusterRecommendations/ClusterRecommendations/ClusterRecommendationsGallery',
       {
         isLoading: true,
         onViewRecommendations: true,

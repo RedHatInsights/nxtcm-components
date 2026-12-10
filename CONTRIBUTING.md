@@ -72,12 +72,12 @@ ComponentName/
   ComponentName.tsx              # the component
   ComponentName.stories.tsx      # storybook story (CSF3)
   ComponentName.spec.tsx         # playwright CT test
-  ComponentName.story.tsx       # gallery story, providers, mock data
+  ComponentName.gallery.tsx       # gallery, providers, mock data
   ComponentName.test.ts          # vitest unit test (if logic warrants it)
   index.ts                       # barrel export
 ```
 
-don't scatter test files or stories into separate directories. everything about a component lives together.
+don't scatter test files, galleries, or Storybook stories into separate directories. everything about a component lives together.
 
 ---
 
@@ -200,7 +200,7 @@ on Chromium.
 ### Test guidelines
 
 - use **role-based selectors** (`getByRole`, `getByLabel`, `getByText`) — never CSS class selectors
-- put mock data and provider wrappers in named `*.story.tsx` gallery exports, not inline
+- put mock data and provider wrappers in named `*.gallery.tsx` gallery exports, not inline
 - test behavior, not implementation details
 - cover: happy path, loading state, error state, empty state, user interactions
 

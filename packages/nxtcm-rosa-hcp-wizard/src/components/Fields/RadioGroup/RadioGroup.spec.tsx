@@ -5,7 +5,7 @@ import type {
   RadioGroupHarness,
   RadioGroupWithoutLabelHarness,
   RadioWithChildHarness,
-} from './RadioGroup.story';
+} from './RadioGroup.gallery';
 import {
   RADIO_GROUP_HARNESS_HELPER_TEXT,
   RADIO_GROUP_HARNESS_LARGE_LABEL,
@@ -15,7 +15,7 @@ import {
   RADIO_GROUP_HARNESS_SELECTED_STATUS_LABEL,
   RADIO_GROUP_HARNESS_SMALL_LABEL,
   RADIO_GROUP_HARNESS_VALUE_LARGE,
-} from './RadioGroup.story-data';
+} from './RadioGroup.gallery-data';
 
 test.describe('RadioGroup', () => {
   test('passes accessibility check', async ({ mount }) => {

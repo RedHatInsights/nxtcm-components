@@ -2,7 +2,7 @@ import { expect, test } from '@/playwright/ct-fixture';
 
 import { defaultRosaHcpWizardStrings } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../../test-helpers';
-import type { ClusterWideProxyMount } from './ClusterWideProxy.story';
+import type { ClusterWideProxyMount } from './ClusterWideProxy.gallery';
 
 const cw = defaultRosaHcpWizardStrings.clusterWideProxy;
 

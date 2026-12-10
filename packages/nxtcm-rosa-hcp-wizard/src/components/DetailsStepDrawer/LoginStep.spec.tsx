@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { LoginStepMount } from './LoginStep.story';
+import type { LoginStepMount } from './LoginStep.gallery';
 
 test.describe('LoginStep', () => {
   test('should render ROSA login instruction', async ({ mount }) => {

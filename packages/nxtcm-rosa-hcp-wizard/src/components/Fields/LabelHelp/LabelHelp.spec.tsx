@@ -1,19 +1,19 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { EmptyLabelHelpStory, LabelHelpStory } from './LabelHelp.story';
+import type { EmptyLabelHelpGallery, LabelHelpGallery } from './LabelHelp.gallery';
 
 test.describe('LabelHelp', () => {
   test('passes accessibility check', async ({ mount }) => {
-    const component = await mount<typeof EmptyLabelHelpStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/EmptyLabelHelpStory'
+    const component = await mount<typeof EmptyLabelHelpGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/EmptyLabelHelpGallery'
     );
     await checkAccessibility({ component });
   });
 
   test('renders nothing when labelHelp is omitted', async ({ mount }) => {
-    const mounted = await mount<typeof EmptyLabelHelpStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/EmptyLabelHelpStory'
+    const mounted = await mount<typeof EmptyLabelHelpGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/EmptyLabelHelpGallery'
     );
     await expect(mounted.getByTestId('marker')).toBeVisible();
     await expect(mounted.getByRole('button', { name: 'More info' })).toHaveCount(0);
@@ -23,8 +23,8 @@ test.describe('LabelHelp', () => {
     mount,
     page,
   }) => {
-    await mount<typeof LabelHelpStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/LabelHelpStory',
+    await mount<typeof LabelHelpGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/LabelHelpGallery',
       {
         id: 'lh-plain',
         labelHelp: 'Use this setting only for test clusters.',
@@ -42,8 +42,8 @@ test.describe('LabelHelp', () => {
     mount,
     page,
   }) => {
-    await mount<typeof LabelHelpStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/LabelHelpStory',
+    await mount<typeof LabelHelpGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/LabelHelp/LabelHelp/LabelHelpGallery',
       {
         id: 'lh-btn',
         labelHelp: 'Details go here.',

@@ -2,7 +2,7 @@ import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
 import { ExpiredTrialsProps } from './ExpiredTrials';
-import type { ExpiredTrialsStory, ExpiredTrialsWithActions } from './ExpiredTrials.story';
+import type { ExpiredTrialsGallery, ExpiredTrialsWithActions } from './ExpiredTrials.gallery';
 
 const defaultData: ExpiredTrialsProps['data'] = {
   trials: [
@@ -17,16 +17,16 @@ const defaultData: ExpiredTrialsProps['data'] = {
 
 test.describe('ExpiredTrials', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData }
     );
     await checkAccessibility({ component });
   });
 
   test('should render cluster names in the table', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData }
     );
 
@@ -36,16 +36,16 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should render table header as Cluster name', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData }
     );
     await expect(component.getByRole('columnheader', { name: 'Cluster name' })).toBeVisible();
   });
 
   test('should render names as links when onTrialClick is provided', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData, onTrialClick: true }
     );
 
@@ -55,8 +55,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should call onTrialClick when a cluster name is clicked', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData, onTrialClick: true }
     );
 
@@ -74,8 +74,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should render names as plain text when onTrialClick is not provided', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData }
     );
 
@@ -85,8 +85,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should show empty state when no trials', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: { trials: [], totalCount: 0, currentPage: 1, pageSize: 10 } }
     );
 
@@ -104,8 +104,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should not render kebab column when rowActions is not provided', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData }
     );
 
@@ -114,8 +114,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should render pagination when onPageChange is provided', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       {
         data: { ...defaultData, totalCount: 25 },
         onPageChange: true,
@@ -126,8 +126,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should not render pagination when onPageChange is not provided', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: defaultData }
     );
 
@@ -135,8 +135,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should call onPageChange when next page is clicked', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       {
         data: { ...defaultData, totalCount: 25 },
         onPageChange: true,
@@ -157,8 +157,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should call onPageSizeChange when per-page is changed', async ({ mount, page }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       {
         data: { ...defaultData, totalCount: 25 },
         onPageChange: true,
@@ -188,8 +188,8 @@ test.describe('ExpiredTrials', () => {
       currentPage: 1,
       pageSize: 10,
     };
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { data: data, onTrialClick: true }
     );
 
@@ -197,8 +197,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading expired trials')).toBeVisible();
@@ -206,8 +206,8 @@ test.describe('ExpiredTrials', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof ExpiredTrialsStory>(
-      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+    const component = await mount<typeof ExpiredTrialsGallery>(
+      'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading expired trials')).toBeVisible();

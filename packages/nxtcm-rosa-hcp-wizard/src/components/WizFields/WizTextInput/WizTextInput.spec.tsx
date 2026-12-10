@@ -11,7 +11,7 @@ import type {
   WizTextInputNumericMetaLabelHarness,
   WizTextInputSubmitValidationHarness,
   WizTextInputYupMetaHarness,
-} from './WizTextInput.story';
+} from './WizTextInput.gallery';
 import {
   WIZ_TEXT_INPUT_ALIAS_BLUR_ERROR,
   WIZ_TEXT_INPUT_ALIAS_BLUR_PLACEHOLDER,
@@ -28,7 +28,7 @@ import {
   WIZ_TEXT_INPUT_VALUE_STATUS_LABEL,
   WIZ_TEXT_INPUT_YUP_META_HELPER,
   WIZ_TEXT_INPUT_YUP_META_LABEL,
-} from './WizTextInput.story-data';
+} from './WizTextInput.gallery-data';
 
 test.describe('WizTextInput', () => {
   test('passes accessibility check', async ({ mount }) => {

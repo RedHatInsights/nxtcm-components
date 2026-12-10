@@ -3,27 +3,27 @@ import { setDarkTheme } from '@/playwright/display-a11y-helpers';
 import { displayChecks, type DisplayView } from '@/playwright/display-a11y-matrix';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { AdvisorSeverityStory } from './AdvisorRecommendations/AdvisorSeverity.story';
-import type { ClustersWithIssuesStory } from './ClustersWithIssues/ClustersWithIssues.story';
-import type { DashboardStory } from './Dashboard.story';
-import type { ExpiredTrialsStory } from './ExpiredTrials/ExpiredTrials.story';
-import type { ResourceUtilizationStory } from './ResourceUtilization/ResourceUtilization.story';
-import type { StorageCardStory } from './StorageCard/StorageCard.story';
-import type { ClusterProvidersStory } from './TotalClusters/ClusterProviders.story';
-import type { UpdateStatusStory } from './UpdateStatus/UpdateStatus.story';
+import type { AdvisorSeverityGallery } from './AdvisorRecommendations/AdvisorSeverity.gallery';
+import type { ClustersWithIssuesGallery } from './ClustersWithIssues/ClustersWithIssues.gallery';
+import type { DashboardGallery } from './Dashboard.gallery';
+import type { ExpiredTrialsGallery } from './ExpiredTrials/ExpiredTrials.gallery';
+import type { ResourceUtilizationGallery } from './ResourceUtilization/ResourceUtilization.gallery';
+import type { StorageCardGallery } from './StorageCard/StorageCard.gallery';
+import type { ClusterProvidersGallery } from './TotalClusters/ClusterProviders.gallery';
+import type { UpdateStatusGallery } from './UpdateStatus/UpdateStatus.gallery';
 
 const views: DisplayView[] = [
   {
     name: 'Dashboard',
-    mount: (mount) => mount<typeof DashboardStory>('nxtcm-dashboard/Dashboard/DashboardStory'),
+    mount: (mount) => mount<typeof DashboardGallery>('nxtcm-dashboard/Dashboard/DashboardGallery'),
     textEquivalents: ['ROSA: 32', 'clusters up-to-date', 'Critical'],
     control: (component) => component.getByRole('button', { name: 'Add widgets' }),
   },
   {
     name: 'ResourceUtilization',
     mount: (mount) =>
-      mount<typeof ResourceUtilizationStory>(
-        'nxtcm-dashboard/ResourceUtilization/ResourceUtilization/ResourceUtilizationStory',
+      mount<typeof ResourceUtilizationGallery>(
+        'nxtcm-dashboard/ResourceUtilization/ResourceUtilization/ResourceUtilizationGallery',
         {
           data: {
             vCPU: { used: 32, total: 128, unit: 'Cores' },
@@ -39,8 +39,8 @@ const views: DisplayView[] = [
   {
     name: 'ResourceUtilization loading',
     mount: (mount) =>
-      mount<typeof ResourceUtilizationStory>(
-        'nxtcm-dashboard/ResourceUtilization/ResourceUtilization/ResourceUtilizationStory',
+      mount<typeof ResourceUtilizationGallery>(
+        'nxtcm-dashboard/ResourceUtilization/ResourceUtilization/ResourceUtilizationGallery',
         { isLoading: true }
       ),
     textEquivalents: ['Loading resource utilization'],
@@ -48,23 +48,26 @@ const views: DisplayView[] = [
   {
     name: 'StorageCard',
     mount: (mount) =>
-      mount<typeof StorageCardStory>('nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory', {
-        storageData: {
-          rosaClusters: 63.02,
-          aroClusters: 2.17,
-          osdClusters: 2.17,
-          available: 21.89,
-        },
-        onViewMore: true,
-      }),
+      mount<typeof StorageCardGallery>(
+        'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
+        {
+          storageData: {
+            rosaClusters: 63.02,
+            aroClusters: 2.17,
+            osdClusters: 2.17,
+            available: 21.89,
+          },
+          onViewMore: true,
+        }
+      ),
     textEquivalents: ['ROSA clusters:', '63.02 TiB', 'Available:', '21.89 TiB'],
     control: (component) => component.getByRole('button', { name: 'View more' }),
   },
   {
     name: 'ClusterProviders',
     mount: (mount) =>
-      mount<typeof ClusterProvidersStory>(
-        'nxtcm-dashboard/TotalClusters/ClusterProviders/ClusterProvidersStory',
+      mount<typeof ClusterProvidersGallery>(
+        'nxtcm-dashboard/TotalClusters/ClusterProviders/ClusterProvidersGallery',
         {
           providers: [
             { label: 'ROSA', count: 42 },
@@ -78,8 +81,8 @@ const views: DisplayView[] = [
   {
     name: 'UpdateStatus',
     mount: (mount) =>
-      mount<typeof UpdateStatusStory>(
-        'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+      mount<typeof UpdateStatusGallery>(
+        'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
         {
           data: { upToDate: 105, updateAvailable: 27, currentlyUpdating: 18 },
         }
@@ -93,8 +96,8 @@ const views: DisplayView[] = [
   {
     name: 'AdvisorSeverity',
     mount: (mount) =>
-      mount<typeof AdvisorSeverityStory>(
-        'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+      mount<typeof AdvisorSeverityGallery>(
+        'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
         { severity: { critical: 3, important: 7, moderate: 15, low: 2 }, onViewMore: true }
       ),
     textEquivalents: ['Critical', 'Important', 'Moderate', 'Low'],
@@ -103,8 +106,8 @@ const views: DisplayView[] = [
   {
     name: 'ClustersWithIssues',
     mount: (mount) =>
-      mount<typeof ClustersWithIssuesStory>(
-        'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesStory',
+      mount<typeof ClustersWithIssuesGallery>(
+        'nxtcm-dashboard/ClustersWithIssues/ClustersWithIssues/ClustersWithIssuesGallery',
         {
           data: {
             totalUnhealthy: 2,
@@ -122,8 +125,8 @@ const views: DisplayView[] = [
   {
     name: 'ExpiredTrials',
     mount: (mount) =>
-      mount<typeof ExpiredTrialsStory>(
-        'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsStory',
+      mount<typeof ExpiredTrialsGallery>(
+        'nxtcm-dashboard/ExpiredTrials/ExpiredTrials/ExpiredTrialsGallery',
         {
           data: {
             trials: [
@@ -155,8 +158,8 @@ test.describe('Dashboard tiles', () => {
   for (const width of [900, 1200, 1450, 1650]) {
     test(`fit their content at ${width}px without clipping`, async ({ mount, page }) => {
       await page.setViewportSize({ width, height: 1200 });
-      const component = await mount<typeof DashboardStory>(
-        'nxtcm-dashboard/Dashboard/DashboardStory'
+      const component = await mount<typeof DashboardGallery>(
+        'nxtcm-dashboard/Dashboard/DashboardGallery'
       );
       const tiles = component.locator('[data-ouia-component-id$="-widget"]');
       await expect(tiles).toHaveCount(10);
@@ -182,8 +185,8 @@ test.describe('Dashboard tiles', () => {
     mount,
     page,
   }) => {
-    const component = await mount<typeof DashboardStory>(
-      'nxtcm-dashboard/Dashboard/DashboardStory'
+    const component = await mount<typeof DashboardGallery>(
+      'nxtcm-dashboard/Dashboard/DashboardGallery'
     );
     await setDarkTheme(page);
     await component.getByRole('button', { name: 'Add widgets' }).click();

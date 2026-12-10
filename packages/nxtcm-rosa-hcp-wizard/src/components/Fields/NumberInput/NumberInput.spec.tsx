@@ -1,9 +1,9 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { NumberHarness } from './NumberInput.story';
+import type { NumberHarness } from './NumberInput.gallery';
 
-// Match NUMBER_HARNESS_FIELD_LABEL in the gallery story.
+// Match NUMBER_HARNESS_FIELD_LABEL in the gallery.
 const workerCountLabel = 'Worker count';
 
 test.describe('NumberInput', () => {

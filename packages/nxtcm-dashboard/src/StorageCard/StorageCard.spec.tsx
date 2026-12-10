@@ -2,7 +2,7 @@ import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
 import { StorageCardProps } from './StorageCard';
-import type { StorageCardStory } from './StorageCard.story';
+import type { StorageCardGallery } from './StorageCard.gallery';
 
 const mockStorageData: StorageCardProps['storageData'] = {
   rosaClusters: 63.02,
@@ -13,8 +13,8 @@ const mockStorageData: StorageCardProps['storageData'] = {
 
 test.describe('StorageCard', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -23,8 +23,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should display the total storage used', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -42,8 +42,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should display the correct usage percentage', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -57,8 +57,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should display ROSA clusters storage', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -69,8 +69,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should display ARO clusters storage', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -81,8 +81,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should display OSD clusters storage', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -93,8 +93,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should display available storage', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -104,8 +104,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should not show "View more" button when onViewMore is not provided', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -114,8 +114,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should show "View more" button when onViewMore callback is provided', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
         onViewMore: true,
@@ -140,8 +140,8 @@ test.describe('StorageCard', () => {
       osdClusters: 5.3,
       available: 4.0,
     };
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: highUsageData,
       }
@@ -162,8 +162,8 @@ test.describe('StorageCard', () => {
       osdClusters: 3.3,
       available: 81.0,
     };
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: lowUsageData,
       }
@@ -184,8 +184,8 @@ test.describe('StorageCard', () => {
       osdClusters: 12.345,
       available: 67.89,
     };
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: preciseData,
       }
@@ -205,8 +205,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should render utilization chart', async ({ mount, page }) => {
-    await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -216,8 +216,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should display total storage label correctly', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         storageData: mockStorageData,
       }
@@ -226,8 +226,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         isLoading: true,
         storageData: mockStorageData,
@@ -238,8 +238,8 @@ test.describe('StorageCard', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof StorageCardStory>(
-      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardStory',
+    const component = await mount<typeof StorageCardGallery>(
+      'nxtcm-dashboard/StorageCard/StorageCard/StorageCardGallery',
       {
         isLoading: true,
       }

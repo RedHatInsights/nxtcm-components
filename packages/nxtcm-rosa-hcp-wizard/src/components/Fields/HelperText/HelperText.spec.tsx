@@ -1,45 +1,45 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { EmptyHelperTextStory, HelperTextStory } from './HelperText.story';
+import type { EmptyHelperTextGallery, HelperTextGallery } from './HelperText.gallery';
 import { getValidated, helperTextId } from './helperTextUtils';
 
 test.describe('HelperText', () => {
   test('passes accessibility check', async ({ mount }) => {
     const component = await mount(
-      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextStory',
+      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextGallery',
       { id: 'f1', helperText: 'Choose a value that fits your workload.' }
     );
     await checkAccessibility({ component });
   });
 
   test('renders helper text when provided', async ({ mount }) => {
-    const mounted = await mount<typeof HelperTextStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextStory',
+    const mounted = await mount<typeof HelperTextGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextGallery',
       { id: 'f1', helperText: 'Choose a value that fits your workload.' }
     );
     await expect(mounted.getByText('Choose a value that fits your workload.')).toBeVisible();
   });
 
   test('renders error message when isError and errorMessage are set', async ({ mount }) => {
-    const mounted = await mount<typeof HelperTextStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextStory',
+    const mounted = await mount<typeof HelperTextGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextGallery',
       { id: 'f2', isError: true, errorMessage: 'This field is required.' }
     );
     await expect(mounted.getByText('This field is required.')).toBeVisible();
   });
 
   test('renders nothing when there is no helper text and no error to show', async ({ mount }) => {
-    const mounted = await mount<typeof EmptyHelperTextStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/EmptyHelperTextStory'
+    const mounted = await mount<typeof EmptyHelperTextGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/EmptyHelperTextGallery'
     );
     await expect(mounted.getByTestId('anchor')).toBeVisible();
     await expect(mounted.locator('#f3-helper-text')).toHaveCount(0);
   });
 
   test('renders success message when isSuccess and successMessage are set', async ({ mount }) => {
-    const mounted = await mount<typeof HelperTextStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextStory',
+    const mounted = await mount<typeof HelperTextGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/HelperText/HelperText/HelperTextGallery',
       { id: 'f4', isSuccess: true, successMessage: 'Saved successfully.' }
     );
     await expect(mounted.getByText('Saved successfully.')).toBeVisible();
