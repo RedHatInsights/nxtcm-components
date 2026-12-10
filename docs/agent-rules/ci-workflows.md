@@ -44,7 +44,7 @@ jobs run in parallel except `coverage-contract` which assembles data from all te
 
 `test` (CT) and `e2e` use a matrix with `react: [18, 19]` and `browser: [chromium]`, plus `include` entries that add Firefox and WebKit for React 19 only. That gives four legs each: React 18 + Chromium, and React 19 + Chromium, Firefox and WebKit.
 
-- each CT leg runs `npx playwright install --with-deps ${{ matrix.browser }}` (never install all engines) and `--project=components-${{ matrix.browser }}`
+- each CT leg installs its engine with the `./.github/actions/playwright-install` composite action (never install all engines; see [playwright install and apt cache](#playwright-install-and-apt-cache)) and runs `--project=components-${{ matrix.browser }}`
 - each E2E leg runs `npm run test:e2e:container` with `PLAYWRIGHT_BROWSER: ${{ matrix.browser }}` and installs nothing: the pinned Playwright image already contains every engine, and `scripts/run-visual-tests.mjs` runs `--project=e2e-<browser>` inside it. Screenshot (`*-visual.spec.ts`) specs only run on `e2e-chromium`
 - artifacts are per leg: `playwright-ct-report-react-<n>-<browser>` and `playwright-report-react-<n>-<browser>`
 - `coverage-contract` only downloads the `-chromium` artifacts, so the contract totals (including the canonical `test-coverage-data` EPD reads) do not change with the extra engines
@@ -52,6 +52,22 @@ jobs run in parallel except `coverage-contract` which assembles data from all te
 - the stable summary jobs (`Unit Tests`, `Component Tests`, `E2E Tests`) wait for every leg, so a Firefox or WebKit failure fails the required check
 - multi-browser coverage is CI-only: CT legs call `playwright test --project=…` directly and E2E legs go through the container script, while the local `npm run test:ct` / `test:e2e` scripts run Chromium only
 - `react-compatibility` and Stryker stay Chromium-only
+
+## playwright install and apt cache
+
+jobs that need a browser on the runner (`test`, `react-compatibility`) use the local composite action instead of running `playwright install --with-deps`, because the Ubuntu mirror is sometimes very slow:
+
+```yaml
+- uses: ./.github/actions/playwright-install
+  with:
+    browser: ${{ matrix.browser }}
+```
+
+- the action caches the downloaded apt `.deb` files; the install itself still runs
+- key: `playwright-apt-<ubuntu version>-<browser>-pw<playwright version>-<runner image version>`, with a `restore-keys` fallback that drops the image version
+- only `push` runs on `main` save the cache; PRs restore it but never save
+- `e2e` runs in the Playwright Docker image and does not use the action
+- clear the cache with `gh cache list` / `gh cache delete <key>`
 
 ## CT triage pipeline
 
