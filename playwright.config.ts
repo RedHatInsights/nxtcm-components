@@ -72,10 +72,7 @@ export default defineConfig({
         baseURL: 'http://localhost:3200',
         trace: 'on-first-retry',
       },
-    }).map((project) =>
-      // Baselines exist for Chromium only.
-      project.name === 'e2e-chromium' ? project : { ...project, testIgnore: '**/*-visual.spec.ts' }
-    ),
+    }),
   ],
   webServer: [
     ...(suiteIsSelected('components') && components.webServer

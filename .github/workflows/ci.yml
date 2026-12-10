@@ -305,7 +305,7 @@ jobs:
           name: playwright-report-react-${{ matrix.react }}-${{ matrix.browser }}
           path: |
             playwright-report/
-            test-results/playwright-e2e-results.json
+            test-results/
           retention-days: 7
 
   e2e-summary:
