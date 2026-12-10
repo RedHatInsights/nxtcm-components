@@ -131,6 +131,10 @@ if either step fails, the commit is blocked. see [docs/HUSKY_SETUP.md](docs/HUSK
 | playwright E2E | `npm run test:e2e` | full app integration flows                         |
 | unit + CT      | `npm run test:all` | runs vitest + playwright CT (does not include E2E) |
 
+Run `npm run test:coverage` for Vitest unit coverage. It includes untested package source files;
+the text summary appears in the terminal and HTML/LCOV reports are written to `coverage/unit/`.
+This report is separate from the Playwright CT/E2E coverage reports.
+
 the Playwright CT/E2E commands above run Chromium only. to run the same CT/E2E specs on Firefox or WebKit, see [Browser coverage](#browser-coverage).
 
 ### Documentation links
