@@ -6,6 +6,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 
 | Suite | Command | Scale |
 |-------|---------|-------|
+| Unit tests + coverage | `npm run test:coverage` | Vitest tests; reports under `coverage/unit/` |
 | Component tests (CT) | `npm run test:ct` | ~849 tests in 63 files |
 | E2E | `npm run test:e2e` | ~45 tests in 2 files |
 | CT + coverage | `npm run test:ct:coverage` | same CT count; slower build |
