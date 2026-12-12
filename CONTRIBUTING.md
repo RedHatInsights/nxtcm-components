@@ -167,7 +167,8 @@ npm run test:e2e:all-browsers
 CT and E2E specs must pass on Chromium, Firefox and WebKit (Safari's engine). **CI runs the other two engines
 on React 19; local commands run Chromium only**, so everyday runs stay fast. Each suite has one Playwright
 project per engine, named `<suite>-<engine>` (`components-chromium`, `components-firefox`,
-`components-webkit`, `e2e-chromium`, `e2e-firefox`, `e2e-webkit`).
+`components-webkit`, `e2e-chromium`, `e2e-firefox`, `e2e-webkit`). Each suite has its own config,
+`playwright-ct.config.ts` or `playwright-e2e.config.ts`, which starts only that suite's server.
 
 | command                                                         | runs                   |
 | --------------------------------------------------------------- | ---------------------- |
@@ -188,14 +189,14 @@ npx playwright install firefox webkit      # only the ones you are missing
 npm run test:ct:webkit -- path/to/Component.spec.tsx
 
 # both suites on one engine
-npx playwright test --project='*-webkit'
+npm run test:ct:webkit && npm run test:e2e:webkit
 ```
 
 The scripts already pass a `--project`, and Playwright combines repeated `--project` flags, so
 `npm run test:ct -- --project=components-firefox` will **not** narrow the run to Firefox (it runs Chromium
-too). Use the engine scripts above, or `npx playwright test --project=<suite>-<engine>`. A bare
-`npx playwright test` runs every project, including all three engines. Mutation testing (Stryker) only runs
-on Chromium.
+too). Use the engine scripts above, or `npx playwright test -c <suite config> --project=<suite>-<engine>`.
+There is no default `playwright.config.ts`, so direct `npx playwright test` calls must pass `-c`; without a
+`--project`, they run all three engines of that suite. Mutation testing (Stryker) only runs on Chromium.
 
 ### Test guidelines
 
@@ -439,8 +440,9 @@ Both packages use the shared `vite.config.ts`, which selects the entry point and
 | `vite.config.ts` | shared library build config for both packages |
 | `vite.e2e.config.ts` | Vite dev server used by the E2E tests |
 | `vitest.config.ts` | Vite-based unit test setup |
-| `playwright-ct.config.ts` | Playwright component tests |
-| `playwright.config.ts` | Playwright E2E tests |
+| `playwright-ct.config.ts` | Playwright component tests (gallery server on port 3100) |
+| `playwright-e2e.config.ts` | Playwright E2E tests (E2E app server on port 3200) |
+| `playwright/shared-config.ts` | settings both Playwright configs share (CI retries, workers, reporter) |
 | `playwright/browsers.ts` | browser engines (Chromium, Firefox, WebKit) used to generate the per-engine Playwright projects |
 | `stryker.config.mjs` | Stryker mutation testing |
 | `.storybook/` | Storybook configuration |

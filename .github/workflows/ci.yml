@@ -162,7 +162,7 @@ jobs:
           PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/playwright-ct-junit.xml
         # Firefox is the slowest engine, so it gets two workers.
         run: >-
-          npx playwright test --project=components-${{ matrix.browser }}
+          npx playwright test -c playwright-ct.config.ts --project=components-${{ matrix.browser }}
           --workers=${{ matrix.browser == 'firefox' && 2 || 1 }}
           --reporter=list,github,html,json,junit
 

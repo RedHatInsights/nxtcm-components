@@ -13,8 +13,10 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 
 ## configuration files
 
-- `playwright-ct.config.ts` — CT config, Istanbul plugin loading
-- `playwright.config.ts` — E2E config
+- `playwright-ct.config.ts` — CT config and gallery server (port 3100)
+- `playwright-e2e.config.ts` — E2E config and E2E app server (port 3200)
+- `playwright/shared-config.ts` — settings both configs share (CI retries, workers, reporter)
+- `playwright/vite.config.ts` — CT gallery Vite config: Istanbul plugin loading, path aliases
 - `playwright/istanbul-plugin.cjs` — custom Istanbul/Vite plugin (not `vite-plugin-istanbul` v8+)
 - `ct-fixture.ts` — writes Istanbul JSON after each CT. Only specs that `import { test } from '@/ct-fixture'` run this fixture. Specs that import `@playwright/experimental-ct-react` directly do not (most wizard specs).
 - `playwright/e2e/fixtures.ts` — E2E coverage capture
@@ -38,7 +40,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 ### No `.nyc_output` after coverage run
 
 1. Stale Playwright cache — `rm -rf playwright/.cache .nyc_output`
-2. Plugin not in `playwright-ct.config.ts` plugins array
+2. Plugin not in the `playwright/vite.config.ts` (CT) or `vite.e2e.config.ts` (E2E) plugins array
 3. `COVERAGE=true` not set for coverage scripts
 4. The spec does not import `@/ct-fixture`. Coverage JSON is written only by that fixture (`{ auto: true, scope: 'test' }` in `ct-fixture.ts`). A wizard spec that imports `@playwright/experimental-ct-react` can pass with instrumentation on and still leave `.nyc_output/` empty. The CVECard smoke spec does import `@/ct-fixture`.
 
@@ -54,7 +56,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 
 ### Module resolution after rebase
 
-- Path aliases in `playwright-ct.config.ts` for `@/` and workspace packages
+- Path aliases in `playwright/vite.config.ts` (CT: `@/` and workspace packages) and `vite.e2e.config.ts` (E2E: workspace packages)
 - `npm install` to refresh workspace links
 
 ### `vite-plugin-istanbul` ES module errors
