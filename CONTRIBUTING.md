@@ -116,7 +116,7 @@ the `.husky/pre-commit` hook runs two steps in order before every commit (instal
 1. `npx lint-staged` runs eslint and prettier on staged files only.
 2. `npm run type-check` runs `tsc --noEmit` across the whole workspace, not just staged files.
 
-if either step fails, the commit is blocked. see [docs/HUSKY_SETUP.md](docs/HUSKY_SETUP.md) for details and troubleshooting.
+if either step fails, the commit is blocked. if the hook is missing, run `npm run prepare`. to reproduce a failure, run `npx lint-staged` against your staged files (it may reformat them) or run `npm run type-check` for workspace-wide type errors. see [`.husky/pre-commit`](.husky/pre-commit) and the `lint-staged` settings in [`package.json`](package.json) for the exact commands.
 
 ---
 
