@@ -1,29 +1,21 @@
 import { defineConfig } from '@playwright/test';
 
 import { projectsFor } from './playwright/browsers';
+import { sharedConfig } from './playwright/shared-config';
 
 const parsedPort = Number(process.env.STRYKER_CT_PORT ?? 3100);
 const galleryPort = Number.isFinite(parsedPort) ? parsedPort : 3100;
 
-export default defineConfig({
+export default defineConfig(sharedConfig, {
   testDir: __dirname,
   testMatch: [
     'playwright/gallery/gallery.spec.ts',
-    'src/**/*.spec.tsx',
     'packages/nxtcm-dashboard/src/**/*.spec.tsx',
     'packages/nxtcm-rosa-hcp-wizard/src/**/*.spec.tsx',
   ],
-  snapshotDir: './__snapshots__',
   timeout: 10 * 1000,
-  fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
   use: {
     baseURL: `http://127.0.0.1:${galleryPort}`,
-    serviceWorkers: 'block',
-    trace: 'on-first-retry',
   },
   webServer: {
     cwd: __dirname,

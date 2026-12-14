@@ -73,6 +73,56 @@ export default [
       react: {
         version: 'detect',
       },
+      // jsx-a11y checks DOM elements. Map a component only when it always
+      // renders one host element or one control. Skip components whose
+      // element changes (AlertActionLink, Button, Flex, PageSection, Divider) and composite
+      // widgets (Alert, Drawer, Select, SelectList, SelectGroup, Pagination, FormGroup). FormGroupLabelHelp
+      // keeps its button role inside PatternFly. Radio and PfRadio render
+      // input type="radio", which this map cannot record.
+      'jsx-a11y': {
+        components: {
+          ActionList: 'div',
+          ActionListGroup: 'div',
+          ActionListItem: 'div',
+          AssociateNewAccountLink: 'button',
+          Badge: 'span',
+          DescriptionList: 'dl',
+          DescriptionListDescription: 'dd',
+          DescriptionListGroup: 'div',
+          DescriptionListTerm: 'dt',
+          DrawerActions: 'div',
+          DrawerContentBody: 'div',
+          DrawerHead: 'div',
+          DrawerPanelBody: 'div',
+          EmptyState: 'div',
+          EmptyStateActions: 'div',
+          EmptyStateBody: 'div',
+          EmptyStateFooter: 'div',
+          Form: 'form',
+          FormHelperText: 'div',
+          FormSection: 'section',
+          Icon: 'span',
+          InputGroup: 'div',
+          InputGroupItem: 'div',
+          ModalBody: 'div',
+          ModalFooter: 'footer',
+          Panel: 'div',
+          PanelHeader: 'div',
+          PanelMain: 'div',
+          PanelMainBody: 'div',
+          PfCheckbox: 'input',
+          PfTextInput: 'input',
+          SecurityGroupsRefreshButton: 'button',
+          Skeleton: 'div',
+          Spinner: 'svg',
+          Tbody: 'tbody',
+          TextInputGroup: 'div',
+          TextInputGroupUtilities: 'div',
+          Thead: 'thead',
+          Tr: 'tr',
+          WizardFooterWrapper: 'footer',
+        },
+      },
     },
   },
 
