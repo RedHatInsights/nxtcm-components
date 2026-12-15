@@ -10,7 +10,7 @@ npm workspaces monorepo of shared react component libraries for Red Hat ACM (Adv
 
 1. never make http calls from components. consuming apps own backend communication.
 2. before writing or reviewing code, load the matching doc from the [task routing](#task-routing) list. do not skip this step.
-3. follow [development workflow](docs/agent-rules/development-workflow.md) before finishing changes, including the [verification commands](docs/agent-rules/development-workflow.md#mandatory-validation-checklist).
+3. follow the [development workflow](docs/agent-rules/development-workflow.md) and its [validation guidance](docs/agent-rules/development-workflow.md#mandatory-validation-checklist).
 
 ## layering model
 
@@ -31,7 +31,15 @@ load the matching package overlay when the task is package-specific. load the fo
 
 - `@redhat-cloud-services/nxtcm-dashboard` → `packages/nxtcm-dashboard/src`
 - `@redhat-cloud-services/nxtcm-rosa-hcp-wizard` → `packages/nxtcm-rosa-hcp-wizard/src`
-- `@/*` → repo root. TypeScript, the root Vite config, and Vitest resolve it there (`ct-fixture.ts`, `test-helpers.ts`). Storybook still aliases `@/` to `src/`, and that directory is not in this repo.
+- prefer workspace package aliases for cross-package imports. `@/` points at the repo root in TypeScript and most tooling, but at `src/` in Storybook. See [architecture](docs/architecture.md#path-aliases).
+
+## documentation
+
+- Update the existing canonical page first. Add a page only if you can name its audience and the task it helps with; link it from an existing entry point.
+- Put repo-wide agent constraints and routing here, task rules in `docs/agent-rules/`, and local exceptions in the nearest `AGENTS.md`. Explain non-obvious constraints and why they matter; don't repeat parent rules or generic tutorials.
+- Put consumer setup and integration in package READMEs, interactive examples in Storybook, and contributor setup in `CONTRIBUTING.md`. Use `docs/` for durable design decisions, maintainer runbooks, and manual QA.
+- Link to types, manifests, workflows, and specs instead of copying props, defaults, job matrices, or test inventories. Prefer existing stories, specs, and compile-checked examples to pasted implementations.
+- Enforce mechanical rules in lint, tests, or CI. Generate or check human-facing references that must duplicate source data. Update affected docs with the change; keep one-off audits and follow-ups in PRs or issues.
 
 ## task routing
 

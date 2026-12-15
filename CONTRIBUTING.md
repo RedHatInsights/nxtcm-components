@@ -40,17 +40,7 @@ npm ci
 
 ### Verify everything works
 
-run all five checks before starting any work:
-
-```bash
-npm run lint            # eslint — check only, no auto-fix
-npm run type-check      # tsc --noEmit
-npm run test:all        # vitest + playwright CT
-npm run build           # builds both workspace packages
-npm run prettier:check  # formatting — CI enforces this
-```
-
-if all five pass, you're good to go.
+For a new development setup, use the [pre-PR checks](#before-opening-a-pr) to verify the toolchain. For prose-only work, follow the documentation checks there instead.
 
 ---
 
@@ -61,7 +51,7 @@ if all five pass, you're good to go.
 | dashboard widget (card, chart, panel)  | `packages/nxtcm-dashboard/src/`       |
 | ROSA wizard step, field, or validation | `packages/nxtcm-rosa-hcp-wizard/src/` |
 
-new features go into the workspace packages. the root `src/` is legacy and currently empty, do not target it for new work.
+new components go into the workspace packages. the root `src/` contains the Storybook introduction, not library code.
 
 ### File structure
 
@@ -337,45 +327,7 @@ both paths are deployed atomically as one combined site so neither overwrites th
 
 ### Writing stories
 
-use CSF3 format (the only format used here):
-
-```tsx
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MyComponent } from './MyComponent';
-
-const meta: Meta<typeof MyComponent> = {
-  title: 'Components/Dashboard/MyComponent',
-  component: MyComponent,
-  tags: ['autodocs'],
-};
-export default meta;
-type Story = StoryObj<typeof MyComponent>;
-
-export const Default: Story = {
-  args: { title: 'Example' },
-};
-```
-
-### Public vs internal visibility & title conventions
-
-| Kind | Package / Type | Title pattern | Tags | Visibility |
-| --- | --- | --- | --- | --- |
-| **Public** (exported from package `index.ts`) | dashboard widgets | `Components/Dashboard/<Name>` | `['autodocs']` | Local dev, static build, GitHub Pages |
-| **Public** | full wizard | `Wizards/RosaHCPWizard` | `['autodocs']` | Local dev, static build, GitHub Pages |
-| **Internal** | wizard base fields | `Internal/Form Elements/<Name>` | `['autodocs', 'internal']` | Local sidebar; hidden on build/Pages (direct URL opens) |
-| **Internal** | wizard connected fields | `Internal/Form Elements/Connected Form Elements/<Name>` | `['autodocs', 'internal']` | Local sidebar; hidden on build/Pages (direct URL opens) |
-| **Internal** | dashboard subcomponents | `Internal/Dashboard/<Name>` | `['autodocs', 'internal']` | Local sidebar; hidden on build/Pages (direct URL opens) |
-
-Every story file must export a `Default` story. Add `Loading`, `Error`, and `Empty` stories for components that handle those states. Non-UI elements (hooks, schemas, utilities, contexts) never get stories.
-
-### Verification
-
-after writing a story, open it in the browser and verify it renders in both light and dark mode. check that controls work and the autodocs page generates correctly.
-
-```bash
-npm run build-storybook:internal  # static build with internal stories in sidebar (debug only)
-npm run storybook:assert-public   # assert static build index contains all required public stories
-```
+See the [Storybook conventions](docs/agent-rules/storybook.md) for when to add stories, public vs. internal visibility, and what to verify before review.
 
 ---
 
@@ -383,13 +335,15 @@ npm run storybook:assert-public   # assert static build index contains all requi
 
 ### Before opening a PR
 
-run all six checks and make sure they pass:
+for Markdown-only prose and link changes, review the diff and verify changed links and anchors. You do not need to run build, lint, or application tests locally for prose-only changes; CI still runs its configured checks. Run the relevant checks for executable docs such as Storybook MDX or references guarded by tests, such as the wizard localization catalog.
+
+for code changes, run these checks and make sure they pass:
 
 ```bash
 npm run lint
 npm run type-check
-npm run test:all        # vitest + CT (not E2E)
-npm run test:e2e        # E2E separately
+npm run test:all        # Vitest, ESLint rule tests, and Chromium component tests
+npm run test:e2e        # Chromium E2E, without visual comparisons
 npm run build
 npm run prettier:check  # formatting
 ```
@@ -403,6 +357,8 @@ npm run allthethings
 ### Opening the PR
 
 use the [PR template](.github/pull_request_template.md) — it will auto-populate when you create the PR. fill in all sections; don't delete the template or replace it with your own format.
+
+use `[Jira code] Jira ticket title` when there is a ticket. If the PR covers only part of it, use a title that describes the PR instead of the full ticket. Omit the prefix when there is no ticket.
 
 ```bash
 git push -u origin HEAD

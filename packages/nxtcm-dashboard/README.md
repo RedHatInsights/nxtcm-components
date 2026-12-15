@@ -51,24 +51,7 @@ export const DashboardSummary = () => (
 
 ## Component catalog
 
-- `Dashboard` - configurable widgetized dashboard layout wrapper
-- `TotalClusters` - total managed cluster count card
-- `ClusterProviders` - provider distribution donut card
-- `ClustersWithIssues` - clusters with issues table card
-- `ResourceUtilization` - utilization donut card
-- `ExpiredTrials` - expired trials table card
-- `Telemetry` - connected vs disconnected status card
-- `UpdateStatus` - up to date vs update available card
-- `AdvisorSeverity` - advisor counts by severity card
-- `AdvisorCategories` - advisor counts by category donut card
-- `CostManagement` - total and per-cluster cost card
-- `CVECard` - CVE counts by severity card
-- `ClusterRecommendations` - recommendation summary card
-- `Subscriptions` - subscription status and counts card
-- `UpgradeRisks` - upgrade risk severity card
-- `NotificationsPanel` - notifications table card
-
-Interactive examples for every widget are available on the [public Storybook](https://redhatinsights.github.io/nxtcm-components/).
+Browse **Components / Dashboard** in the [public Storybook](https://redhatinsights.github.io/nxtcm-components/) for the composed dashboard and individual widget examples.
 
 ## Publishing
 

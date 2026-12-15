@@ -80,9 +80,11 @@ To help with that, the package exports a few schema-library-agnostic helpers for
 - `findLineForPath(content, instancePath)` — resolves a JSON-pointer-style path to a line number within a single document.
 - `yamlExceptionToValidationError(error, lineOffset?)` — converts a caught `js-yaml` parse exception into a `ValidationError`.
 
-See `createTemplateBasedGenerator` in the test fixtures for a full reference implementation that pairs these with Ajv (one compiled validator per resource `kind`) — that file itself isn't published, but the pattern is meant to be adapted, e.g. with whatever JSON schema validation library the consuming app already uses.
+See `createTemplateBasedGenerator` in the test fixtures for a reference implementation that pairs these with Ajv (one compiled validator per resource `kind`). The fixture isn't published; adapt the pattern to the schema validator your application uses.
 
 ## Usage
+
+The example uses a stub generator to show where it plugs in. A real integration must render the resources it will submit and validate each document; returning `[]` unconditionally does not validate anything.
 
 ```tsx
 import '@redhat-cloud-services/nxtcm-rosa-hcp-wizard/index.css';

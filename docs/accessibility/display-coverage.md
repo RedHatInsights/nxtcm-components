@@ -13,50 +13,9 @@ How the dashboard and wizard are checked under dark theme, text resize, zoom/ref
 
 Helpers live in `playwright/display-a11y-helpers.ts`. The CT condition list lives in `playwright/display-a11y-matrix.ts`; each package spec registers one test per view × condition.
 
-## Coverage matrix
+## Automated coverage
 
-All conditions run in CI through the existing `components` (CT) and `e2e` Playwright projects on React 18 and 19.
-
-### Dashboard — `packages/nxtcm-dashboard/src/displayAccessibility.spec.tsx`
-
-| View                                          | Dark axe | 320px | 200% text | Forced colors | Primary control |
-| --------------------------------------------- | -------- | ----- | --------- | ------------- | --------------- |
-| Composed `Dashboard`                          | ✓        | ✓     | ✓         | ✓             | Add widgets     |
-| Composed `Dashboard`, Add widgets drawer open | ✓        | —     | —         | —             | —               |
-| `ResourceUtilization` with data               | ✓        | ✓     | ✓         | ✓             | View more       |
-| `ResourceUtilization` loading                 | ✓        | ✓     | ✓         | ✓             | —               |
-| `StorageCard`                                 | ✓        | ✓     | ✓         | ✓             | View more       |
-| `ClusterProviders`                            | ✓        | ✓     | ✓         | ✓             | —               |
-| `UpdateStatus`                                | ✓        | ✓     | ✓         | ✓             | —               |
-| `AdvisorSeverity`                             | ✓        | ✓     | ✓         | ✓             | View more       |
-| `ClustersWithIssues`                          | ✓        | ✓     | ✓         | ✓             | Cluster link    |
-| `ExpiredTrials`                               | ✓        | ✓     | ✓         | ✓             | Trial link      |
-
-The composed dashboard is also checked at 900, 1200, 1450, and 1650px (one width per grid breakpoint): no tile's content may scroll at the default layout.
-
-### Wizard components — `packages/nxtcm-rosa-hcp-wizard/src/displayAccessibility.spec.tsx`
-
-Every view runs all four conditions.
-
-| View               | State covered        |
-| ------------------ | -------------------- |
-| Text input         | Validation error     |
-| Select             | Validation error     |
-| Select             | Open menu (expanded) |
-| Checkbox           | Validation error     |
-| Radio group        | Selected option      |
-| Details drawer     | Expanded drawer      |
-| Review section     | Expanded section     |
-| Submit error alert | Danger alert         |
-
-### Full wizard — `playwright/e2e/accessibility-display.spec.ts`
-
-| Condition     | States covered                                                                                                                                                       |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dark axe      | Initial page, step validation errors, open select, review page, YAML editor, discard dialog                                                                          |
-| 320px         | Details step and step errors, collapsed nav toggle, review page (footer excepted, see below), YAML editor controls; footer Next/Cancel reachable on the details step |
-| 200% text     | Details step and step errors, review page                                                                                                                            |
-| Forced colors | Focus indicator on text field, select, nav step, Next, Cancel; step errors shown as text                                                                             |
+Check the [dashboard CT](../../packages/nxtcm-dashboard/src/displayAccessibility.spec.tsx), [wizard CT](../../packages/nxtcm-rosa-hcp-wizard/src/displayAccessibility.spec.tsx), and [full wizard E2E](../../playwright/e2e/accessibility-display.spec.ts) specs for the current views and assertions. Emulated viewport, text, and forced colors are useful regression checks but are not substitutes for real zoom, OS contrast modes, or assistive technology.
 
 ## Color independence
 

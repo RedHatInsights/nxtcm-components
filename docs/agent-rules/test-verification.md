@@ -2,15 +2,6 @@
 
 reference for Playwright CT/E2E runs, Istanbul coverage, and common failure modes.
 
-## suite scale (approximate)
-
-| Suite | Command | Scale |
-|-------|---------|-------|
-| Component tests (CT) | `npm run test:ct` | ~849 tests in 63 files |
-| E2E | `npm run test:e2e` | ~45 tests in 2 files |
-| CT + coverage | `npm run test:ct:coverage` | same CT count; slower build |
-| E2E + coverage | `npm run test:e2e:coverage` | same E2E count |
-
 ## configuration files
 
 - `playwright-ct.config.ts` — CT config and gallery server (port 3100)
@@ -51,7 +42,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 
 ### Tests timeout with coverage only
 
-- Istanbul adds build overhead; CT coverage script uses extended timeout in `package.json`
+- Istanbul adds build overhead; compare against the same spec without instrumentation before increasing a timeout.
 - For wizard-heavy specs, consider per-test timeout increases when `COVERAGE=true`
 
 ### Module resolution after rebase
@@ -63,9 +54,4 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 
 Use `playwright/istanbul-plugin.cjs` (already in repo); official plugin v8+ is ESM-only and incompatible with CT config compilation.
 
-## success criteria (full verification)
-
-- CT without coverage: exit 0
-- E2E without coverage: exit 0
-- Optional coverage: `.nyc_output/` populated, `nyc report` shows reasonable percentages (not all 0% or 100%)
-- CI jobs green for the changed branch
+For coverage runs, verify `.nyc_output/` is populated and use `nyc report` to spot unexpected gaps. See the [agent validation checklist](development-workflow.md#mandatory-validation-checklist) before opening a PR.

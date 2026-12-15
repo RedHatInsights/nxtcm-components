@@ -27,18 +27,7 @@ npm install @redhat-cloud-services/nxtcm-dashboard
 npm install @redhat-cloud-services/nxtcm-rosa-hcp-wizard
 ```
 
-Make sure your application provides compatible versions of the peer dependencies listed below.
-
-## Peer dependencies and styles
-
-| Package | Peer dependencies | Stylesheet import |
-| --- | --- | --- |
-| `nxtcm-dashboard` | `react`, `react-dom`, `@patternfly/react-core`, `@patternfly/react-icons`, `@patternfly/react-table`, `@patternfly/react-charts`, `@patternfly/widgetized-dashboard` | `import '@redhat-cloud-services/nxtcm-dashboard/index.css';` |
-| `nxtcm-rosa-hcp-wizard` | `react`, `react-dom`, `@patternfly/react-core`, `@patternfly/react-icons`, `@patternfly/react-code-editor`, `@monaco-editor/react`, `monaco-editor` (`<0.55.0`), `monaco-yaml`, `js-yaml` | `import '@redhat-cloud-services/nxtcm-rosa-hcp-wizard/index.css';` |
-
-- Both packages target **React 18** and **PatternFly 6**. Exact version ranges are in each package's `package.json`.
-- Import the package stylesheet once in your application entry point. PatternFly base styles are expected to be loaded by the host application.
-- The wizard requires additional host-app setup (Monaco web workers and a YAML resource generator) before it is rendered — see the [wizard README](packages/nxtcm-rosa-hcp-wizard/README.md#prerequisites).
+Both packages support **React 18 and 19** and use **PatternFly 6**. Use the package READMEs above for peer dependencies, stylesheet imports, and host setup. The wizard also requires Monaco workers and a YAML resource generator.
 
 ## Documentation
 

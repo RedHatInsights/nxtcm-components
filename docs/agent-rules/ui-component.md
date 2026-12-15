@@ -13,7 +13,7 @@ every component gets its own directory with co-located files:
 ```text
 ComponentName/
   ComponentName.tsx           # the component
-  ComponentName.stories.tsx   # storybook story (CSF3)
+  ComponentName.stories.tsx   # required for public components; see Storybook rules
   ComponentName.spec.tsx      # playwright CT test
   ComponentName.test.ts       # vitest unit test (only if complex logic)
   index.ts                    # local barrel in this folder:

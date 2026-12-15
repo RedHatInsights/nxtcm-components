@@ -136,7 +136,7 @@ await checkAccessibility({ component });
 
 ## display settings (dark theme, reflow, text size, forced colors)
 
-use the helpers in `playwright/display-a11y-helpers.ts` (`setDarkTheme`, `setTextScale`, `REFLOW_VIEWPORT`, `expectNoHorizontalOverflow`, `expectReachable`, `expectFocusIndicator`). to cover a new view under all four conditions, add it to the `views` list in that package's `displayAccessibility.spec.tsx`. coverage matrix, exceptions, and manual checklist: [display-coverage.md](../accessibility/display-coverage.md).
+Use the [shared display helpers](../../playwright/display-a11y-helpers.ts) and add new views to the package's `displayAccessibility.spec.tsx`. See the [display QA guide](../accessibility/display-coverage.md) for exceptions and manual checks.
 
 ## common pitfalls
 

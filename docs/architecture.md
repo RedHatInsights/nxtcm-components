@@ -11,7 +11,7 @@ nxtcm-components/
 ├── packages/
 │   ├── nxtcm-dashboard/          @redhat-cloud-services/nxtcm-dashboard
 │   ├── nxtcm-rosa-hcp-wizard/    @redhat-cloud-services/nxtcm-rosa-hcp-wizard
-├── .storybook/                    Storybook 9 config (covers all packages)
+├── .storybook/                    Storybook config (covers all packages)
 ├── playwright/                    CT + E2E infrastructure
 └── utils/                         CI helper scripts
 ```
@@ -40,10 +40,10 @@ Components in this repo follow these principles:
 
 ## Technology stack
 
-- **React 18** and **TypeScript**
+- **React 18 and 19** and **TypeScript**
 - **PatternFly 6**: Red Hat's open source design system
 - **Vite**: library builds and dev server; `unplugin-dts` for bundled type declarations
-- **Storybook 9**: component documentation and visual review
+- **Storybook**: component documentation and visual review
 - **Vitest** + **React Testing Library**: unit tests
 - **Playwright**: component tests (CT) and E2E tests; **Stryker** for local mutation testing
 - **ESLint** + **Prettier**: linting (React, TypeScript, a11y rules) and formatting
@@ -189,29 +189,10 @@ Storybook is the shared visual dev/review surface. It is the quickest way to val
 
 ### What runs in CI
 
-Main CI runs lint, type-check, unit tests, CT, E2E, build, and storybook in parallel. Unit tests, CT, and E2E each run the full suite across both workspaces on a React 18/19 matrix with fail-fast disabled; CT and E2E also run on Firefox and WebKit for React 19 only, with one runner per engine (CT legs install only that engine; E2E legs run in the pinned Playwright container). After `npm ci`, `scripts/setup-react-version.mjs` installs matching React runtime and type majors without modifying the manifests or lockfile, then verifies runtime versions and shared resolution from the root and both workspaces. The separate `test:react-compat` job still validates the published packages.
-
-Test artifacts have a `-react-18` or `-react-19` suffix, and CT/E2E report artifacts add the browser (for example `playwright-ct-report-react-19-firefox`). `coverage-contract` waits for all unit/CT/E2E jobs, then assembles `test-coverage-data.json` separately for each React version. It uploads `test-coverage-data-react-18` and `test-coverage-data-react-19`; React 19 also supplies the unchanged `test-coverage-data` artifact consumed by EPD, avoiding double-counting. CT triage runs as one job that reads every CT leg's summary and keeps a single PR comment up to date, merging failures across legs and linking each leg's report artifact. As a `workflow_run` workflow, triage uses trusted default-branch helpers, so its changes take effect after merge.
-
-Additional workflows:
-
-| workflow | trigger | purpose |
-|----------|---------|---------|
-| `ct-triage-comment.yml` | `workflow_run` after CI completes (failure or success + PR) | keeps one CT failure summary comment up to date on the PR |
-| `publish-package.yml` | release published | publishes workspace packages to npm |
-| `deploy-storybook.yml` | push to main, after publish, manual | deploys combined Storybook to GitHub Pages (`/` = release, `/next/` = preview) |
-| `check-links.yml` | schedule + manual | validates external links and reports failures |
+The [CI workflow](../.github/workflows/ci.yml) exercises workspace source on both supported React majors. The packaged compatibility check is separate: it tests what consumers actually install. See the [CI workflow rules](agent-rules/ci-workflows.md) for contracts to preserve when changing the matrix or artifacts.
 
 ---
 
 ## Storybook
 
-Storybook 9 (`@storybook/react-vite`) is the shared component docs and visual QA surface for this repo.
-
-- audience: package contributors and reviewers validating behavior before integration
-- source: co-located stories in workspace packages (`packages/*/src/**/*.stories.tsx`)
-- visibility gating: Storybook tags separate public vs internal components:
-  - **Public**: stories for components re-exported in `packages/*/src/index.ts` use `tags: ['autodocs']` and titles under `Components/Dashboard/` or `Wizards/`. Included in all environments (local dev, static build, GitHub Pages).
-  - **Internal**: stories for internal subcomponents use `tags: ['autodocs', 'internal']` and titles under `Internal/`. Local `npm run storybook` shows them in the sidebar. `storybook build` (CI and GitHub Pages) hides them from the sidebar and docs via `excludeFromSidebar` and `excludeFromDocsStories`. They remain in `index.json`, and a direct URL still opens them.
-  - Assert script `npm run storybook:assert-public` validates that all required public components are present in the static build index in CI.
-- aliases: see [Path aliases](#path-aliases) above for the per-tool breakdown; prefer the package aliases for cross-package imports
+Storybook serves both consumer examples and contributor visual QA. The [Storybook conventions](agent-rules/storybook.md) explain which stories belong on each surface. The [publishing runbook](publishing.md#storybook-deployment) explains how the released and preview sites are deployed.

@@ -15,7 +15,7 @@ Our Stryker setup is scoped to individual components:
 
 - Pass a **component** `.tsx` file as the target — not the spec file.
 - Stryker mutates that component and runs **only the co-located Playwright component test** (`ComponentName.spec.tsx` next to `ComponentName.tsx`).
-- **Jest unit tests are not run** by Stryker today; only Playwright CT (`*.spec.tsx`) specs are supported.
+- Unit tests are not run by this runner; only Playwright CT (`*.spec.tsx`) specs are supported.
 - E2E tests are not included.
 
 Reach for mutation testing anytime you are updating tests, reviewing a PR that touches specs, or suspect a component test is not fully exercising the component — for example, it passes but only covers rendering or a single happy path. It is also useful before refactoring, when you want confidence that existing tests would catch regressions.
