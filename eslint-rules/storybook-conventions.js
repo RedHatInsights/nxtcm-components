@@ -18,7 +18,8 @@ module.exports = {
       missingDefault: "Story file must export a story named 'Default'.",
       publicTitle: 'Public story title must be {{expected}}.',
       publicInternalTag: "Public stories must not include the 'internal' tag.",
-      internalTag: "Internal stories must include the 'internal' tag.",
+      internalTag:
+        "Internal stories must include the 'internal' tag. If this is a public story, register it in scripts/storybook-public-stories.cjs.",
       internalTitle: "Internal story title must begin with 'Internal/'.",
       connectedFieldTitle:
         "Wizard field stories in WizFields must begin with 'Internal/Form Elements/Connected Form Elements/'.",
