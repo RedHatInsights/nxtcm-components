@@ -162,6 +162,7 @@ export type RosaHcpWizardStrings = {
     selectLabel: (label: string) => string;
     selectOption: string;
     selectOptions: string;
+    selectedCount: (count: number) => string;
     refresh: string;
     hidePassword: string;
     showPassword: string;
@@ -169,6 +170,10 @@ export type RosaHcpWizardStrings = {
     moreInfo: string;
     error: string;
     moreInformation: string;
+    help: string;
+    close: string;
+    minus: string;
+    plus: string;
     moreInformationOn: (title: string) => string;
     newWindowOrTab: string;
   };

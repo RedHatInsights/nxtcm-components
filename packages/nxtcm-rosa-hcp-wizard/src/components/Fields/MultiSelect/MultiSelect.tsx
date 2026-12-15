@@ -188,6 +188,7 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
 
   const placeholderText =
     placeholder ?? (label?.length ? controls.selectLabel(label) : controls.selectOptions);
+  const selectedCount = controls.selectedCount;
 
   const legacyToggleLabel = useMemo(() => {
     if (value.length === 0) {
@@ -197,8 +198,8 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
       const opt = findOptionByValue(flatForLookup, value[0], keyPath);
       return opt ? toDisplayString(opt.label) || toDisplayString(opt.value) : '';
     }
-    return `${value.length} selected`;
-  }, [value, flatForLookup, keyPath]);
+    return selectedCount(value.length);
+  }, [value, flatForLookup, keyPath, selectedCount]);
 
   const showCountBadge = checkboxMenuToggle && value.length > 0;
 

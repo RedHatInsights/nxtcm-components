@@ -34,7 +34,8 @@ const PopoverHint = ({
     <Popover
       headerContent={title}
       footerContent={footer}
-      aria-label="help"
+      aria-label={controls.help}
+      closeBtnAriaLabel={controls.close}
       bodyContent={bodyContent ?? hint}
       className="openshift"
       {...popoverProps}

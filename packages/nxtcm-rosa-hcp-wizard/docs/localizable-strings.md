@@ -71,11 +71,16 @@ Shared field, help, and external-link copy. Formatters receive the original labe
 | `controls.moreInfo` | More info | |
 | `controls.error` | Error | |
 | `controls.moreInformation` | More information | |
+| `controls.help` | help | Popover accessible label |
+| `controls.close` | Close | Popover close button |
+| `controls.minus` | Minus | Number input decrement button |
+| `controls.plus` | Plus | Number input increment button |
 | `controls.newWindowOrTab` | (new window or tab) | |
 
 | Key | Signature | Default English |
 | --- | --- | --- |
 | `controls.selectLabel` | `(label: string) => string` | Select the {label} |
+| `controls.selectedCount` | `(count: number) => string` | {count} selected |
 | `controls.enterLabel` | `(label: string) => string` | Enter the {label} |
 | `controls.moreInformationOn` | `(title: string) => string` | More information on {title} |
 

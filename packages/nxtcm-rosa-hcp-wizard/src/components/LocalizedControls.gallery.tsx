@@ -20,6 +20,7 @@ const translations = {
     selectLabel: (label: string): string => `Elegir [${label}]`,
     selectOption: 'Elegir una opción',
     selectOptions: 'Elegir opciones',
+    selectedCount: (count: number): string => `Elegidos: ${count}`,
     refresh: 'Actualizar',
     hidePassword: 'Ocultar clave',
     showPassword: 'Mostrar clave',
@@ -27,6 +28,10 @@ const translations = {
     moreInfo: 'Más datos',
     error: 'Fallo',
     moreInformation: 'Más información',
+    help: 'ayuda',
+    close: 'Cerrar',
+    minus: 'Menos',
+    plus: 'Más',
     moreInformationOn: (title: string): string => `Acerca de [${title}]`,
     newWindowOrTab: '(ventana nueva)',
   },
@@ -80,6 +85,14 @@ export function LocalizedControlsStory({
         ariaLabelHidePassword={mode === 'explicit' ? 'Custom hide' : undefined}
       />
       <NumberInput id="number" label="Count" />
+      <MultiSelect
+        id="multi-count"
+        label="Selected zones"
+        value={['one', 'two']}
+        onChange={() => {}}
+        options={['one', 'two']}
+        checkboxMenuToggle={false}
+      />
       <LabelHelp
         id="help"
         labelHelp="Help body"

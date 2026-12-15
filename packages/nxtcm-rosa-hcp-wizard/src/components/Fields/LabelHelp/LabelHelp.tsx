@@ -34,6 +34,8 @@ export function LabelHelp(props: LabelHelpProps): ReactElement | null {
   const labelHelpRef = useRef(null);
   return labelHelp ? (
     <Popover
+      aria-label={controls.help}
+      closeBtnAriaLabel={controls.close}
       {...popoverRest}
       triggerRef={labelHelpRef}
       id={`${id}-label-help-popover`}

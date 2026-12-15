@@ -128,6 +128,8 @@ export function NumberInput(props: NumberInputProps) {
       labelHelp={<LabelHelp id={id} labelHelp={labelHelp} labelHelpTitle={labelHelpTitle} />}
     >
       <PfNumberInput
+        minusBtnAriaLabel={controls.minus}
+        plusBtnAriaLabel={controls.plus}
         {...numberInputRest}
         inputProps={{
           placeholder: placeHolderText,

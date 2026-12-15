@@ -31,10 +31,11 @@ const PopoverHintWithTitle = ({
     <div className="popover-with-title-div">
       <span>
         <Popover
+          aria-label={controls.help}
+          closeBtnAriaLabel={controls.close}
           {...popoverProps}
           bodyContent={bodyContent}
           footerContent={footer}
-          aria-label="help"
           maxWidth={maxWidth}
         >
           <Button
