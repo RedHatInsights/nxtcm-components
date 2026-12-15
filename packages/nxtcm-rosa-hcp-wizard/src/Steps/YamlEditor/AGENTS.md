@@ -96,7 +96,7 @@ to the wizard's validation region, not `page.getByRole('alert')`. That region is
 always-rendered `AlertGroup isLiveRegion` (`data-testid="yaml-validation-live-region"`);
 assert banner presence with its `listitem` count.
 
-The CT story `YamlEditorStepValidationMount` mounts YAML with `invalidLineCount` schema
+The CT gallery `YamlEditorStepValidationMount` mounts YAML with `invalidLineCount` schema
 errors and a "Check schema errors" button that calls `hasSchemaErrors()`, the same path
 the YAML footer uses before submit.
 

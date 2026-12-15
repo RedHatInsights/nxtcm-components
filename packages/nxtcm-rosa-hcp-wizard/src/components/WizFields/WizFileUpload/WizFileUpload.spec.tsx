@@ -10,7 +10,7 @@ import type {
   WizFileUploadSubmitValidationHarness,
   WizFileUploadTrustBundleHarness,
   WizFileUploadYupMetaHarness,
-} from './WizFileUpload.story';
+} from './WizFileUpload.gallery';
 import {
   WIZ_FILE_UPLOAD_CONTROL_BODY_STATUS,
   WIZ_FILE_UPLOAD_DOC_CLEAR_STATUS,
@@ -22,7 +22,7 @@ import {
   WIZ_FILE_UPLOAD_VALUE_STATUS_LABEL,
   WIZ_FILE_UPLOAD_YUP_META_HELPER,
   WIZ_FILE_UPLOAD_YUP_META_LABEL,
-} from './WizFileUpload.story-data';
+} from './WizFileUpload.gallery-data';
 
 test.describe('WizFileUpload', () => {
   test('passes accessibility check', async ({ mount }) => {

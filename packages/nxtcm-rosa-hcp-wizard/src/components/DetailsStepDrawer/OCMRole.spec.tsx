@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { OCMRoleMount } from './OCMRole.story';
+import type { OCMRoleMount } from './OCMRole.gallery';
 
 test.describe('OCMRole', () => {
   test('should render check linked section', async ({ mount }) => {

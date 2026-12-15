@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { UpgradeRisksStory } from './UpgradeRisks.story';
+import type { UpgradeRisksGallery } from './UpgradeRisks.gallery';
 
 test.describe('UpgradeRisks', () => {
   const defaultProps = {
@@ -12,8 +12,8 @@ test.describe('UpgradeRisks', () => {
   };
 
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         ...defaultProps,
       }
@@ -22,8 +22,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should render correctly with all props', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         ...defaultProps,
       }
@@ -41,8 +41,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should display correct risk counts', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         ...defaultProps,
       }
@@ -68,8 +68,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should render View upgrade risks link when onViewRisks is provided', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         ...defaultProps,
         onViewRisks: true,
@@ -90,8 +90,8 @@ test.describe('UpgradeRisks', () => {
   test('should not render View upgrade risks link when onViewRisks is not provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         ...defaultProps,
       }
@@ -101,8 +101,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should call onViewRisks when link is clicked', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         ...defaultProps,
         onViewRisks: true,
@@ -122,8 +122,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should display zero counts correctly', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         totalRisks: 0,
         criticalCount: 0,
@@ -155,8 +155,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should display different counts for each risk type', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         totalRisks: 50,
         criticalCount: 35,
@@ -189,8 +189,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         isLoading: true,
         ...defaultProps,
@@ -201,8 +201,8 @@ test.describe('UpgradeRisks', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof UpgradeRisksStory>(
-      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksStory',
+    const component = await mount<typeof UpgradeRisksGallery>(
+      'nxtcm-dashboard/UpgradeRisks/UpgradeRisks/UpgradeRisksGallery',
       {
         isLoading: true,
       }

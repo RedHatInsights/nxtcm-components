@@ -6,7 +6,7 @@ import { STEP_IDS } from '../../../constants';
 import { defaultRosaHcpWizardStrings } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../../test-helpers';
 import { ClusterNetwork } from '../../../types';
-import type { NetworkingMount } from './Networking.story';
+import type { NetworkingMount } from './Networking.gallery';
 
 const n = defaultRosaHcpWizardStrings.networking;
 

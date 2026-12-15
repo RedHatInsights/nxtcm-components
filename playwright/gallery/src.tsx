@@ -9,26 +9,27 @@ import YamlWorker from 'monaco-yaml/yaml.worker.js?worker';
 
 import '@patternfly/react-core/dist/styles/base.css';
 
-type StoryProps = Record<string, unknown>;
-type Story = ComponentType<StoryProps>;
-type StoryModule = Record<string, unknown>;
-type MountRequest = { story: string; props?: StoryProps };
+type GalleryProps = Record<string, unknown>;
+type GalleryComponent = ComponentType<GalleryProps>;
+type GalleryModule = Record<string, unknown>;
+// Playwright's mount fixture sends `story`; preserve its request key at this boundary.
+type PlaywrightMountRequest = { story: string; props?: GalleryProps };
 
-const modules = import.meta.glob<StoryModule>([
-  '../../packages/*/src/**/*.story.tsx',
-  './*.story.tsx',
+const modules = import.meta.glob<GalleryModule>([
+  '../../packages/*/src/**/*.gallery.tsx',
+  './*.gallery.tsx',
 ]);
-const stories = new Map<string, () => Promise<StoryModule>>();
+const galleries = new Map<string, () => Promise<GalleryModule>>();
 
 for (const [modulePath, loadModule] of Object.entries(modules)) {
   if (modulePath.startsWith('./')) {
-    stories.set(`gallery/${modulePath.slice(2, -'.story.tsx'.length)}`, loadModule);
+    galleries.set(`gallery/${modulePath.slice(2, -'.gallery.tsx'.length)}`, loadModule);
     continue;
   }
-  const match = modulePath.match(/^\.\.\/\.\.\/packages\/([^/]+)\/src\/(.+)\.story\.tsx$/);
+  const match = modulePath.match(/^\.\.\/\.\.\/packages\/([^/]+)\/src\/(.+)\.gallery\.tsx$/);
   if (!match) continue;
-  const [, workspace, storyPath] = match;
-  stories.set(`${workspace}/${storyPath}`, loadModule);
+  const [, workspace, galleryPath] = match;
+  galleries.set(`${workspace}/${galleryPath}`, loadModule);
 }
 
 let root: Root | undefined;
@@ -55,21 +56,21 @@ window.MonacoEnvironment = {
 loader.config({ monaco });
 initializeStrykerActiveMutant();
 
-async function mount({ story, props = {} }: MountRequest): Promise<void> {
-  const separator = story.lastIndexOf('/');
-  if (separator < 1 || separator === story.length - 1) {
-    throw new Error(`Invalid story ID "${story}". Expected <workspace>/<path>/<export>.`);
+async function mount({ story: gallery, props = {} }: PlaywrightMountRequest): Promise<void> {
+  const separator = gallery.lastIndexOf('/');
+  if (separator < 1 || separator === gallery.length - 1) {
+    throw new Error(`Invalid gallery ID "${gallery}". Expected <workspace>/<path>/<export>.`);
   }
-  const moduleId = story.slice(0, separator);
-  const exportName = story.slice(separator + 1);
-  const loadModule = stories.get(moduleId);
+  const moduleId = gallery.slice(0, separator);
+  const exportName = gallery.slice(separator + 1);
+  const loadModule = galleries.get(moduleId);
   if (!loadModule) {
-    throw new Error(`Unknown story ID "${story}" (module "${moduleId}" was not discovered).`);
+    throw new Error(`Unknown gallery ID "${gallery}" (module "${moduleId}" was not discovered).`);
   }
-  const storyModule = await loadModule();
-  const StoryExport = storyModule[exportName];
-  if (typeof StoryExport !== 'function') {
-    throw new Error(`Story "${story}" does not identify a component function export.`);
+  const galleryModule = await loadModule();
+  const GalleryExport = galleryModule[exportName];
+  if (typeof GalleryExport !== 'function') {
+    throw new Error(`Gallery "${gallery}" does not identify a component function export.`);
   }
   const container = document.querySelector<HTMLElement>('#root');
   if (!container) throw new Error('Gallery root element #root is missing.');
@@ -83,12 +84,14 @@ async function mount({ story, props = {} }: MountRequest): Promise<void> {
   renderErrors.length = 0;
   try {
     const browserProps = props;
-    flushSync(() => root?.render(React.createElement(StoryExport as Story, browserProps)));
+    flushSync(() =>
+      root?.render(React.createElement(GalleryExport as GalleryComponent, browserProps))
+    );
     await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     if (renderErrors.length > 0) throw renderErrors[0];
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Failed to render story "${story}": ${message}`);
+    throw new Error(`Failed to render gallery "${gallery}": ${message}`);
   }
 }
 
@@ -103,7 +106,7 @@ Object.assign(window, { mount, unmount });
 declare global {
   interface Window {
     MonacoEnvironment: { getWorker(moduleId: string, label: string): Worker };
-    mount(request: MountRequest): Promise<void>;
+    mount(request: PlaywrightMountRequest): Promise<void>;
     unmount(): Promise<void>;
   }
 }

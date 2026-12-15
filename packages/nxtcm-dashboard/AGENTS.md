@@ -77,7 +77,7 @@ use PatternFly chart color tokens, not hardcoded colors. charts must work in bot
 ## testing
 
 - CT specs live next to each widget: `WidgetName.spec.tsx`
-- gallery stories provide mock props for each state (loading, error, empty, with-data)
+- galleries provide mock props for each state (loading, error, empty, with-data)
 - test all four states: loading (`isLoading: true`) → error → empty → populated
 
 ## storybook

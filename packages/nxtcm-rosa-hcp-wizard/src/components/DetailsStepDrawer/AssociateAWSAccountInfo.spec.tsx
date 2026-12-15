@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { AssociateAWSAccountInfoMount } from './AssociateAWSAccountInfo.story';
+import type { AssociateAWSAccountInfoMount } from './AssociateAWSAccountInfo.gallery';
 
 test.describe('AssociateAWSAccountInfo', () => {
   test('should render expandable section with title', async ({ mount }) => {

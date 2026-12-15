@@ -11,6 +11,14 @@ import playwright from 'eslint-plugin-playwright';
 import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import enforceFieldNameConstants from './eslint-rules/enforce-field-name-constants.js';
+import storybookConventions from './eslint-rules/storybook-conventions.js';
+
+const localPlugin = {
+  rules: {
+    'enforce-field-name-constants': enforceFieldNameConstants,
+    'storybook-conventions': storybookConventions,
+  },
+};
 
 export default [
   // Global ignores
@@ -193,9 +201,9 @@ export default [
     },
   },
 
-  // Playwright gallery stories use named function exports, not Storybook CSF defaults.
+  // Playwright galleries use named function exports, not Storybook CSF defaults.
   {
-    files: ['**/*.story.tsx', '**/*.story.ts'],
+    files: ['**/*.gallery.tsx', '**/*.gallery.ts'],
     rules: {
       'storybook/default-exports': 'off',
     },
@@ -278,10 +286,21 @@ export default [
       '**/*.stories.tsx',
     ],
     plugins: {
-      local: { rules: { 'enforce-field-name-constants': enforceFieldNameConstants } },
+      local: localPlugin,
     },
     rules: {
       'local/enforce-field-name-constants': 'error',
+    },
+  },
+
+  // Enforce the repository Storybook contract on story source files.
+  {
+    files: ['packages/**/*.stories.{js,jsx,mjs,ts,tsx}'],
+    plugins: {
+      local: localPlugin,
+    },
+    rules: {
+      'local/storybook-conventions': 'error',
     },
   },
 

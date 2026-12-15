@@ -5,7 +5,7 @@ import { checkAccessibility } from '../test-helpers';
 import type {
   RosaWizardSubmitErrorMount,
   RosaWizardSubmitErrorThenBackMount,
-} from './RosaWizardSubmitError.story';
+} from './RosaWizardSubmitError.gallery';
 
 const { submitError: submitErrorStrings } = defaultRosaHcpWizardStrings;
 const ERROR_MESSAGE = 'There has been an error creating the cluster';

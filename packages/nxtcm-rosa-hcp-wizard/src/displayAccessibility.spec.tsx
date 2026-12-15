@@ -3,15 +3,15 @@ import { expect } from '@playwright/test';
 import { test } from '@/playwright/ct-fixture';
 import { displayChecks, type DisplayView } from '@/playwright/display-a11y-matrix';
 
-import type { DetailsStepDrawerMount } from './components/DetailsStepDrawer/DetailsStepDrawer.story';
-import type { CheckboxErrorStory } from './components/Fields/Checkbox/Checkbox.story';
-import type { TwoRadioHarness } from './components/Fields/Radio/Radio.story';
-import type { WizSelectSubmitValidationHarness } from './components/WizFields/WizSelect/WizSelect.story';
-import { WIZ_SELECT_SUBMIT_ERROR } from './components/WizFields/WizSelect/WizSelect.story-data';
-import type { WizTextInputSubmitValidationHarness } from './components/WizFields/WizTextInput/WizTextInput.story';
-import { WIZ_TEXT_INPUT_SUBMIT_ERROR } from './components/WizFields/WizTextInput/WizTextInput.story-data';
-import type { RosaWizardSubmitErrorMount } from './RosaWizardSubmitError/RosaWizardSubmitError.story';
-import type { ExpandedReviewSection } from './Steps/Review/ReviewExpandSection.story';
+import type { DetailsStepDrawerMount } from './components/DetailsStepDrawer/DetailsStepDrawer.gallery';
+import type { CheckboxErrorGallery } from './components/Fields/Checkbox/Checkbox.gallery';
+import type { TwoRadioHarness } from './components/Fields/Radio/Radio.gallery';
+import type { WizSelectSubmitValidationHarness } from './components/WizFields/WizSelect/WizSelect.gallery';
+import { WIZ_SELECT_SUBMIT_ERROR } from './components/WizFields/WizSelect/WizSelect.gallery-data';
+import type { WizTextInputSubmitValidationHarness } from './components/WizFields/WizTextInput/WizTextInput.gallery';
+import { WIZ_TEXT_INPUT_SUBMIT_ERROR } from './components/WizFields/WizTextInput/WizTextInput.gallery-data';
+import type { RosaWizardSubmitErrorMount } from './RosaWizardSubmitError/RosaWizardSubmitError.gallery';
+import type { ExpandedReviewSection } from './Steps/Review/ReviewExpandSection.gallery';
 
 const views: DisplayView[] = [
   {
@@ -55,8 +55,8 @@ const views: DisplayView[] = [
   {
     name: 'Checkbox with a validation error',
     mount: (mount) =>
-      mount<typeof CheckboxErrorStory>(
-        'nxtcm-rosa-hcp-wizard/components/Fields/Checkbox/Checkbox/CheckboxErrorStory'
+      mount<typeof CheckboxErrorGallery>(
+        'nxtcm-rosa-hcp-wizard/components/Fields/Checkbox/Checkbox/CheckboxErrorGallery'
       ),
     textEquivalents: ['You must accept to continue.'],
     control: (component) => component.getByRole('checkbox', { name: 'I agree' }),

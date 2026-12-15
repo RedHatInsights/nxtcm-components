@@ -8,7 +8,7 @@ import type {
   WizCheckboxNestedFallbackHarness,
   WizCheckboxSubmitValidationHarness,
   WizCheckboxYupMetaHarness,
-} from './WizCheckbox.story';
+} from './WizCheckbox.gallery';
 import {
   WIZ_CHECKBOX_EXPLICIT_HELPER,
   WIZ_CHECKBOX_EXPLICIT_LABEL,
@@ -25,7 +25,7 @@ import {
   WIZ_CHECKBOX_YUP_META_HELPER,
   WIZ_CHECKBOX_YUP_META_LABEL,
   WIZ_CHECKBOX_YUP_META_TITLE,
-} from './WizCheckbox.story-data';
+} from './WizCheckbox.gallery-data';
 
 test.describe('WizCheckbox', () => {
   test('passes accessibility check in the default unchecked state', async ({ mount }) => {

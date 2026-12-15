@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Dashboard } from './Dashboard';
-import { dashboardStoryProps } from './Dashboard.story-data';
+import { dashboardFixtureProps } from './Dashboard.fixtures';
 
 const meta: Meta<typeof Dashboard> = {
   title: 'Components/Dashboard/Dashboard',
@@ -16,5 +16,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => <Dashboard {...dashboardStoryProps} />,
+  render: () => <Dashboard {...dashboardFixtureProps} />,
 };

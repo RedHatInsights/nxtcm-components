@@ -2,7 +2,7 @@ import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
 import { TelemetryData } from './Telemetry';
-import type { TelemetryStory } from './Telemetry.story';
+import type { TelemetryGallery } from './Telemetry.gallery';
 
 const defaultData: TelemetryData = {
   connected: 142,
@@ -11,8 +11,8 @@ const defaultData: TelemetryData = {
 
 test.describe('Telemetry', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: defaultData,
       }
@@ -21,8 +21,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render the connected count', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: defaultData,
       }
@@ -32,8 +32,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render the disconnected count', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: defaultData,
       }
@@ -43,8 +43,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render the connected label', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: defaultData,
       }
@@ -53,8 +53,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render the disconnected label', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: defaultData,
       }
@@ -63,8 +63,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render a vertical divider', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: defaultData,
       }
@@ -74,8 +74,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render icons for both statuses', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: defaultData,
       }
@@ -86,8 +86,8 @@ test.describe('Telemetry', () => {
 
   test('should display zero for connected when none are connected', async ({ mount }) => {
     const data: TelemetryData = { connected: 0, disconnected: 15 };
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: data,
       }
@@ -98,8 +98,8 @@ test.describe('Telemetry', () => {
 
   test('should display zero for disconnected when all are connected', async ({ mount }) => {
     const data: TelemetryData = { connected: 200, disconnected: 0 };
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: data,
       }
@@ -110,8 +110,8 @@ test.describe('Telemetry', () => {
 
   test('should handle both counts being zero', async ({ mount }) => {
     const data: TelemetryData = { connected: 0, disconnected: 0 };
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: data,
       }
@@ -122,8 +122,8 @@ test.describe('Telemetry', () => {
 
   test('should handle large counts', async ({ mount }) => {
     const data: TelemetryData = { connected: 9999, disconnected: 1234 };
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         data: data,
       }
@@ -133,8 +133,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         isLoading: true,
       }
@@ -144,8 +144,8 @@ test.describe('Telemetry', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof TelemetryStory>(
-      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryStory',
+    const component = await mount<typeof TelemetryGallery>(
+      'nxtcm-dashboard/Telemetry/Telemetry/TelemetryGallery',
       {
         isLoading: true,
       }

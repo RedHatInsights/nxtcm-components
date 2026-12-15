@@ -1,13 +1,13 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { FIELD_NAME, IMDS } from '../../constants';
-import type { RosaHcpWizardValidationMount } from '../../Footer/RosaHcpWizardFooter.story';
+import type { RosaHcpWizardValidationMount } from '../../Footer/RosaHcpWizardFooter.gallery';
 import { VALID_REVIEW_SUBMIT_FORM_VALUES } from '../../Footer/rosaHcpWizardFooter.test-data';
 import rosaHcpWizardFixtures from '../../ROSAHCPWizard.fixtures';
 import { defaultRosaHcpWizardStrings } from '../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../test-helpers';
 import { ClusterUpgrade } from '../../types';
-import type { ReviewHarness } from './Review.story';
+import type { ReviewHarness } from './Review.gallery';
 
 const mp = defaultRosaHcpWizardStrings.machinePools;
 const sg = defaultRosaHcpWizardStrings.securityGroups;
@@ -104,7 +104,7 @@ test.describe('Review', () => {
     );
     const wizard = defaultRosaHcpWizardStrings.wizard;
 
-    // This footer story omits the proxy step, so full-form submit validation catches its error.
+    // This footer gallery omits the proxy step, so full-form submit validation catches its error.
     for (let step = 0; step < 6; step += 1) {
       await component.getByRole('button', { name: wizard.next, exact: true }).click();
     }

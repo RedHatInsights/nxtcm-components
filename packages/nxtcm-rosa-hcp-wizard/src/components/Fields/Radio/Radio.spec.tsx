@@ -1,13 +1,13 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { TwoRadioHarness } from './Radio.story';
+import type { TwoRadioHarness } from './Radio.gallery';
 import {
   RADIO_HARNESS_EAST_DESCRIPTION,
   RADIO_HARNESS_SELECTED_STATUS_LABEL,
   RADIO_HARNESS_US_WEST_LABEL,
   RADIO_HARNESS_VALUE_WEST,
-} from './Radio.story-data';
+} from './Radio.gallery-data';
 
 test.describe('Radio (with RadioGroupContext)', () => {
   test('passes accessibility check', async ({ mount }) => {

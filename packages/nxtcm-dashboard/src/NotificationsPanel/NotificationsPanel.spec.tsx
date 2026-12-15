@@ -1,10 +1,10 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { NotificationsPanelStory } from './NotificationsPanel.story';
+import type { NotificationsPanelGallery } from './NotificationsPanel.gallery';
 
 const mockNotifications: NonNullable<
-  NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+  NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
 > = [
   {
     id: 1,
@@ -46,16 +46,16 @@ const mockNotifications: NonNullable<
 
 test.describe('NotificationsPanel', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mockNotifications }
     );
     await checkAccessibility({ component });
   });
 
   test('should render the panel with notification count badge', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mockNotifications }
     );
     await expect(component.getByText('New notifications', { exact: true })).toBeVisible();
@@ -65,8 +65,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render empty panel when there are no notifications', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: [] }
     );
     await expect(component.getByText('New notifications', { exact: true })).toBeVisible();
@@ -76,8 +76,8 @@ test.describe('NotificationsPanel', () => {
   test.describe('should display all notification items', () => {
     for (const notification of mockNotifications) {
       test(`should display notification: ${notification.title}`, async ({ mount }) => {
-        const component = await mount<typeof NotificationsPanelStory>(
-          'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+        const component = await mount<typeof NotificationsPanelGallery>(
+          'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
           { notifications: mockNotifications, enablePagination: false }
         );
 
@@ -91,8 +91,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should call onNotificationClick when a notification is clicked', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       {
         notifications: mockNotifications,
         onNotificationClick: true,
@@ -122,8 +122,8 @@ test.describe('NotificationsPanel', () => {
     const notificationsWithHandler = mockNotifications.map((notification, index) =>
       index === 0 ? { ...notification, onClick: true } : notification
     );
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       {
         notifications: notificationsWithHandler,
         onNotificationClick: true,
@@ -174,7 +174,7 @@ test.describe('NotificationsPanel', () => {
 
   test("should call notification's specific onClick handler", async ({ mount }) => {
     const notificationsWithHandler: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       {
         id: 1,
@@ -185,8 +185,8 @@ test.describe('NotificationsPanel', () => {
       },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: notificationsWithHandler }
     );
 
@@ -203,7 +203,7 @@ test.describe('NotificationsPanel', () => {
 
   test.describe('pagination', () => {
     const manyNotifications: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = Array.from({ length: 20 }, (_, i) => ({
       id: i + 1,
       title: `Notification ${i + 1}`,
@@ -214,8 +214,8 @@ test.describe('NotificationsPanel', () => {
     test('should display pagination controls when enabled and there are multiple pages', async ({
       mount,
     }) => {
-      const component = await mount<typeof NotificationsPanelStory>(
-        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+      const component = await mount<typeof NotificationsPanelGallery>(
+        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
         { notifications: manyNotifications, enablePagination: true, itemsPerPage: 6 }
       );
 
@@ -225,8 +225,8 @@ test.describe('NotificationsPanel', () => {
     });
 
     test('should navigate to next page when next button is clicked', async ({ mount }) => {
-      const component = await mount<typeof NotificationsPanelStory>(
-        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+      const component = await mount<typeof NotificationsPanelGallery>(
+        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
         { notifications: manyNotifications, enablePagination: true, itemsPerPage: 6 }
       );
 
@@ -241,8 +241,8 @@ test.describe('NotificationsPanel', () => {
     });
 
     test('should navigate to previous page when previous button is clicked', async ({ mount }) => {
-      const component = await mount<typeof NotificationsPanelStory>(
-        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+      const component = await mount<typeof NotificationsPanelGallery>(
+        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
         { notifications: manyNotifications, enablePagination: true, itemsPerPage: 6 }
       );
 
@@ -259,8 +259,8 @@ test.describe('NotificationsPanel', () => {
     });
 
     test('should keep pagination focus after keyboard navigation', async ({ mount }) => {
-      const component = await mount<typeof NotificationsPanelStory>(
-        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+      const component = await mount<typeof NotificationsPanelGallery>(
+        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
         { notifications: manyNotifications, enablePagination: true, itemsPerPage: 6 }
       );
 
@@ -275,8 +275,8 @@ test.describe('NotificationsPanel', () => {
     });
 
     test('should disable previous button on first page', async ({ mount }) => {
-      const component = await mount<typeof NotificationsPanelStory>(
-        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+      const component = await mount<typeof NotificationsPanelGallery>(
+        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
         { notifications: manyNotifications, enablePagination: true, itemsPerPage: 6 }
       );
 
@@ -285,8 +285,8 @@ test.describe('NotificationsPanel', () => {
     });
 
     test('should disable next button on last page', async ({ mount }) => {
-      const component = await mount<typeof NotificationsPanelStory>(
-        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+      const component = await mount<typeof NotificationsPanelGallery>(
+        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
         { notifications: manyNotifications, enablePagination: true, itemsPerPage: 6 }
       );
 
@@ -302,8 +302,8 @@ test.describe('NotificationsPanel', () => {
     });
 
     test('should not display pagination when disabled', async ({ mount }) => {
-      const component = await mount<typeof NotificationsPanelStory>(
-        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+      const component = await mount<typeof NotificationsPanelGallery>(
+        'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
         { notifications: manyNotifications, enablePagination: false }
       );
 
@@ -313,8 +313,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render column headers', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mockNotifications }
     );
 
@@ -324,8 +324,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should display empty state when no notifications', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: [] }
     );
 
@@ -333,8 +333,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render notification types correctly', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mockNotifications, enablePagination: false }
     );
 
@@ -346,8 +346,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render notification times correctly', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mockNotifications, enablePagination: false }
     );
 
@@ -357,7 +357,7 @@ test.describe('NotificationsPanel', () => {
 
   test('should call both onClick handlers when both are provided', async ({ mount }) => {
     const notificationsWithHandler: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       {
         id: 1,
@@ -368,8 +368,8 @@ test.describe('NotificationsPanel', () => {
       },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       {
         notifications: notificationsWithHandler,
         onNotificationClick: true,
@@ -396,7 +396,7 @@ test.describe('NotificationsPanel', () => {
 
   test('should render with different notification types', async ({ mount }) => {
     const mixedTypes: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       { id: 1, title: 'Security Alert', type: 'Security', time: 'Now' },
       { id: 2, title: 'Advisor Tip', type: 'Advisor', time: 'Now' },
@@ -404,8 +404,8 @@ test.describe('NotificationsPanel', () => {
       { id: 4, title: 'Status Change', type: 'Status', time: 'Now' },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mixedTypes, enablePagination: false }
     );
 
@@ -419,7 +419,7 @@ test.describe('NotificationsPanel', () => {
 
   test('should handle notification with long title', async ({ mount }) => {
     const longTitleNotification: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       {
         id: 1,
@@ -429,8 +429,8 @@ test.describe('NotificationsPanel', () => {
       },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: longTitleNotification }
     );
     await expect(
@@ -442,7 +442,7 @@ test.describe('NotificationsPanel', () => {
 
   test('should handle notification with special characters in title', async ({ mount }) => {
     const specialChars: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       {
         id: 1,
@@ -452,8 +452,8 @@ test.describe('NotificationsPanel', () => {
       },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: specialChars }
     );
     await expect(
@@ -463,7 +463,7 @@ test.describe('NotificationsPanel', () => {
 
   test('should reset to first page when new notifications are loaded', async ({ mount }) => {
     const manyNotifications: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = Array.from({ length: 20 }, (_, i) => ({
       id: i + 1,
       title: `Notification ${i + 1}`,
@@ -471,8 +471,8 @@ test.describe('NotificationsPanel', () => {
       time: 'Now',
     }));
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: manyNotifications, enablePagination: true, itemsPerPage: 6 }
     );
 
@@ -482,14 +482,14 @@ test.describe('NotificationsPanel', () => {
 
   test('should render correctly with string IDs', async ({ mount }) => {
     const stringIdNotifications: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       { id: 'notification-1', title: 'First', type: 'Security', time: 'Now' },
       { id: 'notification-2', title: 'Second', type: 'Advisor', time: 'Now' },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: stringIdNotifications, enablePagination: false }
     );
 
@@ -499,7 +499,7 @@ test.describe('NotificationsPanel', () => {
 
   test('should handle edge case with exactly itemsPerPage notifications', async ({ mount }) => {
     const exactCount: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = Array.from({ length: 6 }, (_, i) => ({
       id: i + 1,
       title: `Notification ${i + 1}`,
@@ -507,8 +507,8 @@ test.describe('NotificationsPanel', () => {
       time: 'Now',
     }));
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: exactCount, enablePagination: true, itemsPerPage: 6 }
     );
 
@@ -516,8 +516,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should display correct count with zero notifications', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: [] }
     );
     await expect(component.getByText('0')).toBeVisible();
@@ -525,7 +525,7 @@ test.describe('NotificationsPanel', () => {
 
   test('should handle clicking same notification multiple times', async ({ mount }) => {
     const notification: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       {
         id: 1,
@@ -536,8 +536,8 @@ test.describe('NotificationsPanel', () => {
       },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: notification }
     );
 
@@ -555,8 +555,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render bell icon in header', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mockNotifications }
     );
     const bellIcon = component.locator('svg').first();
@@ -564,8 +564,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render table structure correctly', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: mockNotifications }
     );
     const table = component.getByRole('grid', { name: 'Notifications', exact: true });
@@ -574,15 +574,15 @@ test.describe('NotificationsPanel', () => {
 
   test('should handle notifications with time in different formats', async ({ mount }) => {
     const differentTimes: NonNullable<
-      NonNullable<React.ComponentProps<typeof NotificationsPanelStory>>['notifications']
+      NonNullable<React.ComponentProps<typeof NotificationsPanelGallery>>['notifications']
     > = [
       { id: 1, title: 'Recent', type: 'Security', time: 'Just now' },
       { id: 2, title: 'Minutes ago', type: 'Security', time: '5 minutes ago' },
       { id: 3, title: 'Full date', type: 'Security', time: '2024-01-15 10:30 UTC' },
     ];
 
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { notifications: differentTimes, enablePagination: false }
     );
 
@@ -592,8 +592,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { isLoading: true, notifications: mockNotifications }
     );
     await expect(component.getByText('Loading notifications')).toBeVisible();
@@ -601,8 +601,8 @@ test.describe('NotificationsPanel', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof NotificationsPanelStory>(
-      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelStory',
+    const component = await mount<typeof NotificationsPanelGallery>(
+      'nxtcm-dashboard/NotificationsPanel/NotificationsPanel/NotificationsPanelGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading notifications')).toBeVisible();
