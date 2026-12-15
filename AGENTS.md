@@ -35,11 +35,10 @@ load the matching package overlay when the task is package-specific. load the fo
 
 ## documentation
 
-- Update the existing canonical page first. Add a page only if you can name its audience and the task it helps with; link it from an existing entry point.
-- Put repo-wide agent constraints and routing here, task rules in `docs/agent-rules/`, and local exceptions in the nearest `AGENTS.md`. Explain non-obvious constraints and why they matter; don't repeat parent rules or generic tutorials.
-- Put consumer setup and integration in package READMEs, interactive examples in Storybook, and contributor setup in `CONTRIBUTING.md`. Use `docs/` for durable design decisions, maintainer runbooks, and manual QA.
-- Link to types, manifests, workflows, and specs instead of copying props, defaults, job matrices, or test inventories. Prefer existing stories, specs, and compile-checked examples to pasted implementations.
-- Enforce mechanical rules in lint, tests, or CI. Generate or check human-facing references that must duplicate source data. Update affected docs with the change; keep one-off audits and follow-ups in PRs or issues.
+- **Leave docs and agent guidance unchanged by default.** Do not create or edit docs just to record what you did. Put implementation summaries, test results, investigations, and follow-ups in the PR or issue.
+- **Update human-facing docs only when asked, or when your change makes existing instructions wrong or leaves readers without information they need to use, contribute to, or release the project.** Update the smallest relevant section. Use package READMEs for consumer setup, Storybook for interactive examples, `CONTRIBUTING.md` for onboarding, and `docs/` for design decisions, runbooks, and manual QA. If no existing page fits, propose a new one before creating it.
+- **Do not add or change agent rules unless explicitly asked.** A one-off workaround, a pattern you followed, or a mistake you fixed is not a new repo rule. If a change makes an existing rule stale, flag it rather than rewriting it. When asked to change guidance, put repo-wide rules here, task rules in `docs/agent-rules/`, and local exceptions in the nearest scoped `AGENTS.md`.
+- **Document each fact once.** Search existing docs before writing. Link to code, tests, or config for exact details instead of copying prop tables, CI matrices, or test inventories. Use prose or diagrams to explain a decision, a constraint, how pieces fit together, or where to make a change.
 
 ## task routing
 
