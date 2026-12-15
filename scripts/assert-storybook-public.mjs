@@ -1,27 +1,9 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import publicStories from './storybook-public-stories.cjs';
 
-export const REQUIRED_PUBLIC_TITLES = [
-  'Components/Dashboard/AdvisorCategories',
-  'Components/Dashboard/AdvisorSeverity',
-  'Components/Dashboard/CVECard',
-  'Components/Dashboard/ClusterProviders',
-  'Components/Dashboard/ClusterRecommendations',
-  'Components/Dashboard/ClustersWithIssues',
-  'Components/Dashboard/CostManagement',
-  'Components/Dashboard/Dashboard',
-  'Components/Dashboard/ExpiredTrials',
-  'Components/Dashboard/NotificationsPanel',
-  'Components/Dashboard/ResourceUtilization',
-  'Components/Dashboard/StorageCard',
-  'Components/Dashboard/Subscriptions',
-  'Components/Dashboard/Telemetry',
-  'Components/Dashboard/TotalClusters',
-  'Components/Dashboard/UpdateStatus',
-  'Components/Dashboard/UpgradeRisks',
-  'Wizards/RosaHCPWizard',
-];
+export const REQUIRED_PUBLIC_TITLES = Object.values(publicStories);
 
 export function validateStorybookIndex(indexData) {
   const errors = [];
