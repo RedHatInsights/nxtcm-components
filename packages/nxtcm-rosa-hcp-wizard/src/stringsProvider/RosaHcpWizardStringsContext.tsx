@@ -6,6 +6,7 @@ import {
   type RosaHcpWizardStringsInput,
   type RosaHcpWizardValidatorStrings,
 } from './rosaHcpWizardStrings';
+import { defaultRosaHcpWizardStrings } from './rosaHcpWizardStrings.defaults';
 
 export type RosaHcpWizardStringsContextValue = {
   strings: RosaHcpWizardStrings;
@@ -41,6 +42,11 @@ export function useRosaHcpWizardStrings(): RosaHcpWizardStrings {
     throw new Error('useRosaWizardStrings must be used within RosaWizardStringsProvider');
   }
   return ctx.strings;
+}
+
+/** Shared controls may also be rendered outside the wizard provider. */
+export function useOptionalRosaHcpWizardStrings(): RosaHcpWizardStrings {
+  return useContext(RosaWizardStringsContext)?.strings ?? defaultRosaHcpWizardStrings;
 }
 
 export function useRosaHcpWizardValidators(): RosaHcpWizardValidatorStrings {

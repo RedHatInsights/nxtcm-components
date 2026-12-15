@@ -21,15 +21,9 @@ import { Tooltip } from '@patternfly/react-core/dist/dynamic/components/Tooltip'
 import EyeIcon from '@patternfly/react-icons/dist/esm/icons/eye-icon';
 import EyeSlashIcon from '@patternfly/react-icons/dist/esm/icons/eye-slash-icon';
 
+import { useOptionalRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { getValidated, HelperText, helperTextId } from '../HelperText';
 import { LabelHelp } from '../LabelHelp';
-
-function lowercaseFirst(label: string) {
-  if (label) {
-    return label[0].toLowerCase() + label.substring(1);
-  }
-  return label;
-}
 
 export interface TextInputProps extends PfTextInputProps {
   errorMessage?: React.ReactNode | string;
@@ -54,6 +48,7 @@ export interface TextInputProps extends PfTextInputProps {
 export const TextInput: ForwardRefExoticComponent<
   PropsWithoutRef<TextInputProps> & RefAttributes<HTMLInputElement>
 > = forwardRef<HTMLInputElement, PropsWithoutRef<TextInputProps>>(function TextInput(props, ref) {
+  const { controls } = useOptionalRosaHcpWizardStrings();
   const {
     errorMessage,
     helperText,
@@ -72,8 +67,8 @@ export const TextInput: ForwardRefExoticComponent<
     isFill = true,
     isRequired,
     required,
-    ariaLabelHidePassword = 'Hide password',
-    ariaLabelShowPassword = 'Show password',
+    ariaLabelHidePassword = controls.hidePassword,
+    ariaLabelShowPassword = controls.showPassword,
     ...textInputRest
   } = props;
 
@@ -84,8 +79,7 @@ export const TextInput: ForwardRefExoticComponent<
     inputType = showSecretButton && secretRevealed ? 'text' : 'password';
   }
 
-  const placeholderText =
-    placeholder ?? (label && label.length ? `Enter the ${lowercaseFirst(label)}` : '');
+  const placeholderText = placeholder ?? (label && label.length ? controls.enterLabel(label) : '');
 
   const tooltipContent =
     textInputRest.value && !(isSecret && !secretRevealed)

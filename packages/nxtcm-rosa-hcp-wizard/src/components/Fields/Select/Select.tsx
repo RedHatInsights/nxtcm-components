@@ -39,9 +39,10 @@ import { Flex } from '@patternfly/react-core/dist/dynamic/layouts/Flex';
 import RedoIcon from '@patternfly/react-icons/dist/esm/icons/redo-icon';
 import TimesIcon from '@patternfly/react-icons/dist/esm/icons/times-icon';
 
+import { useOptionalRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { HelperText, helperTextId } from '../HelperText';
 import { LabelHelp } from '../LabelHelp';
-import { getStatus, isSyntheticOptionId, lowercaseFirst } from './selectFieldUtils';
+import { getStatus, isSyntheticOptionId } from './selectFieldUtils';
 import { toDisplayString } from './SelectOptions';
 import { extractOptionValue, type Option, type OptionGroup, type OptionType } from './SelectTypes';
 import { useSelectDerived } from './useSelectDerived';
@@ -104,6 +105,7 @@ export interface SelectProps<T = unknown> {
 }
 
 export function Select<T = unknown>(props: SelectProps<T>) {
+  const { controls } = useOptionalRosaHcpWizardStrings();
   const {
     id,
     label,
@@ -127,7 +129,7 @@ export function Select<T = unknown>(props: SelectProps<T>) {
     isFill = true,
     onRefresh,
     isLoading,
-    noResultsText = 'No results found',
+    noResultsText = controls.noResults,
     isSuccess,
     successMessage,
     onMenuOpenChange,
@@ -139,7 +141,7 @@ export function Select<T = unknown>(props: SelectProps<T>) {
   const disabled = isDisabled;
 
   if (optionGroups && options) {
-    throw new Error('Select: use either `options` or `optionGroups`, not both.');
+    throw new Error(controls.selectOptionsConflict);
   }
 
   const [open, setOpen] = useState(false);
@@ -220,7 +222,7 @@ export function Select<T = unknown>(props: SelectProps<T>) {
       : '';
 
   const placeholderText =
-    placeholder ?? (label?.length ? `Select the ${lowercaseFirst(label)}` : 'Select an option');
+    placeholder ?? (label?.length ? controls.selectLabel(label) : controls.selectOption);
   const menuLabel = label || placeholderText;
 
   /**
@@ -276,7 +278,7 @@ export function Select<T = unknown>(props: SelectProps<T>) {
     displayedRows.find(({ option }) => option === selectedOption)?.menuId ?? '';
 
   /** Visible text in the typeahead input (loading placeholder vs filter query). */
-  const typeaheadToggleDisplay = isLoading && !toggleLabel ? 'Loading...' : typeaheadQuery;
+  const typeaheadToggleDisplay = isLoading && !toggleLabel ? controls.loading : typeaheadQuery;
 
   const renderSelectOptionRow = ({
     option: opt,
@@ -311,7 +313,7 @@ export function Select<T = unknown>(props: SelectProps<T>) {
               spaceItems={{ default: 'spaceItemsSm' }}
             >
               <Spinner size="sm" />
-              Loading...
+              {controls.loading}
             </Flex>
           </SelectOption>
         </SelectList>
@@ -474,10 +476,12 @@ export function Select<T = unknown>(props: SelectProps<T>) {
   });
 
   /** Text shown inside the plain (non-typeahead) toggle button. */
-  const plainToggleText = isLoading && !toggleLabel ? 'Loading...' : toggleLabel || placeholderText;
+  const plainToggleText =
+    isLoading && !toggleLabel ? controls.loading : toggleLabel || placeholderText;
 
   /** Full text for the PF tooltip — matches the visible toggle text. */
-  const tooltipContent = isLoading && !toggleLabel ? 'Loading...' : toggleLabel || placeholderText;
+  const tooltipContent =
+    isLoading && !toggleLabel ? controls.loading : toggleLabel || placeholderText;
 
   const plainToggle = (toggleRef: React.Ref<MenuToggleElement>) => (
     <Tooltip
@@ -560,14 +564,14 @@ export function Select<T = unknown>(props: SelectProps<T>) {
             id={`${id}-typeahead-input`}
           />
           <TextInputGroupUtilities
-            {...((!typeaheadQuery && !toggleLabel) || typeaheadToggleDisplay === 'Loading...'
+            {...((!typeaheadQuery && !toggleLabel) || (isLoading && !toggleLabel)
               ? { style: { display: 'none' } }
               : {})}
           >
             <Button
               variant="plain"
               onClick={onClearTypeahead}
-              aria-label="Clear selection"
+              aria-label={controls.clearSelection}
               icon={<TimesIcon aria-hidden />}
             />
           </TextInputGroupUtilities>
@@ -618,7 +622,7 @@ export function Select<T = unknown>(props: SelectProps<T>) {
         <InputGroupItem>
           <Button
             variant="control"
-            aria-label="Refresh"
+            aria-label={controls.refresh}
             onClick={onRefresh}
             icon={isLoading ? <Spinner size="sm" /> : <RedoIcon />}
             isDisabled={!!disabled || !!isLoading}

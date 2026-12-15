@@ -5,6 +5,8 @@ import { FormGroupLabelHelp } from '@patternfly/react-core/dist/dynamic/componen
 import { Popover } from '@patternfly/react-core/dist/dynamic/components/Popover';
 import HelpIcon from '@patternfly/react-icons/dist/esm/icons/help-icon';
 
+import { useOptionalRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
+
 type PopoverComponentProps = ComponentProps<typeof Popover>;
 
 export interface LabelHelpProps extends Omit<
@@ -19,8 +21,9 @@ export interface LabelHelpProps extends Omit<
 }
 
 export function LabelHelp(props: LabelHelpProps): ReactElement | null {
+  const { controls } = useOptionalRosaHcpWizardStrings();
   const {
-    moreInfo = 'More info',
+    moreInfo = controls.moreInfo,
     id,
     labelHelp,
     labelHelpTitle,

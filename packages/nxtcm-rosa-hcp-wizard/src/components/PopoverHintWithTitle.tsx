@@ -5,6 +5,8 @@ import { Popover, PopoverProps } from '@patternfly/react-core/dist/dynamic/compo
 import ExclamationCircleIcon from '@patternfly/react-icons/dist/esm/icons/exclamation-circle-icon';
 import OutlinedQuestionCircleIcon from '@patternfly/react-icons/dist/esm/icons/outlined-question-circle-icon';
 
+import { useOptionalRosaHcpWizardStrings } from '../stringsProvider/RosaHcpWizardStringsContext';
+
 import './PopoverHintWithTitle.css';
 
 interface PopoverHintProps extends Omit<PopoverProps, 'bodyContent'> {
@@ -23,36 +25,39 @@ const PopoverHintWithTitle = ({
   displayHintIcon,
   maxWidth = '25rem',
   ...popoverProps
-}: PopoverHintProps) => (
-  <div className="popover-with-title-div">
-    <span>
-      <Popover
-        {...popoverProps}
-        bodyContent={bodyContent}
-        footerContent={footer}
-        aria-label="help"
-        maxWidth={maxWidth}
-      >
-        <Button
-          icon={
-            <span className="popover-with-title-span">
-              {isErrorHint ? (
-                <ExclamationCircleIcon className="status-icon danger" />
-              ) : (
-                !displayHintIcon && <OutlinedQuestionCircleIcon />
-              )}
-              {` ${title}`}
-            </span>
-          }
-          className="popover-with-title-button"
-          aria-label={`More information on ${title}`}
-          variant="link"
-          isInline
-          hasNoPadding
-        />
-      </Popover>
-    </span>
-  </div>
-);
+}: PopoverHintProps): React.ReactElement => {
+  const { controls } = useOptionalRosaHcpWizardStrings();
+  return (
+    <div className="popover-with-title-div">
+      <span>
+        <Popover
+          {...popoverProps}
+          bodyContent={bodyContent}
+          footerContent={footer}
+          aria-label="help"
+          maxWidth={maxWidth}
+        >
+          <Button
+            icon={
+              <span className="popover-with-title-span">
+                {isErrorHint ? (
+                  <ExclamationCircleIcon className="status-icon danger" />
+                ) : (
+                  !displayHintIcon && <OutlinedQuestionCircleIcon />
+                )}
+                {` ${title}`}
+              </span>
+            }
+            className="popover-with-title-button"
+            aria-label={controls.moreInformationOn(title)}
+            variant="link"
+            isInline
+            hasNoPadding
+          />
+        </Popover>
+      </span>
+    </div>
+  );
+};
 
 export default PopoverHintWithTitle;
