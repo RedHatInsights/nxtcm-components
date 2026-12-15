@@ -2,29 +2,10 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const publicStories = require('./storybook-public-stories.cjs');
 
 const SCRIPT_PATH = path.join(process.cwd(), 'scripts', 'assert-storybook-public.mjs');
-
-const ALL_REQUIRED_TITLES = [
-  'Components/Dashboard/AdvisorCategories',
-  'Components/Dashboard/AdvisorSeverity',
-  'Components/Dashboard/CVECard',
-  'Components/Dashboard/ClusterProviders',
-  'Components/Dashboard/ClusterRecommendations',
-  'Components/Dashboard/ClustersWithIssues',
-  'Components/Dashboard/CostManagement',
-  'Components/Dashboard/Dashboard',
-  'Components/Dashboard/ExpiredTrials',
-  'Components/Dashboard/NotificationsPanel',
-  'Components/Dashboard/ResourceUtilization',
-  'Components/Dashboard/StorageCard',
-  'Components/Dashboard/Subscriptions',
-  'Components/Dashboard/Telemetry',
-  'Components/Dashboard/TotalClusters',
-  'Components/Dashboard/UpdateStatus',
-  'Components/Dashboard/UpgradeRisks',
-  'Wizards/RosaHCPWizard',
-];
+const ALL_REQUIRED_TITLES = Object.values(publicStories);
 
 function createValidEntries() {
   const entries = {};
