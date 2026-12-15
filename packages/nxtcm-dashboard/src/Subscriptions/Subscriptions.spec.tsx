@@ -1,17 +1,17 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { SubscriptionsStory } from './Subscriptions.story';
+import type { SubscriptionsGallery } from './Subscriptions.gallery';
 
-const defaultProps: NonNullable<React.ComponentProps<typeof SubscriptionsStory>> = {
+const defaultProps: NonNullable<React.ComponentProps<typeof SubscriptionsGallery>> = {
   subscriptionCount: 3,
   instanceCount: 11,
 };
 
 test.describe('Subscriptions', () => {
   test('should pass accessibility checks for populated data and actions', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onViewSubscriptions: true,
@@ -24,8 +24,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should pass accessibility checks for zero counts', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { subscriptionCount: 0, instanceCount: 0 }
     );
 
@@ -33,8 +33,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should pass accessibility checks while loading', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { isLoading: true }
     );
 
@@ -42,8 +42,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render the component with correct counts', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { ...defaultProps }
     );
 
@@ -52,8 +52,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should display subscription count', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { ...defaultProps }
     );
 
@@ -61,8 +61,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should display instance count', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { ...defaultProps }
     );
 
@@ -70,8 +70,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should display description text', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { ...defaultProps }
     );
 
@@ -83,8 +83,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should display "Subscriptions" label', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { ...defaultProps }
     );
 
@@ -92,8 +92,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should display "Instances" label', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { ...defaultProps }
     );
 
@@ -101,8 +101,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render with zero counts', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { subscriptionCount: 0, instanceCount: 0 }
     );
 
@@ -110,8 +110,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render with high counts', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { subscriptionCount: 150, instanceCount: 999 }
     );
 
@@ -122,8 +122,8 @@ test.describe('Subscriptions', () => {
   test('should not show View subscriptions button when onViewSubscriptions is not provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { ...defaultProps }
     );
 
@@ -133,8 +133,8 @@ test.describe('Subscriptions', () => {
   test('should show View subscriptions button when onViewSubscriptions is provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onViewSubscriptions: true,
@@ -146,8 +146,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should call onViewSubscriptions when button is clicked', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onViewSubscriptions: true,
@@ -169,8 +169,8 @@ test.describe('Subscriptions', () => {
     mount,
     page,
   }) => {
-    await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
       }
@@ -186,8 +186,8 @@ test.describe('Subscriptions', () => {
   test('should render subscription count as button when onSubscriptionsClick is provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onSubscriptionsClick: true,
@@ -198,8 +198,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should call onSubscriptionsClick when subscription count is clicked', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onSubscriptionsClick: true,
@@ -221,8 +221,8 @@ test.describe('Subscriptions', () => {
     mount,
     page,
   }) => {
-    await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
       }
@@ -238,8 +238,8 @@ test.describe('Subscriptions', () => {
   test('should render instance count as button when onInstancesClick is provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onInstancesClick: true,
@@ -250,8 +250,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should call onInstancesClick when instance count is clicked', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onInstancesClick: true,
@@ -272,8 +272,8 @@ test.describe('Subscriptions', () => {
   test('should render both counts as clickable when both callbacks are provided', async ({
     mount,
   }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onSubscriptionsClick: true,
@@ -288,8 +288,8 @@ test.describe('Subscriptions', () => {
   test('should call correct callback when multiple clickable counts are clicked', async ({
     mount,
   }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onSubscriptionsClick: true,
@@ -324,8 +324,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render icons correctly', async ({ mount, page }) => {
-    await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
       }
@@ -336,8 +336,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should handle all callbacks together', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onViewSubscriptions: true,
@@ -375,8 +375,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render only subscription count as clickable', async ({ mount, page }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onSubscriptionsClick: true,
@@ -391,8 +391,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render only instance count as clickable', async ({ mount, page }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       {
         ...defaultProps,
         onInstancesClick: true,
@@ -407,8 +407,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render with single digit counts', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { subscriptionCount: 1, instanceCount: 2 }
     );
 
@@ -417,8 +417,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { isLoading: true, ...defaultProps }
     );
     await expect(component.getByText('Loading subscriptions')).toBeVisible();
@@ -430,8 +430,8 @@ test.describe('Subscriptions', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof SubscriptionsStory>(
-      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsStory',
+    const component = await mount<typeof SubscriptionsGallery>(
+      'nxtcm-dashboard/Subscriptions/Subscriptions/SubscriptionsGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading subscriptions')).toBeVisible();

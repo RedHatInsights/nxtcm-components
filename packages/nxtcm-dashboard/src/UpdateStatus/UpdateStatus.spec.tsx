@@ -2,7 +2,7 @@ import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
 import { UpdateStatusData } from './UpdateStatus';
-import type { UpdateStatusStory } from './UpdateStatus.story';
+import type { UpdateStatusGallery } from './UpdateStatus.gallery';
 
 const defaultData: UpdateStatusData = {
   upToDate: 118,
@@ -17,8 +17,8 @@ const dataWithUpdating: UpdateStatusData = {
 
 test.describe('UpdateStatus', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: defaultData,
       }
@@ -27,8 +27,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should pass accessibility tests with currently updating', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: dataWithUpdating,
       }
@@ -37,8 +37,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render the up-to-date count', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: defaultData,
       }
@@ -47,8 +47,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render the update available count', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: defaultData,
       }
@@ -57,8 +57,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render labels for both statuses', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: defaultData,
       }
@@ -68,8 +68,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render a vertical divider', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: defaultData,
       }
@@ -78,8 +78,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render two icons when no updating data', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: defaultData,
       }
@@ -88,8 +88,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should not show currently updating section when omitted', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: defaultData,
       }
@@ -98,8 +98,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render currently updating section when provided', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: dataWithUpdating,
       }
@@ -109,8 +109,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render three icons when updating data is provided', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: dataWithUpdating,
       }
@@ -119,8 +119,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render two dividers when updating data is provided', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: dataWithUpdating,
       }
@@ -130,8 +130,8 @@ test.describe('UpdateStatus', () => {
 
   test('should display zero for up-to-date when all need updates', async ({ mount }) => {
     const data: UpdateStatusData = { upToDate: 0, updateAvailable: 45 };
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: data,
       }
@@ -141,8 +141,8 @@ test.describe('UpdateStatus', () => {
 
   test('should display zero for update available when all are current', async ({ mount }) => {
     const data: UpdateStatusData = { upToDate: 150, updateAvailable: 0 };
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: data,
       }
@@ -152,8 +152,8 @@ test.describe('UpdateStatus', () => {
 
   test('should handle both counts being zero', async ({ mount }) => {
     const data: UpdateStatusData = { upToDate: 0, updateAvailable: 0 };
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: data,
       }
@@ -168,8 +168,8 @@ test.describe('UpdateStatus', () => {
       updateAvailable: 5678,
       currentlyUpdating: 1234,
     };
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         data: data,
       }
@@ -180,8 +180,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         isLoading: true,
       }
@@ -191,8 +191,8 @@ test.describe('UpdateStatus', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof UpdateStatusStory>(
-      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusStory',
+    const component = await mount<typeof UpdateStatusGallery>(
+      'nxtcm-dashboard/UpdateStatus/UpdateStatus/UpdateStatusGallery',
       {
         isLoading: true,
       }

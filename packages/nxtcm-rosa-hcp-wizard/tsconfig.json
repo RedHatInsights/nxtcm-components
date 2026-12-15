@@ -7,8 +7,8 @@
   "include": ["src/**/*", "../../types/typings.d.ts", "../../vite-env.d.ts"],
   "exclude": [
     "**/*.spec.tsx",
-    "**/*.story.tsx",
-    "**/*.story-data.ts",
+    "**/*.gallery.tsx",
+    "**/*.gallery-data.ts",
     "**/*.stories.tsx",
     "**/*.stories.helpers.ts",
     "**/*.fixtures.ts",

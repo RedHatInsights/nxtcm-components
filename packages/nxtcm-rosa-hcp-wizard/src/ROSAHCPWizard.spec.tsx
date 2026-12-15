@@ -1,6 +1,6 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
-import type { ROSAHCPWizardMount } from './ROSAHCPWizard.story';
+import type { ROSAHCPWizardMount } from './ROSAHCPWizard.gallery';
 import { checkAccessibility } from './test-helpers';
 
 test.describe('ROSAHCPWizard', () => {

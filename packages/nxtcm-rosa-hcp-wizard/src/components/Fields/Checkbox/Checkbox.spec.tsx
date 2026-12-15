@@ -1,12 +1,12 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { CheckboxErrorStory, CheckboxHarness } from './Checkbox.story';
+import type { CheckboxErrorGallery, CheckboxHarness } from './Checkbox.gallery';
 import {
   CHECKBOX_HARNESS_HELPER_TEXT,
   CHECKBOX_HARNESS_LABEL,
   CHECKBOX_HARNESS_TITLE,
-} from './Checkbox.story-data';
+} from './Checkbox.gallery-data';
 
 test.describe('Checkbox', () => {
   test('passes accessibility check in the default unchecked state', async ({ mount }) => {
@@ -46,8 +46,8 @@ test.describe('Checkbox', () => {
   });
 
   test('passes accessibility check with an error message', async ({ mount }) => {
-    const mounted = await mount<typeof CheckboxErrorStory>(
-      'nxtcm-rosa-hcp-wizard/components/Fields/Checkbox/Checkbox/CheckboxErrorStory'
+    const mounted = await mount<typeof CheckboxErrorGallery>(
+      'nxtcm-rosa-hcp-wizard/components/Fields/Checkbox/Checkbox/CheckboxErrorGallery'
     );
     await expect(mounted.getByText('You must accept to continue.')).toBeVisible();
     await expect(mounted.getByRole('checkbox', { name: 'I agree' })).toHaveAccessibleDescription(

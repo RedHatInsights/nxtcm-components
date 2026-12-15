@@ -6,7 +6,7 @@ import {
 } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../../test-helpers';
 import { ClusterEncryptionKeys } from '../../../types';
-import type { EncryptionMount } from './Encryption.story';
+import type { EncryptionMount } from './Encryption.gallery';
 
 const e = defaultRosaHcpWizardStrings.encryption;
 const v = defaultRosaHcpWizardValidatorStrings.kmsKeyArn;

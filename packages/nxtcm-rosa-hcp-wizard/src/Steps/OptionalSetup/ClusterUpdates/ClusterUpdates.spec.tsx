@@ -6,7 +6,7 @@ import {
 } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../../test-helpers';
 import { ClusterUpgrade } from '../../../types';
-import type { ClusterUpdatesMount } from './ClusterUpdates.story';
+import type { ClusterUpdatesMount } from './ClusterUpdates.gallery';
 
 const cu = defaultRosaHcpWizardStrings.clusterUpdates;
 const REQUIRED_FIELD_MESSAGE = defaultRosaHcpWizardValidatorStrings.commonRequired;

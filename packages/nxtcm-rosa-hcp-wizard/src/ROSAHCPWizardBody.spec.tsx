@@ -9,7 +9,7 @@ import type {
   RosaHcpWizardBodyPendingSubmissionMount,
   RosaHcpWizardBodyYamlApplyErrorMount,
   RosaHcpWizardBodyYamlApplyMount,
-} from './ROSAHCPWizardBody.story';
+} from './ROSAHCPWizardBody.gallery';
 import { defaultRosaHcpWizardStrings } from './stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from './test-helpers';
 

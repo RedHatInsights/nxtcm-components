@@ -7,11 +7,11 @@ import type {
   WizSelectDeferValidationHarness,
   WizSelectExplicitHarness,
   WizSelectSubmitValidationHarness,
-} from '../../WizFields/WizSelect/WizSelect.story';
+} from '../../WizFields/WizSelect/WizSelect.gallery';
 import {
   WIZ_SELECT_DEFER_REVEAL_BUTTON,
   WIZ_SELECT_EXPLICIT_HELPER,
-} from '../../WizFields/WizSelect/WizSelect.story-data';
+} from '../../WizFields/WizSelect/WizSelect.gallery-data';
 import type {
   AriaDisabledOptionHarness,
   DisabledTypeaheadHarness,
@@ -24,7 +24,7 @@ import type {
   PreselectedTypeaheadHarness,
   RefreshHarness,
   TypeaheadHarness,
-} from './Select.story';
+} from './Select.gallery';
 
 // Include the trigger and any portalled menu content in the same scan.
 async function checkMenuAccessibility(page: Page): Promise<void> {

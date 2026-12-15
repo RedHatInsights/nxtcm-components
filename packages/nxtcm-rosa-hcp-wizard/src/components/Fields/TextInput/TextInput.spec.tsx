@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
-import type { SecretHarness, TextInputHarness } from './TextInput.story';
+import type { SecretHarness, TextInputHarness } from './TextInput.gallery';
 import {
   API_TOKEN_FIELD_LABEL,
   CLUSTER_NAME_FIELD_LABEL,
@@ -12,7 +12,7 @@ import {
   SAMPLE_SECRET_VALUE,
   SECRET_PLACEHOLDER_TEXT,
   SHOW_PASSWORD_BUTTON_NAME,
-} from './TextInput.story-data';
+} from './TextInput.gallery-data';
 
 test.describe('TextInput', () => {
   test('passes accessibility check', async ({ mount }) => {

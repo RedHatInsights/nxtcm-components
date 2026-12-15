@@ -86,7 +86,7 @@ before implementing PatternFly UI, check whether **patternfly-mcp** is enabled.
 ## story + CT
 
 - story conventions, public vs internal visibility, and title guidance: `docs/agent-rules/storybook.md`
-- CT conventions, selectors, and gallery stories: `docs/agent-rules/playwright-ct.md`
+- CT conventions, selectors, and galleries: `docs/agent-rules/playwright-ct.md`
 
 ## exports
 

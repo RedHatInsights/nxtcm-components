@@ -2,7 +2,7 @@ import { expect, test } from '@/playwright/ct-fixture';
 import { checkAccessibility } from '@/playwright/test-helpers';
 
 import { SeverityCounts } from './AdvisorSeverity';
-import type { AdvisorSeverityStory } from './AdvisorSeverity.story';
+import type { AdvisorSeverityGallery } from './AdvisorSeverity.gallery';
 
 const defaultSeverity: SeverityCounts = {
   critical: 3,
@@ -13,8 +13,8 @@ const defaultSeverity: SeverityCounts = {
 
 test.describe('AdvisorSeverity', () => {
   test('should pass accessibility tests', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       {
         severity: defaultSeverity,
         onViewMore: true,
@@ -24,8 +24,8 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should render all four severity counts', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity }
     );
     await expect(component.getByTestId('severity-count-critical')).toHaveText('3');
@@ -35,8 +35,8 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should render severity labels', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity }
     );
     await expect(component.getByText('Critical')).toBeVisible();
@@ -46,8 +46,8 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should render severity icons', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity }
     );
     await expect(component.getByTestId('severity-icon-critical')).toBeVisible();
@@ -57,8 +57,8 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should render the view more link when onViewMore is provided', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       {
         severity: defaultSeverity,
         onViewMore: true,
@@ -78,16 +78,16 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should not render the view more link when onViewMore is omitted', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity }
     );
     await expect(component.getByTestId('view-more-link')).toHaveCount(0);
   });
 
   test('should handle all-zero severity counts', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: { critical: 0, important: 0, moderate: 0, low: 0 } }
     );
     await expect(component.getByTestId('severity-count-critical')).toHaveText('0');
@@ -97,8 +97,8 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should handle large counts', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: { critical: 500, important: 2000, moderate: 9999, low: 123 } }
     );
     await expect(component.getByTestId('severity-count-critical')).toHaveText('500');
@@ -106,8 +106,8 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should render the default card title', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity }
     );
     const title = component.getByTestId('card-title');
@@ -116,24 +116,24 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should render a custom card title', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity, title: 'Custom title' }
     );
     await expect(component.getByTestId('card-title')).toHaveText('Custom title');
   });
 
   test('should hide the card title when title is empty', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity, title: '' }
     );
     await expect(component.getByTestId('card-title')).toHaveCount(0);
   });
 
   test('should render the lightspeed badge by default', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity }
     );
     const badge = component.getByTestId('lightspeed-badge');
@@ -142,16 +142,16 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should hide the lightspeed badge when showLightspeedBadge is false', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { severity: defaultSeverity, showLightspeedBadge: false }
     );
     await expect(component.getByTestId('lightspeed-badge')).toHaveCount(0);
   });
 
   test('should render skeleton when isLoading is true', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading severity data')).toBeVisible();
@@ -159,8 +159,8 @@ test.describe('AdvisorSeverity', () => {
   });
 
   test('should render skeleton when isLoading is true without data', async ({ mount }) => {
-    const component = await mount<typeof AdvisorSeverityStory>(
-      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityStory',
+    const component = await mount<typeof AdvisorSeverityGallery>(
+      'nxtcm-dashboard/AdvisorRecommendations/AdvisorSeverity/AdvisorSeverityGallery',
       { isLoading: true }
     );
     await expect(component.getByText('Loading severity data')).toBeVisible();

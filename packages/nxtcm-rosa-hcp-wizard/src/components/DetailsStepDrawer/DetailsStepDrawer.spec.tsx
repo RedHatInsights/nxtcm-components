@@ -3,7 +3,7 @@ import { expectFocusVisible } from '@/playwright/focus-helpers';
 
 import { defaultRosaHcpWizardStrings } from '../../stringsProvider/rosaHcpWizardStrings.defaults';
 import { checkAccessibility } from '../../test-helpers';
-import type { DetailsStepDrawerMount } from './DetailsStepDrawer.story';
+import type { DetailsStepDrawerMount } from './DetailsStepDrawer.gallery';
 
 /** Waits for the drawer's slide animation to finish. */
 async function waitForDrawerToSettle(dialog: import('@playwright/test').Locator): Promise<void> {

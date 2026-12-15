@@ -1,7 +1,7 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
 import { checkAccessibility } from '../../test-helpers';
-import type { ReviewFieldRowMount } from './ReviewFieldRow.story';
+import type { ReviewFieldRowMount } from './ReviewFieldRow.gallery';
 
 test.describe('ReviewFieldRow', () => {
   test('should render label and value', async ({ mount }) => {

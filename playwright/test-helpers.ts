@@ -25,10 +25,10 @@ import { expect, type Locator } from '@playwright/test';
  * @example
  * ```typescript
  * import { checkAccessibility } from '@/playwright/test-helpers';
- * import type { MyComponentStory } from './MyComponent.story';
+ * import type { MyComponentGallery } from './MyComponent.gallery';
  *
  * test('has no accessibility violations', async ({ mount }) => {
- *   const component = await mount<typeof MyComponentStory>('workspace/path/MyComponent');
+ *   const component = await mount<typeof MyComponentGallery>('workspace/path/MyComponentGallery');
  *   await checkAccessibility({ component });
  * });
  * ```
