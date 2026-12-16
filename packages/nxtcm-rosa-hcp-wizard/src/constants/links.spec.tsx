@@ -5,10 +5,10 @@ import type { UseGetDocsVersionMount } from './links.gallery';
 
 const gallery = 'nxtcm-rosa-hcp-wizard/constants/links/UseGetDocsVersionMount';
 
-/** Builds a regex matching the literal base URL for a given docs major version. */
-const rosaDocsBase = (version: string): RegExp =>
+/** Builds a regex matching the literal current ROSA docs base URL. */
+const rosaDocsBase = (): RegExp =>
   new RegExp(
-    `https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/${version}/html`.replace(
+    'https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/'.replace(
       /[.*+?^${}()|[\]\\]/g,
       '\\$&'
     )
@@ -24,41 +24,41 @@ test.describe('useGetDocsVersion', () => {
   });
 
   test.describe('version resolution — fallback behavior (no published overrides)', () => {
-    test('should default to v4 docs when no clusterVersion is provided', async ({ mount }) => {
+    test('should use current docs when no clusterVersion is provided', async ({ mount }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery);
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('4'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
 
-    test('should resolve to v4 docs for a v4 cluster version', async ({ mount }) => {
+    test('should use current docs for a v4 cluster version', async ({ mount }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '4.16.2',
       });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('4'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
 
-    test('should fall back to v4 docs when cluster major is not published', async ({ mount }) => {
+    test('should use current docs when cluster major is not published', async ({ mount }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
         clusterVersion: '5.1.0',
       });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('4'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
 
-    test('should fall back to v4 docs for an empty string cluster version', async ({ mount }) => {
+    test('should use current docs for an empty string cluster version', async ({ mount }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery, { clusterVersion: '' });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('4'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
   });
 
   test.describe('version resolution — with published docs versions', () => {
-    test('should resolve to v4 docs when v4 cluster is selected and both v4 and v5 are published', async ({
+    test('should use current docs when v4 cluster is selected and both v4 and v5 are published', async ({
       mount,
     }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
@@ -67,10 +67,10 @@ test.describe('useGetDocsVersion', () => {
       });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('4'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
 
-    test('should resolve to v5 docs when v5 cluster is selected and v5 is published', async ({
+    test('should use current docs when v5 cluster is selected and v5 is published', async ({
       mount,
     }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
@@ -79,10 +79,10 @@ test.describe('useGetDocsVersion', () => {
       });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('5'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
 
-    test('should resolve to v5 docs when v5 cluster is selected and both v4 and v5 are published', async ({
+    test('should use current docs when v5 cluster is selected and both v4 and v5 are published', async ({
       mount,
     }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
@@ -91,10 +91,10 @@ test.describe('useGetDocsVersion', () => {
       });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('5'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
 
-    test('should fall back to v4 docs when cluster major is 6 and only v4 and v5 are published', async ({
+    test('should use current docs when cluster major is 6 and only v4 and v5 are published', async ({
       mount,
     }) => {
       const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
@@ -103,11 +103,11 @@ test.describe('useGetDocsVersion', () => {
       });
       await expect(
         component.getByRole('link', { name: 'IAM RESOURCES', exact: true })
-      ).toHaveAttribute('href', rosaDocsBase('4'));
+      ).toHaveAttribute('href', rosaDocsBase());
     });
   });
 
-  test.describe('all link keys use the resolved docs version', () => {
+  test.describe('all link keys use current docs', () => {
     const linkKeys = [
       'IAM_RESOURCES',
       'CONFIGURE_PRIVATE_CONNECTIONS',
@@ -131,14 +131,16 @@ test.describe('useGetDocsVersion', () => {
     ] as const;
 
     for (const key of linkKeys) {
-      test(`${key} should contain the v5 docs base URL when v5 is resolved`, async ({ mount }) => {
+      test(`${key} should contain the current docs base URL when v5 is selected`, async ({
+        mount,
+      }) => {
         const component = await mount<typeof UseGetDocsVersionMount>(gallery, {
           clusterVersion: '5.1.0',
           docsVersions: ['5'],
         });
         await expect(
           component.getByRole('link', { name: key.replaceAll('_', ' '), exact: true })
-        ).toHaveAttribute('href', rosaDocsBase('5'));
+        ).toHaveAttribute('href', rosaDocsBase());
       });
     }
   });
