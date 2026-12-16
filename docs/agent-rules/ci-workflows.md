@@ -6,7 +6,7 @@ Read the [workflow you are changing](../../.github/workflows/). For release and 
 
 ## action pinning (hard constraint)
 
-all `uses:` references must pin to a full commit SHA, not a tag or branch:
+all external `uses:` references must pin to a full commit SHA, not a tag or branch. Repo-local actions use a relative path:
 
 ```yaml
 # correct
@@ -21,13 +21,19 @@ always add a comment with the human-readable version after the SHA.
 ## contracts to preserve when changing the test matrix
 
 - Keep the stable required check names and make each summary check wait for every leg. See [CI](../../.github/workflows/ci.yml) for the current matrix.
-- Install only the selected engine in native CT jobs. Container E2E jobs already have their engines; compare screenshot baselines only on Chromium.
+- Compare screenshot baselines only on Chromium.
 - Keep extra browser legs out of the coverage contract. The canonical `test-coverage-data` artifact is consumed by EPD; do not double-count browser results.
 - Coordinate CT job and artifact name changes with the [triage workflow](../../.github/workflows/ct-triage-comment.yml) and its [parser](../../utils/ct-triage-comment.mjs). Missing reports must not count as passing. Keep a single comment per PR and do not let old runs overwrite results for the current head.
 
+## Playwright installation and apt cache
+
+- For native Playwright CI jobs, use the [local install action](../../.github/actions/playwright-install/action.yml) after installing npm dependencies. Pass only the browser the job needs. Containerized E2E jobs already have their browsers and system dependencies; don't use this action there.
+- The cache stores downloaded apt packages, not installed dependencies or browser binaries. Keep both installation steps running even on a cache hit.
+- Preserve the cache write boundary: PR runs may restore the cache, but only pushes to `main` may save it. Keep the Ubuntu version, browser, and Playwright version in fallback keys; only the runner image version may be omitted.
+
 ## adding a new CI job
 
-1. pin all actions to SHA
+1. pin external actions to a full commit SHA
 2. use `node-version-file: 'package.json'` (not a hardcoded version)
 3. use `npm ci` (not `npm install`)
 4. upload artifacts with `retention-days` set (7 for reports, 30 for coverage)
