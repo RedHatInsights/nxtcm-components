@@ -9,7 +9,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 - `playwright/shared-config.ts` — settings both configs share (CI retries, workers, reporter)
 - `playwright/vite.config.ts` — CT gallery Vite config: Istanbul plugin loading, path aliases
 - `playwright/istanbul-plugin.cjs` — custom Istanbul/Vite plugin (not `vite-plugin-istanbul` v8+)
-- `ct-fixture.ts` — writes Istanbul JSON after each CT. Only specs that `import { test } from '@/ct-fixture'` run this fixture. Specs that import `@playwright/experimental-ct-react` directly do not (most wizard specs).
+- `playwright/ct-fixture.ts` — captures Istanbul coverage after each component test when the page has coverage data.
 - `playwright/e2e/fixtures.ts` — E2E coverage capture
 - `.nycrc.json` — NYC reporting
 - `.github/workflows/ci.yml` — CI test jobs
@@ -33,7 +33,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 1. Stale Playwright cache — `rm -rf playwright/.cache .nyc_output`
 2. Plugin not in the `playwright/vite.config.ts` (CT) or `vite.e2e.config.ts` (E2E) plugins array
 3. `COVERAGE=true` not set for coverage scripts
-4. The spec does not import `@/ct-fixture`. Coverage JSON is written only by that fixture (`{ auto: true, scope: 'test' }` in `ct-fixture.ts`). A wizard spec that imports `@playwright/experimental-ct-react` can pass with instrumentation on and still leave `.nyc_output/` empty. The CVECard smoke spec does import `@/ct-fixture`.
+4. For CT, check that the spec imports `test` from `@/playwright/ct-fixture`. A spec can pass with instrumentation enabled but leave `.nyc_output/` empty if it bypasses the coverage fixture.
 
 ### Coverage at 0% or 100%
 
