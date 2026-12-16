@@ -195,6 +195,8 @@ There is no default `playwright.config.ts`, so direct `npx playwright test` call
 - test behavior, not implementation details
 - cover: happy path, loading state, error state, empty state, user interactions
 
+For UI changes that affect layout, theme, or keyboard interaction, see [Accessibility testing](docs/accessibility-testing.md) for manual checks and known limitations.
+
 ### Visual comparisons
 
 Screenshot baselines are shared across host operating systems. Generate and compare them

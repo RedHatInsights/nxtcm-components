@@ -11,7 +11,7 @@ import { expect, test } from './fixtures';
 import { checkPageAccessibility, harnessRules } from './helpers/accessibility-helpers';
 import { navigateToReview, navigateToYamlEditor } from './helpers/yaml-editor-helpers';
 
-// Coverage matrix and documented exceptions: docs/accessibility/display-coverage.md
+// Accessibility testing and known limitations: docs/accessibility-testing.md
 
 // Code lines must not wrap, so the YAML editor scrolls horizontally by design.
 const yamlEditor = '.monaco-editor';
