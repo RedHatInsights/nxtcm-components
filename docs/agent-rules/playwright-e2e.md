@@ -33,30 +33,17 @@ npm run test:e2e -- playwright/e2e/rosa-wizard.spec.ts
 npm run test:e2e:firefox    # also test:e2e:webkit, test:e2e:all-browsers
 ```
 
-Native E2E runs exclude `*-visual.spec.ts` files. Run screenshot comparisons in the
-pinned Linux container with `npm run test:visual`, or run the full suite including
-visual specs with `npm run test:e2e:container`. Use `npm run test:visual:update` to
-regenerate intentional baseline changes. The container runner sets
-`PLAYWRIGHT_INCLUDE_VISUAL_TESTS=true` internally to include visual specs in either mode.
+Native E2E runs exclude `*-visual.spec.ts` files. See [Visual comparisons](../../CONTRIBUTING.md#visual-comparisons) for container setup and commands.
 
 ## visual regression coverage
 
-See the [visual spec](../../playwright/e2e/rosa-wizard-visual.spec.ts) for current screenshots and [contributor setup](../../CONTRIBUTING.md#visual-comparisons) for the pinned container. Wait for the intended state and fonts before capturing. Use a step-form screenshot when relevant content lies below the viewport or scroll boundary.
-
-```bash
-npm run test:visual                          # compare committed baselines
-npm run test:visual:update                   # regenerate intentional changes
-npm run test:visual -- --reporter=list,html   # generate a report for inspection
-PLAYWRIGHT_REACT_VERSION=18 npm run test:e2e:container
-PLAYWRIGHT_REACT_VERSION=19 npm run test:e2e:container
-```
+See the [visual spec](../../playwright/e2e/rosa-wizard-visual.spec.ts) for current coverage. Wait for the intended state and fonts before capturing. Use a step-form screenshot when relevant content lies below the viewport or scroll boundary.
 
 Generate baselines only in the pinned container. Inspect every added or changed PNG
 under `playwright/e2e/rosa-wizard-visual.spec.ts-snapshots/` before committing, then
-run `npm run test:visual` again without updates. Investigate unexpected differences
+rerun the comparison without updating the baselines. Investigate unexpected differences
 using the HTML report and actual/expected/diff images; do not regenerate baselines
-just to clear a failure. CI compares the same baselines with React 18 and React 19
-and never updates them.
+just to clear a failure.
 
 ## selector audit (static review)
 
