@@ -8,6 +8,8 @@ import {
 import { Icon } from '@patternfly/react-core/dist/dynamic/components/Icon';
 import ExternalLinkAltIcon from '@patternfly/react-icons/dist/esm/icons/external-link-alt-icon';
 
+import { useOptionalRosaHcpWizardStrings } from '../stringsProvider/RosaHcpWizardStringsContext';
+
 type Props = {
   href: string;
   children?: React.ReactNode;
@@ -32,6 +34,7 @@ const ExternalLink = ({
   variant = ButtonVariant.secondary,
   'data-testid': dataTestId,
 }: Props) => {
+  const { controls } = useOptionalRosaHcpWizardStrings();
   const handleClick: React.MouseEventHandler = (event) => {
     if (stopClickPropagation) {
       event.stopPropagation();
@@ -50,7 +53,7 @@ const ExternalLink = ({
   const childrenComp = (
     <>
       {children}
-      {noTarget ? null : <span className="pf-v6-u-screen-reader"> (new window or tab)</span>}
+      {noTarget ? null : <span className="pf-v6-u-screen-reader"> {controls.newWindowOrTab}</span>}
       {!noIcon && (
         <>
           {' '}

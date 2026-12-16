@@ -11,17 +11,11 @@ import { FormGroup } from '@patternfly/react-core/dist/dynamic/components/Form';
 import { NumberInput as PfNumberInput } from '@patternfly/react-core/dist/dynamic/components/NumberInput';
 import type { TextInputProps } from '@patternfly/react-core/dist/dynamic/components/TextInput';
 
+import { useOptionalRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { getValidated, HelperText, helperTextId } from '../HelperText';
 import { LabelHelp } from '../LabelHelp';
 
 type NumberInputComponentProps = ComponentProps<typeof PfNumberInput>;
-
-function lowercaseFirst(label: string) {
-  if (label) {
-    return label[0].toLowerCase() + label.substring(1);
-  }
-  return label;
-}
 
 export interface NumberInputProps extends Omit<
   NumberInputComponentProps,
@@ -45,6 +39,7 @@ export interface NumberInputProps extends Omit<
 }
 
 export function NumberInput(props: NumberInputProps) {
+  const { controls } = useOptionalRosaHcpWizardStrings();
   const {
     id,
     label,
@@ -68,8 +63,7 @@ export function NumberInput(props: NumberInputProps) {
     ...numberInputRest
   } = props;
 
-  const placeHolderText =
-    placeholder ?? (label && label.length ? `Enter the ${lowercaseFirst(label)}` : '');
+  const placeHolderText = placeholder ?? (label && label.length ? controls.enterLabel(label) : '');
 
   const numValue = typeof value === 'number' ? value : undefined;
   // PfNumberInput defaults undefined value to 0; '' keeps the field visually empty when value is unset.
@@ -134,6 +128,8 @@ export function NumberInput(props: NumberInputProps) {
       labelHelp={<LabelHelp id={id} labelHelp={labelHelp} labelHelpTitle={labelHelpTitle} />}
     >
       <PfNumberInput
+        minusBtnAriaLabel={controls.minus}
+        plusBtnAriaLabel={controls.plus}
         {...numberInputRest}
         inputProps={{
           placeholder: placeHolderText,

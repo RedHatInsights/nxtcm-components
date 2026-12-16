@@ -34,9 +34,10 @@ import { Tooltip } from '@patternfly/react-core/dist/dynamic/components/Tooltip'
 import { Flex } from '@patternfly/react-core/dist/dynamic/layouts/Flex';
 import RedoIcon from '@patternfly/react-icons/dist/esm/icons/redo-icon';
 
+import { useOptionalRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { HelperText, helperTextId } from '../HelperText';
 import { LabelHelp } from '../LabelHelp';
-import { getStatus, lowercaseFirst } from '../Select/selectFieldUtils';
+import { getStatus } from '../Select/selectFieldUtils';
 import {
   findOptionByValue,
   optionContainsValue,
@@ -106,6 +107,7 @@ export interface MultiSelectProps<T = unknown> {
 }
 
 export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
+  const { controls } = useOptionalRosaHcpWizardStrings();
   const {
     id,
     label,
@@ -127,7 +129,7 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
     isFill = true,
     onRefresh,
     isLoading,
-    noResultsText = 'No results found',
+    noResultsText = controls.noResults,
     isSuccess,
     successMessage,
     onMenuOpenChange,
@@ -141,7 +143,7 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
   const disabled = isDisabled;
 
   if (optionGroups && options) {
-    throw new Error('MultiSelect: use either `options` or `optionGroups`, not both.');
+    throw new Error(controls.multiSelectOptionsConflict);
   }
 
   const value = useMemo<T[]>(() => valueProp ?? EMPTY_MULTISELECT_VALUE, [valueProp]);
@@ -185,7 +187,8 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
   }, [value, flatForLookup, keyPath]);
 
   const placeholderText =
-    placeholder ?? (label?.length ? `Select the ${lowercaseFirst(label)}` : 'Select options');
+    placeholder ?? (label?.length ? controls.selectLabel(label) : controls.selectOptions);
+  const selectedCount = controls.selectedCount;
 
   const legacyToggleLabel = useMemo(() => {
     if (value.length === 0) {
@@ -195,20 +198,27 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
       const opt = findOptionByValue(flatForLookup, value[0], keyPath);
       return opt ? toDisplayString(opt.label) || toDisplayString(opt.value) : '';
     }
-    return `${value.length} selected`;
-  }, [value, flatForLookup, keyPath]);
+    return selectedCount(value.length);
+  }, [value, flatForLookup, keyPath, selectedCount]);
 
   const showCountBadge = checkboxMenuToggle && value.length > 0;
 
   const toggleMainText = useMemo(() => {
     if (isLoading && value.length === 0) {
-      return 'Loading...';
+      return controls.loading;
     }
     if (checkboxMenuToggle) {
       return placeholderText;
     }
     return legacyToggleLabel || placeholderText;
-  }, [isLoading, value.length, checkboxMenuToggle, placeholderText, legacyToggleLabel]);
+  }, [
+    isLoading,
+    value.length,
+    checkboxMenuToggle,
+    placeholderText,
+    legacyToggleLabel,
+    controls.loading,
+  ]);
 
   const toggleBadge = showCountBadge ? (
     <Badge id={`${id}-count`} screenReaderText={badgeScreenReaderText}>
@@ -266,7 +276,7 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
               spaceItems={{ default: 'spaceItemsSm' }}
             >
               <Spinner size="sm" />
-              Loading...
+              {controls.loading}
             </Flex>
           </SelectOption>
         </SelectList>
@@ -337,7 +347,7 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
 
   /** Full text for the PF tooltip — matches the visible toggle text. */
   const tooltipContent =
-    isLoading && value.length === 0 ? 'Loading...' : legacyToggleLabel || placeholderText;
+    isLoading && value.length === 0 ? controls.loading : legacyToggleLabel || placeholderText;
 
   const plainToggle = (toggleRef: React.Ref<MenuToggleElement>) => (
     <Tooltip
@@ -396,7 +406,7 @@ export function MultiSelect<T = unknown>(props: MultiSelectProps<T>) {
         <InputGroupItem>
           <Button
             variant="control"
-            aria-label="Refresh"
+            aria-label={controls.refresh}
             data-testid="multiselect-refresh"
             onClick={onRefresh}
             icon={isLoading ? <Spinner size="sm" /> : <RedoIcon />}

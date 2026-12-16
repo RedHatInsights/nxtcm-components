@@ -35,6 +35,32 @@ const defaultNoProxyInvalid = (domains: string, plural: boolean) =>
 
 /** Full default UI strings (English). */
 export const defaultRosaHcpWizardStrings: RosaHcpWizardStrings = {
+  controls: {
+    noResults: 'No results found',
+    selectOptionsConflict: 'Select: use either `options` or `optionGroups`, not both.',
+    multiSelectOptionsConflict: 'MultiSelect: use either `options` or `optionGroups`, not both.',
+    clearSelection: 'Clear selection',
+    loading: 'Loading...',
+    selectLabel: (label: string): string =>
+      `Select the ${label.charAt(0).toLowerCase()}${label.slice(1)}`,
+    selectOption: 'Select an option',
+    selectOptions: 'Select options',
+    selectedCount: (count: number): string => `${count} selected`,
+    refresh: 'Refresh',
+    hidePassword: 'Hide password',
+    showPassword: 'Show password',
+    enterLabel: (label: string): string =>
+      `Enter the ${label.charAt(0).toLowerCase()}${label.slice(1)}`,
+    moreInfo: 'More info',
+    error: 'Error',
+    moreInformation: 'More information',
+    help: 'help',
+    close: 'Close',
+    minus: 'Minus',
+    plus: 'Plus',
+    moreInformationOn: (title: string): string => `More information on ${title}`,
+    newWindowOrTab: '(new window or tab)',
+  },
   wizard: {
     stepLabels: {
       basicSetup: 'Basic setup',

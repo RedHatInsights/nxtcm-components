@@ -125,6 +125,10 @@ components do not own HTTP. consuming apps pass `ROSAHCPWizardData` resources; c
 
 prefer `Wiz*` + `schema={clusterValidationSchema}`.
 
+## localization
+
+Put new user-facing copy, including accessibility labels and validation messages, in the appropriate `stringsProvider/` translation object rather than inline. Update its types, English defaults, and [`docs/localizable-strings.md`](./docs/localizable-strings.md). Add tests for defaults and overrides, including standalone shared controls where applicable; keep formatter inputs unmodified for translators.
+
 ## agent guidance
 
 when changing wizard behavior, pick the right layer:

@@ -52,6 +52,38 @@ Notes:
 - **Omit when cluster-wide proxy is hidden** — see the section above.
 - **Omit when cluster updates is hidden** — see the section above.
 
+### `controls`
+
+Shared field, help, and external-link copy. Formatters receive the original label or title; English lowercases the first character of field labels only.
+
+| Key | Default English | Notes |
+| --- | --- | --- |
+| `controls.noResults` | No results found | |
+| `controls.selectOptionsConflict` | Select: use either \`options\` or \`optionGroups\`, not both. | |
+| `controls.multiSelectOptionsConflict` | MultiSelect: use either \`options\` or \`optionGroups\`, not both. | |
+| `controls.clearSelection` | Clear selection | |
+| `controls.loading` | Loading... | |
+| `controls.selectOption` | Select an option | |
+| `controls.selectOptions` | Select options | |
+| `controls.refresh` | Refresh | |
+| `controls.hidePassword` | Hide password | |
+| `controls.showPassword` | Show password | |
+| `controls.moreInfo` | More info | |
+| `controls.error` | Error | |
+| `controls.moreInformation` | More information | |
+| `controls.help` | help | Popover accessible label |
+| `controls.close` | Close | Popover close button |
+| `controls.minus` | Minus | Number input decrement button |
+| `controls.plus` | Plus | Number input increment button |
+| `controls.newWindowOrTab` | (new window or tab) | |
+
+| Key | Signature | Default English |
+| --- | --- | --- |
+| `controls.selectLabel` | `(label: string) => string` | Select the {label} |
+| `controls.selectedCount` | `(count: number) => string` | {count} selected |
+| `controls.enterLabel` | `(label: string) => string` | Enter the {label} |
+| `controls.moreInformationOn` | `(title: string) => string` | More information on {title} |
+
 ### `wizard`
 
 Footer, navigation labels, and the validation alert above the footer. Required, except the two step labels called out below.

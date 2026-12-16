@@ -153,6 +153,30 @@ export type RosaHcpWizardValidatorStrings = {
 };
 
 export type RosaHcpWizardStrings = {
+  controls: {
+    noResults: string;
+    selectOptionsConflict: string;
+    multiSelectOptionsConflict: string;
+    clearSelection: string;
+    loading: string;
+    selectLabel: (label: string) => string;
+    selectOption: string;
+    selectOptions: string;
+    selectedCount: (count: number) => string;
+    refresh: string;
+    hidePassword: string;
+    showPassword: string;
+    enterLabel: (label: string) => string;
+    moreInfo: string;
+    error: string;
+    moreInformation: string;
+    help: string;
+    close: string;
+    minus: string;
+    plus: string;
+    moreInformationOn: (title: string) => string;
+    newWindowOrTab: string;
+  };
   wizard: {
     stepLabels: {
       basicSetup: string;
