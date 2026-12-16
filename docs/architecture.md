@@ -65,12 +65,7 @@ Current workspaces from root `package.json`:
 
 Running `npm ci` at the repo root installs dependencies once and wires workspace package links so package imports resolve locally across the monorepo.
 
-Run workspace-scoped scripts from the repo root with `-w`:
-
-```bash
-npm run build -w @redhat-cloud-services/nxtcm-dashboard
-npm run build -w @redhat-cloud-services/nxtcm-rosa-hcp-wizard
-```
+See [Building in the contributor guide](../CONTRIBUTING.md#building) for commands to build one or both packages.
 
 Why this setup exists:
 
@@ -86,23 +81,7 @@ vite.config.ts reads:
   - libOutDir = <libRoot>/dist/
 ```
 
-Each package's build script points at the shared config:
-
-```bash
-# packages/nxtcm-dashboard/package.json → scripts.build
-rm -rf dist && vite build --config ../../vite.config.ts
-
-# packages/nxtcm-rosa-hcp-wizard/package.json → scripts.build
-npm run type-check && rm -rf dist && vite build --config ../../vite.config.ts
-```
-
-The root `npm run build` runs the two workspace builds in sequence:
-
-```bash
-npm run build -w @redhat-cloud-services/nxtcm-dashboard && npm run build -w @redhat-cloud-services/nxtcm-rosa-hcp-wizard
-```
-
-`npm run build` intentionally runs only the two workspace package builds.
+The [root build script](../package.json) runs the two workspace builds in sequence. See the [dashboard manifest](../packages/nxtcm-dashboard/package.json) and [wizard manifest](../packages/nxtcm-rosa-hcp-wizard/package.json) for the exact build steps.
 
 ### Output per package
 
