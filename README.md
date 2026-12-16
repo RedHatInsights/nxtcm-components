@@ -27,7 +27,7 @@ npm install @redhat-cloud-services/nxtcm-dashboard
 npm install @redhat-cloud-services/nxtcm-rosa-hcp-wizard
 ```
 
-Both packages support **React 18 and 19** and use **PatternFly 6**. Use the package READMEs above for peer dependencies, stylesheet imports, and host setup. The wizard also requires Monaco workers and a YAML resource generator.
+Both packages support **React 18 and 19** and use **PatternFly 6**.
 
 ## Documentation
 
