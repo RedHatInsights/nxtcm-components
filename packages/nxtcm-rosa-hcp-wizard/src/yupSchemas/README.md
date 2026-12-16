@@ -137,7 +137,7 @@ const reloadVpcList = {
 
 For the full region-change configuration, including `machineTypes`, see the [region metadata](./constants.ts#L486-L503).
 
-On the first observation, refetch requires a non-empty source string. On later changes, refetch is attempted regardless of the source value. If the fetch arguments can't be resolved from the referenced fields, the fetch is skipped.
+If the previous value is `undefined`, a refetch is attempted only when the new value is a non-empty string. Otherwise, an unchanged value does not trigger a refetch. If the fetch arguments can't be resolved from the referenced fields, the fetch is skipped.
 
 **`syncsFieldsOnChange` entry**
 
