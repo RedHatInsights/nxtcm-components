@@ -8,7 +8,7 @@ Type definitions live in [`types.ts`](./types.ts). Read meta at runtime with [`r
 
 ## Declaring metadata
 
-Attach metadata to a field schema with `.meta({ ... } satisfies WizardFieldMeta)`. This example shows how [`regionSchema`](./detailsFields.ts#L67) uses the [region metadata constants](./constants.ts#L470-L503) without redefining its dependencies:
+Attach metadata to a field schema with `.meta({ ... } satisfies WizardFieldMeta)`. This example shows how [`regionSchema`](./detailsFields.ts) uses the region metadata constants (`YUP.DETAILS.REGION_SCHEMA.META` in [`constants.ts`](./constants.ts)) without redefining its dependencies:
 
 ```ts
 import { YUP } from './constants';
@@ -135,7 +135,7 @@ const reloadVpcList = {
 } satisfies WizardResourceRefetchOnChange;
 ```
 
-For the full region-change configuration, including `machineTypes`, see the [region metadata](./constants.ts#L486-L503).
+For the full region-change configuration, including `machineTypes`, see `YUP.DETAILS.REGION_SCHEMA.META` in [`constants.ts`](./constants.ts).
 
 If the previous value is `undefined`, a refetch is attempted only when the new value is a non-empty string. Otherwise, an unchanged value does not trigger a refetch. If the fetch arguments can't be resolved from the referenced fields, the fetch is skipped.
 
