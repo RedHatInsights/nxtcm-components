@@ -16,8 +16,8 @@ Emulation catches regressions but does not replace real browser zoom, OS contras
 ## Wizard keyboard and focus
 
 - **Navigation and validation:** Next and Back move focus to the new step's content. Failed Next or Skip to review moves focus to the first visible invalid control; collapsed sections are not automatically expanded.
-- **Submission:** Create cluster keeps focus while submission is pending. A failed submission moves focus to the error view. Back to the wizard restores focus to the relevant step's nav item, Edit in YAML on Review, or the YAML editor, depending on where submission started.
-- **Editor and overlays:** Opening the YAML editor moves focus there; applying changes returns focus to Edit in YAML. Verify that dialogs contain keyboard focus while open and return it to the trigger when dismissed. See the [YAML editor keyboard model](../packages/nxtcm-rosa-hcp-wizard/src/Steps/YamlEditor/AGENTS.md#keyboard-model) for entering or leaving Monaco.
+- **Submission:** When submission starts, the wizard replaces the form or YAML editor with a status view and moves focus to it. A failed submission moves focus to the error view. Back to the wizard restores focus to the relevant step's nav item, Edit in YAML on Review, or the YAML editor, depending on where submission started.
+- **Editor and overlays:** Opening the YAML editor moves focus there. Create cluster submits the editor contents; confirming Discard changes instead returns to Review and focuses Edit in YAML. Verify that keyboard focus stays inside dialogs while open and returns to the trigger if the dialog is canceled. See the [YAML editor keyboard model](../packages/nxtcm-rosa-hcp-wizard/src/Steps/YamlEditor/AGENTS.md#keyboard-model) for entering or leaving Monaco.
 
 When reproducing a focus issue, use the keyboard rather than calling `focus()` or clicking the trigger. Safari can skip buttons and links with plain Tab, depending on keyboard settings, and clicking a button doesn't focus it. In automated tests, use the [shared focus fixtures](../playwright/focus-fixtures.ts) for the configured browser behavior; in Firefox, use keyboard entry when checking a focus ring after a scripted focus move.
 
@@ -43,7 +43,7 @@ Use the relevant checks when reviewing changes to layout, theme, or interaction.
 - [ ] Storybook felt light and felt dark themes: dashboard and wizard read correctly.
 - [ ] Charts are readable at each zoom level, and legends line up with their values.
 - [ ] Screen reader (VoiceOver or NVDA) announces chart titles/descriptions and status labels.
-- [ ] After failed Next, the screen reader announces the alert and the focused field's name and error. During submission, it announces Create cluster as unavailable.
+- [ ] After failed Next, the screen reader announces the alert and the focused field's name and error. When submission starts, verify that focus moves to the status view and the screen reader announces that cluster creation is in progress.
 - [ ] With keyboard only, check visible focus through the wizard transitions and any affected editor or dialog controls.
 
 ## Automated checks
