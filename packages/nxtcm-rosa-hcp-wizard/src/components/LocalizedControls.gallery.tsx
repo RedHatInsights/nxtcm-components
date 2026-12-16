@@ -37,13 +37,13 @@ const translations = {
   },
 };
 
-export interface LocalizedControlsStoryProps {
+export interface LocalizedControlsGalleryProps {
   mode?: 'translated' | 'default' | 'explicit' | 'loading';
 }
 
-export function LocalizedControlsStory({
+export function LocalizedControlsGallery({
   mode = 'translated',
-}: LocalizedControlsStoryProps): React.ReactElement {
+}: LocalizedControlsGalleryProps): React.ReactElement {
   const [selected, setSelected] = useState<string | number | undefined>('one');
   const contents = (
     <Form>

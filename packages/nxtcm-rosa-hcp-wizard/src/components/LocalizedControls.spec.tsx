@@ -1,14 +1,14 @@
 import { expect, test } from '@/playwright/ct-fixture';
 
-import type { LocalizedControlsStory } from './LocalizedControls.gallery';
+import type { LocalizedControlsGallery } from './LocalizedControls.gallery';
 
-const story = 'nxtcm-rosa-hcp-wizard/components/LocalizedControls/LocalizedControlsStory';
+const gallery = 'nxtcm-rosa-hcp-wizard/components/LocalizedControls/LocalizedControlsGallery';
 
 test('shared controls use translated copy and original formatter inputs', async ({
   mount,
   page,
 }) => {
-  await mount<typeof LocalizedControlsStory>(story);
+  await mount<typeof LocalizedControlsGallery>(gallery);
   await expect(page.getByRole('button', { name: /Elegir \[Region\]/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /Elegidos: 2/ })).toBeVisible();
   await expect(page.getByPlaceholder('Introducir [Password]')).toBeVisible();
@@ -41,7 +41,7 @@ test('shared controls use translated copy and original formatter inputs', async 
 });
 
 test('explicit props override translated defaults', async ({ mount, page }) => {
-  await mount<typeof LocalizedControlsStory>(story, { mode: 'explicit' });
+  await mount<typeof LocalizedControlsGallery>(gallery, { mode: 'explicit' });
   await expect(page.getByPlaceholder('Custom placeholder')).toBeVisible();
   await page.getByRole('button', { name: 'Custom show' }).click();
   await expect(page.getByRole('button', { name: 'Custom hide' })).toBeVisible();
@@ -51,7 +51,7 @@ test('explicit props override translated defaults', async ({ mount, page }) => {
 });
 
 test('standalone controls retain English defaults', async ({ mount, page }) => {
-  await mount<typeof LocalizedControlsStory>(story, { mode: 'default' });
+  await mount<typeof LocalizedControlsGallery>(gallery, { mode: 'default' });
   await expect(page.getByRole('button', { name: /Select the region/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /2 selected/ })).toBeVisible();
   await expect(page.getByPlaceholder('Enter the password')).toBeVisible();
@@ -66,6 +66,6 @@ test('standalone controls retain English defaults', async ({ mount, page }) => {
 });
 
 test('loading text is translated for both controls', async ({ mount, page }) => {
-  await mount<typeof LocalizedControlsStory>(story, { mode: 'loading' });
+  await mount<typeof LocalizedControlsGallery>(gallery, { mode: 'loading' });
   await expect(page.getByText('Cargando...', { exact: true })).toHaveCount(2);
 });

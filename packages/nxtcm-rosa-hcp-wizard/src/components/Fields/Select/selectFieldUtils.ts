@@ -10,7 +10,3 @@ export function getStatus(isError: boolean, isSuccess: boolean): 'danger' | 'suc
   if (isSuccess) return 'success';
   return undefined;
 }
-
-export function lowercaseFirst(label: string): string {
-  return label ? label[0].toLowerCase() + label.substring(1) : label;
-}
