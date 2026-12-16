@@ -23,9 +23,10 @@ async function prepareWizardViewport(page: Page, ready: Locator): Promise<void> 
   await expect(ready).toBeVisible();
   await ready.evaluate(async (element) => {
     await document.fonts.ready;
-    // Wizard steps scroll inside the page; reset each ancestor without relying on PF classes.
+    // Focus and hover can scroll the Details drawer on either axis.
     for (let parent = element.parentElement; parent; parent = parent.parentElement) {
       parent.scrollTop = 0;
+      parent.scrollLeft = 0;
     }
   });
   await page.mouse.move(0, 0);
@@ -156,12 +157,17 @@ test.describe('ROSA Wizard visual comparisons', () => {
     const clusterName = page.getByRole('textbox', { name: 'Cluster name', exact: true });
     await expect(clusterName).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByText('This field is required', { exact: true })).toHaveCount(5);
-    await expect(
-      page.getByRole('combobox', { name: 'Associated AWS infrastructure account', exact: true })
-    ).toBeFocused();
+    const accountSelect = page.getByRole('combobox', {
+      name: 'Associated AWS infrastructure account',
+      exact: true,
+    });
+    await expect(accountSelect).toBeFocused();
+    // Dismiss the delayed selector tooltip while preserving validation focus.
+    await accountSelect.hover();
+    await page.mouse.move(0, 0);
+    await expect(page.getByRole('tooltip')).toBeHidden();
     await prepareWizardViewport(page, clusterName);
-    // Focusing the account selector reveals its delayed tooltip.
-    await expect(page.getByRole('tooltip')).toBeVisible();
+    await expect(accountSelect).toBeFocused();
     await expect(page).toHaveScreenshot('rosa-wizard-details-errors.png');
   });
 

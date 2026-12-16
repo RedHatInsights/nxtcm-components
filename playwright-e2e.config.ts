@@ -9,6 +9,7 @@ const includeVisualTests = process.env.PLAYWRIGHT_INCLUDE_VISUAL_TESTS === 'true
 
 export default defineConfig(sharedConfig, {
   testMatch: '**/*.spec.ts',
+  testIgnore: includeVisualTests ? [] : '**/*-visual.spec.ts',
   timeout: 30_000,
   snapshotPathTemplate: '{testDir}/{testFilePath}-snapshots/{arg}-{projectName}{ext}',
   expect: {
@@ -39,10 +40,5 @@ export default defineConfig(sharedConfig, {
       timezoneId: 'UTC',
       baseURL: 'http://localhost:3200',
     },
-  }).map((project) =>
-    // Baselines exist for Chromium only.
-    includeVisualTests && project.name === 'e2e-chromium'
-      ? project
-      : { ...project, testIgnore: '**/*-visual.spec.ts' }
-  ),
+  }),
 });
