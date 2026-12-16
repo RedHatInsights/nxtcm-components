@@ -35,10 +35,10 @@ View our live component documentation and examples at:
 
 | Path | Content |
 | --- | --- |
-| **https://redhatinsights.github.io/nxtcm-components/** | Released documentation — matches the latest npm-published version |
+| **https://redhatinsights.github.io/nxtcm-components/** | Release Storybook — built from the latest package release tag |
 | **https://redhatinsights.github.io/nxtcm-components/next/** | Preview documentation — latest `main` branch (unreleased changes) |
 
-The released documentation updates after a successful npm publish. The preview updates on every push to `main`. See [docs/publishing.md](docs/publishing.md) for deployment details.
+Both packages are shown from the same release commit, so the package that wasn't released may show changes not yet published to npm. See the [publishing runbook](docs/publishing.md#storybook-deployment) for deployment details.
 
 ## Contributing
 
