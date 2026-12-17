@@ -1,9 +1,11 @@
 import React from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { FormProvider, useForm } from 'react-hook-form';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { FIELD_NAME, STEP_IDS } from './constants';
+import { VALID_REVIEW_SUBMIT_FORM_VALUES } from './Footer/rosaHcpWizardFooter.test-data';
 import ROSAHCPWizard from './ROSAHCPWizard';
 import fixtures from './ROSAHCPWizard.fixtures';
 import {
@@ -18,13 +20,32 @@ import {
   useRefetchReplacingData,
   useStoryClusterNameValidation,
 } from './ROSAHCPWizard.stories.helpers';
+import { ROSAHCPWizardBody } from './ROSAHCPWizardBody';
+import { DocsVersionProvider } from './ROSAHCPWizardDocsVersionProvider';
+import { RosaHcpWizardValidationProvider } from './rosaHcpWizardValidationContext';
+import { mockOpenShiftVersionsData, mockRoles } from './Steps/BasicSetup/Details/Details.fixtures';
 import { defaultRosaHcpWizardStrings } from './stringsProvider/rosaHcpWizardStrings.defaults';
+import {
+  RosaHcpWizardStringsProvider,
+  useRosaHcpWizardValidators,
+} from './stringsProvider/RosaHcpWizardStringsContext';
 import { createAcmCapaGenerator } from './test/acmGeneratorFixtures/acmCapaGenerator';
 import capiClusterSchema from './test/acmGeneratorFixtures/schemas/capiClusterSchema.json';
 import managedClusterSchema from './test/acmGeneratorFixtures/schemas/managedClusterSchema.json';
 import rosaClusterSchema from './test/acmGeneratorFixtures/schemas/rosaClusterSchema.json';
 import rosaControlPlaneSchema from './test/acmGeneratorFixtures/schemas/rosaControlPlaneSchema.json';
-import { MachineTypesDropdownType, OIDCConfig, Region, Role, ROSAHCPWizardData } from './types';
+import {
+  MachineTypesDropdownType,
+  OIDCConfig,
+  Region,
+  Role,
+  ROSAHCPCluster,
+  ROSAHCPWizardData,
+  RosaHCPWizardProps,
+} from './types';
+import { createClusterValidationResolver } from './utilities/clusterValidationResolver';
+import { WizardConfigProvider } from './WizardConfigContext';
+import { getClusterValidationSchemaDefaultValues } from './yupSchemas';
 
 const storyAcmGenerator = createAcmCapaGenerator([
   { kind: 'ROSAControlPlane', schema: rosaControlPlaneSchema, primary: true },
@@ -74,52 +95,145 @@ const mockWizardData: ROSAHCPWizardData = {
   clusterNameValidation: fixtures.mockValidationResource(),
 };
 
+const submissionWizardData = createMockRosaHcpWizardData({
+  versions: { ...mockWizardData.versions, data: mockOpenShiftVersionsData },
+  roles: { ...mockWizardData.roles, data: mockRoles },
+});
+
 function DefaultWithInitialLoading(props: React.ComponentProps<typeof ROSAHCPWizard>) {
-  const [isFetching, setIsFetching] = React.useState(true);
-  React.useEffect(() => {
-    const t = setTimeout(() => setIsFetching(false), 3000);
-    return () => clearTimeout(t);
-  }, []);
   const wizardData = React.useMemo<ROSAHCPWizardData>(
     () => ({
       ...props.wizardData,
-      versions: { ...props.wizardData.versions, isFetching },
-      awsInfrastructureAccounts: { ...props.wizardData.awsInfrastructureAccounts, isFetching },
-      awsBillingAccounts: { ...props.wizardData.awsBillingAccounts, isFetching },
-      regions: { ...props.wizardData.regions, isFetching },
-      oidcConfig: { ...props.wizardData.oidcConfig, isFetching },
-      vpcList: { ...props.wizardData.vpcList, isFetching },
-      machineTypes: { ...props.wizardData.machineTypes, isFetching },
+      versions: { ...props.wizardData.versions, isFetching: true },
+      awsInfrastructureAccounts: {
+        ...props.wizardData.awsInfrastructureAccounts,
+        isFetching: true,
+      },
+      awsBillingAccounts: { ...props.wizardData.awsBillingAccounts, isFetching: true },
+      regions: { ...props.wizardData.regions, isFetching: true },
+      oidcConfig: { ...props.wizardData.oidcConfig, isFetching: true },
+      vpcList: { ...props.wizardData.vpcList, isFetching: true },
+      machineTypes: { ...props.wizardData.machineTypes, isFetching: true },
     }),
-    [props.wizardData, isFetching]
+    [props.wizardData]
   );
   return <ROSAHCPWizard {...props} wizardData={wizardData} docsVersions={['5']} />;
 }
 
-/** Default story wrapper: initial resource loading plus logged cluster name validation. */
-function DefaultStoryWrapper(props: React.ComponentProps<typeof ROSAHCPWizard>) {
+function StoryWithClusterNameValidation({
+  initialLoading = false,
+  ...props
+}: React.ComponentProps<typeof ROSAHCPWizard> & { initialLoading?: boolean }) {
   const { clusterNameValidation, checkClusterNameUniqueness } = useStoryClusterNameValidation();
-  const [isFetching, setIsFetching] = React.useState(true);
+  const [isFetching, setIsFetching] = React.useState(initialLoading);
   React.useEffect(() => {
+    if (!initialLoading) return;
     const t = setTimeout(() => setIsFetching(false), 3000);
     return () => clearTimeout(t);
-  }, []);
+  }, [initialLoading]);
   const wizardData = React.useMemo<ROSAHCPWizardData>(
     () => ({
       ...props.wizardData,
       clusterNameValidation,
       checkClusterNameUniqueness,
-      versions: { ...props.wizardData.versions, isFetching },
-      awsInfrastructureAccounts: { ...props.wizardData.awsInfrastructureAccounts, isFetching },
-      awsBillingAccounts: { ...props.wizardData.awsBillingAccounts, isFetching },
-      regions: { ...props.wizardData.regions, isFetching },
-      oidcConfig: { ...props.wizardData.oidcConfig, isFetching },
-      vpcList: { ...props.wizardData.vpcList, isFetching },
-      machineTypes: { ...props.wizardData.machineTypes, isFetching },
+      ...(isFetching
+        ? {
+            versions: { ...props.wizardData.versions, isFetching },
+            awsInfrastructureAccounts: {
+              ...props.wizardData.awsInfrastructureAccounts,
+              isFetching,
+            },
+            awsBillingAccounts: { ...props.wizardData.awsBillingAccounts, isFetching },
+            regions: { ...props.wizardData.regions, isFetching },
+            oidcConfig: { ...props.wizardData.oidcConfig, isFetching },
+            vpcList: { ...props.wizardData.vpcList, isFetching },
+            machineTypes: { ...props.wizardData.machineTypes, isFetching },
+          }
+        : {}),
     }),
     [props.wizardData, isFetching, clusterNameValidation, checkClusterNameUniqueness]
   );
   return <ROSAHCPWizard {...props} wizardData={wizardData} docsVersions={['5']} />;
+}
+
+/** Keeps the developer navigation story's original initial loading behavior. */
+function DefaultStoryWrapper(props: React.ComponentProps<typeof ROSAHCPWizard>) {
+  return <StoryWithClusterNameValidation {...props} initialLoading />;
+}
+
+function LoadedStoryWrapper(props: React.ComponentProps<typeof ROSAHCPWizard>) {
+  return <StoryWithClusterNameValidation {...props} />;
+}
+
+type SubmissionStoryMode = 'loading' | 'error';
+
+/** Prepares a valid Review state for the two cluster-creation stories. */
+function SubmissionStoryForm({
+  mode,
+  ...props
+}: RosaHCPWizardProps & { mode: SubmissionStoryMode }) {
+  const validators = useRosaHcpWizardValidators();
+  const resolver = React.useMemo(() => createClusterValidationResolver(validators), [validators]);
+  const methods = useForm<Partial<ROSAHCPCluster>>({
+    defaultValues: {
+      ...getClusterValidationSchemaDefaultValues(),
+      ...VALID_REVIEW_SUBMIT_FORM_VALUES,
+      cluster_version: '4.16.0',
+    },
+    resolver,
+    mode: 'onTouched',
+  });
+  const [submitError, setSubmitError] = React.useState<string>();
+  const onSubmit = React.useCallback(async (): Promise<void> => {
+    if (mode === 'loading') {
+      return new Promise<void>(() => {});
+    }
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    setSubmitError('There has been an error creating the cluster.');
+  }, [mode]);
+
+  return (
+    <DocsVersionProvider docsVersions={props.docsVersions}>
+      <WizardConfigProvider config={props.config ?? {}}>
+        <FormProvider {...methods}>
+          <RosaHcpWizardValidationProvider>
+            <ROSAHCPWizardBody
+              {...props}
+              enableAllWizardNavSteps
+              onSubmit={onSubmit}
+              onSubmitError={submitError}
+              onBackToReviewStep={() => setSubmitError(undefined)}
+            />
+          </RosaHcpWizardValidationProvider>
+        </FormProvider>
+      </WizardConfigProvider>
+    </DocsVersionProvider>
+  );
+}
+
+function SubmissionStoryWrapper({
+  mode,
+  strings,
+  ...props
+}: React.ComponentProps<typeof ROSAHCPWizard> & { mode: SubmissionStoryMode }) {
+  return (
+    <RosaHcpWizardStringsProvider strings={strings}>
+      <SubmissionStoryForm {...props} mode={mode} />
+    </RosaHcpWizardStringsProvider>
+  );
+}
+
+async function openStoryStep(canvasElement: HTMLElement, stepLabel: string): Promise<void> {
+  await userEvent.click(await within(canvasElement).findByRole('button', { name: stepLabel }));
+}
+
+async function openReviewAndSubmit(canvasElement: HTMLElement): Promise<void> {
+  await openStoryStep(canvasElement, defaultRosaHcpWizardStrings.wizard.stepLabels.review);
+  await userEvent.click(
+    await within(canvasElement).findByRole('button', {
+      name: defaultRosaHcpWizardStrings.wizard.createCluster,
+    })
+  );
 }
 
 /**
@@ -238,14 +352,14 @@ type Story = StoryObj<typeof ROSAHCPWizard>;
 
 /**
  * Default story with all required `wizardData` resources populated (aligned with Details step fixtures).
- * AWS infrastructure account, billing account, region, and OpenShift version start in a loading state,
- * then finish loading after 1 second. VPC list, subnets, and compute instance types use ROSA HCP wizard
+ * AWS infrastructure account, billing account, region, and OpenShift version start loaded.
+ * VPC list, subnets, and compute instance types use ROSA HCP wizard
  * Storybook fixtures (`mockVPCs`, `mockMachineTypes` from `ROSAHCPWizard.fixtures`).
  * Cluster name uniqueness is mocked asynchronously — type `taken`, `existing`, or `my-cluster` to
  * see a duplicate-name error after ~800 ms (check the browser console for validation logs).
  */
 export const Default: Story = {
-  render: (args) => <DefaultStoryWrapper {...args} />,
+  render: (args) => <LoadedStoryWrapper {...args} />,
   args: {
     title: 'Create ROSA Cluster',
     resourceGenerator: storyAcmGenerator,
@@ -264,10 +378,10 @@ export const Default: Story = {
 
 /**
  * Same wizard as Default, with simulated refetches on the Details step to exercise
- * `WizSelect` option reconciliation. Select an AWS infrastructure account, then use
- * its refresh control — each refetch (~2 s) returns a new disjoint account list and
- * clears the field when the prior value is missing. Select an account and a non–`us-east-1`
- * region, then refresh the region list; only `us-east-1` remains and other regions clear.
+ * `WizSelect` option reconciliation. The play function selects an AWS infrastructure
+ * account and refreshes it once; the replacement option list clears that selection.
+ * Further refreshes cycle through disjoint account lists. Region refreshes can also
+ * demonstrate reconciliation after selecting an account and a non–`us-east-1` region.
  */
 export const SelectOptionsReconcileOnRefetch: Story = {
   render: (args) => <SelectOptionsReconcileOnRefetchWrapper {...args} />,
@@ -289,14 +403,31 @@ export const SelectOptionsReconcileOnRefetch: Story = {
     docs: {
       description: {
         story:
-          'Demonstrates clearing stale `WizSelect` values when refetched options no longer include the current selection. On the Details step: refresh **AWS infrastructure account** to cycle through three different mock account lists; refresh **Region** (after choosing an account) to load only `us-east-1`.',
+          'The play function selects an AWS infrastructure account and refreshes its options, leaving the stale selection cleared. To repeat, choose another account and refresh again. Region refreshes (after choosing an account) load only `us-east-1`.',
       },
     },
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const account = await canvas.findByRole('combobox', {
+      name: defaultRosaHcpWizardStrings.details.awsInfraLabel,
+    });
+    await userEvent.click(account);
+    await userEvent.click(
+      await body.findByRole('option', { name: fixtures.mockAwsInfrastructureAccounts[0].label })
+    );
+    await waitFor(() =>
+      expect(account).toHaveValue(fixtures.mockAwsInfrastructureAccounts[0].label)
+    );
+    await userEvent.click(canvas.getAllByRole('button', { name: 'Refresh' })[0]);
+    await waitFor(() => expect(account).toHaveValue(''), { timeout: 5000 });
+  },
 };
 
-/** Wizard with initially loading state for fetched data */
+/** Persistent initial resource-loading state. */
 export const WizardWithLoadingState: Story = {
+  name: 'Initial resource loading',
   render: (args) => <DefaultWithInitialLoading {...args} />,
   args: {
     title: 'Create ROSA Cluster',
@@ -304,6 +435,9 @@ export const WizardWithLoadingState: Story = {
     wizardData: mockWizardData,
     onSubmit: onWizardSubmit,
     onCancel: onWizardCancel,
+  },
+  parameters: {
+    docs: { description: { story: 'Details resources remain in their initial loading state.' } },
   },
 };
 
@@ -317,78 +451,56 @@ export const AllApiErrors: Story = {
   },
 };
 
-/**
- * Default story that shows a submit error after the wizard is submitted.
- * "Back to the wizard" clears the error after a one-second delay.
- */
-function SubmitErrorWrapper(props: React.ComponentProps<typeof ROSAHCPWizard>) {
-  const [submitError, setSubmitError] = React.useState<string | boolean | undefined>(undefined);
-
-  return (
-    <DefaultWithInitialLoading
-      {...props}
-      onSubmitError={submitError}
-      onSubmit={async (data) => {
-        console.log('Wizard submitted with data:', data);
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        setSubmitError(
-          'There has been an error - any error message returned from the API will display here.'
-        );
-      }}
-      onCancel={() => {
-        setSubmitError(undefined);
-        props.onCancel();
-      }}
-      onBackToReviewStep={async () => {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        setSubmitError(undefined);
-      }}
-    />
-  );
-}
-
-export const SubmitError: Story = {
-  render: (args) => <SubmitErrorWrapper {...args} />,
+/** Submitting from Review leaves the cluster-creation loading view visible. */
+export const ClusterCreationLoading: Story = {
+  render: (args) => <SubmissionStoryWrapper {...args} mode="loading" />,
   args: {
     title: 'Create ROSA Cluster',
     resourceGenerator: storyAcmGenerator,
-    wizardData: createMockRosaHcpWizardData(),
-    onCancel: () => {
-      console.log('Wizard cancelled');
-      alert('Wizard cancelled');
-    },
-  },
-};
-
-/** Opens directly on the submission-error empty state; Back restores the wizard. */
-function SubmitErrorEmptyStateWrapper(props: React.ComponentProps<typeof ROSAHCPWizard>) {
-  const [submitError, setSubmitError] = React.useState<string | undefined>(
-    'There has been an error creating the cluster.'
-  );
-
-  return (
-    <ROSAHCPWizard
-      {...props}
-      onSubmitError={submitError}
-      onBackToReviewStep={() => setSubmitError(undefined)}
-    />
-  );
-}
-
-export const SubmitErrorEmptyState: Story = {
-  tags: ['!autodocs'],
-  render: (args) => <SubmitErrorEmptyStateWrapper {...args} />,
-  args: {
-    title: 'Create ROSA Cluster',
-    resourceGenerator: storyAcmGenerator,
-    wizardData: createMockRosaHcpWizardData(),
+    wizardData: submissionWizardData,
     onSubmit: onWizardSubmit,
     onCancel: onWizardCancel,
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Review submission remains pending to display cluster creation in progress.',
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await openReviewAndSubmit(canvasElement);
+    await within(canvasElement).findByRole('status', {
+      name: defaultRosaHcpWizardStrings.createCluster.inProgressTitle,
+    });
+  },
+};
+
+/** The same Review submission flow, ending on the cluster-creation error view. */
+export const SubmitError: Story = {
+  render: (args) => <SubmissionStoryWrapper {...args} mode="error" />,
+  args: {
+    title: 'Create ROSA Cluster',
+    resourceGenerator: storyAcmGenerator,
+    wizardData: submissionWizardData,
+    onSubmit: onWizardSubmit,
+    onCancel: onWizardCancel,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Review submission ends in an error. Back to the wizard restores Review.',
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await openReviewAndSubmit(canvasElement);
+    await within(canvasElement).findByText('There has been an error creating the cluster.');
+  },
 };
 
 /**
- * Wizard with no account roles available. Navigate to the Roles & Policies step to see
+ * Wizard with no account roles available. Play opens the Roles & Policies step to show
  * the "Missing account roles" danger alert with a `rosa create account-role` copy instruction.
  */
 export const RolesAlertMissingAccountRoles: Story = {
@@ -397,6 +509,7 @@ export const RolesAlertMissingAccountRoles: Story = {
     resourceGenerator: storyAcmGenerator,
     onSubmit: onWizardSubmit,
     onCancel: onWizardCancel,
+    enableAllWizardNavSteps: true,
     wizardData: createMockRosaHcpWizardData({
       roles: {
         data: [],
@@ -409,10 +522,19 @@ export const RolesAlertMissingAccountRoles: Story = {
       },
     }),
   },
+  play: async ({ canvasElement }) => {
+    await openStoryStep(
+      canvasElement,
+      defaultRosaHcpWizardStrings.wizard.stepLabels.rolesAndPolicies
+    );
+    await within(canvasElement).findByText(
+      defaultRosaHcpWizardStrings.rolesAndPolicies.accountRolesHelp
+    );
+  },
 };
 
 /**
- * Wizard with a user role error. Navigate to the Roles & Policies step to see
+ * Wizard with a user role error. Play opens the Roles & Policies step to show
  * the "Missing user role" danger alert with a `rosa create user-role` copy instruction.
  */
 export const RolesAlertMissingUserRole: Story = {
@@ -421,6 +543,7 @@ export const RolesAlertMissingUserRole: Story = {
     resourceGenerator: storyAcmGenerator,
     onSubmit: onWizardSubmit,
     onCancel: onWizardCancel,
+    enableAllWizardNavSteps: true,
     wizardData: createMockRosaHcpWizardData({
       roles: {
         data: fixtures.mockRoles,
@@ -432,6 +555,15 @@ export const RolesAlertMissingUserRole: Story = {
         fetch: async () => {},
       },
     }),
+  },
+  play: async ({ canvasElement }) => {
+    await openStoryStep(
+      canvasElement,
+      defaultRosaHcpWizardStrings.wizard.stepLabels.rolesAndPolicies
+    );
+    await within(canvasElement).findByText(
+      defaultRosaHcpWizardStrings.rolesAndPolicies.userRolesHelp
+    );
   },
 };
 
@@ -498,7 +630,7 @@ export const RolesInstallerRoleIncompatibleVersion: Story = {
 };
 
 export const AcmConfiguration: Story = {
-  render: (args) => <DefaultStoryWrapper {...args} />,
+  render: (args) => <LoadedStoryWrapper {...args} />,
   args: {
     title: 'Create ROSA Cluster — ACM',
     resourceGenerator: storyAcmGenerator,
@@ -512,6 +644,7 @@ export const AcmConfiguration: Story = {
       hiddenSteps: [STEP_IDS.CLUSTER_WIDE_PROXY, STEP_IDS.CLUSTER_UPDATES],
       hiddenFields: [FIELD_NAME.NODES_COMPUTE],
     },
+    enableAllWizardNavSteps: true,
     onSubmit: async (data: unknown) => {
       console.log('Wizard submitted with data:', data);
       await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -522,10 +655,22 @@ export const AcmConfiguration: Story = {
       alert('Wizard cancelled');
     },
   },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Opens Machine pool with the ACM configuration. Fixed compute node count, cluster-wide proxy, and cluster updates are hidden.',
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await openStoryStep(canvasElement, defaultRosaHcpWizardStrings.wizard.stepLabels.machinePools);
+    await within(canvasElement).findByText(defaultRosaHcpWizardStrings.machinePools.intro);
+  },
 };
 
 /**
- * Wizard with an OCM role error. Navigate to the Roles & Policies step to see
+ * Wizard with an OCM role error. Play opens the Roles & Policies step to show
  * the danger alert with the OCM error message.
  * When `ocmRoleError` is set, the "Missing user role" section is suppressed even if `userRoleError` is also set.
  */
@@ -535,6 +680,7 @@ export const RolesAlertOcmRoleError: Story = {
     resourceGenerator: storyAcmGenerator,
     onSubmit: onWizardSubmit,
     onCancel: onWizardCancel,
+    enableAllWizardNavSteps: true,
     wizardData: createMockRosaHcpWizardData({
       roles: {
         data: fixtures.mockRoles,
@@ -546,6 +692,13 @@ export const RolesAlertOcmRoleError: Story = {
         fetch: async () => {},
       },
     }),
+  },
+  play: async ({ canvasElement }) => {
+    await openStoryStep(
+      canvasElement,
+      defaultRosaHcpWizardStrings.wizard.stepLabels.rolesAndPolicies
+    );
+    await within(canvasElement).findByText('OCM role is not linked to your organization');
   },
 };
 
