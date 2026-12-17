@@ -21,7 +21,6 @@ import {
   useStoryClusterNameValidation,
 } from './ROSAHCPWizard.stories.helpers';
 import { ROSAHCPWizardBody } from './ROSAHCPWizardBody';
-import { DocsVersionProvider } from './ROSAHCPWizardDocsVersionProvider';
 import { RosaHcpWizardValidationProvider } from './rosaHcpWizardValidationContext';
 import { mockOpenShiftVersionsData, mockRoles } from './Steps/BasicSetup/Details/Details.fixtures';
 import { defaultRosaHcpWizardStrings } from './stringsProvider/rosaHcpWizardStrings.defaults';
@@ -193,21 +192,19 @@ function SubmissionStoryForm({
   }, [mode]);
 
   return (
-    <DocsVersionProvider docsVersions={props.docsVersions}>
-      <WizardConfigProvider config={props.config ?? {}}>
-        <FormProvider {...methods}>
-          <RosaHcpWizardValidationProvider>
-            <ROSAHCPWizardBody
-              {...props}
-              enableAllWizardNavSteps
-              onSubmit={onSubmit}
-              onSubmitError={submitError}
-              onBackToReviewStep={() => setSubmitError(undefined)}
-            />
-          </RosaHcpWizardValidationProvider>
-        </FormProvider>
-      </WizardConfigProvider>
-    </DocsVersionProvider>
+    <WizardConfigProvider config={props.config ?? {}}>
+      <FormProvider {...methods}>
+        <RosaHcpWizardValidationProvider>
+          <ROSAHCPWizardBody
+            {...props}
+            enableAllWizardNavSteps
+            onSubmit={onSubmit}
+            onSubmitError={submitError}
+            onBackToReviewStep={() => setSubmitError(undefined)}
+          />
+        </RosaHcpWizardValidationProvider>
+      </FormProvider>
+    </WizardConfigProvider>
   );
 }
 
