@@ -59,7 +59,9 @@ export type ClusterWideProxyMountProps = {
 
 const CT_WIZARD_DATA = makeDefaultRosaHcpCtWizardData();
 
-export const ClusterWideProxyMount: React.FC<ClusterWideProxyMountProps> = ({ defaultValues = {} }) => {
+export const ClusterWideProxyMount: React.FC<ClusterWideProxyMountProps> = ({
+  defaultValues = {},
+}) => {
   const resolver = useMemo(
     () => createClusterValidationResolver(defaultRosaHcpWizardValidatorStrings),
     []

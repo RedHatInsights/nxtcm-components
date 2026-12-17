@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { Alert, AlertActionLink } from '@patternfly/react-core/dist/dynamic/components/Alert';
+
 import { awsLinks, docsLinks } from '../../../../constants/rawLinks';
 import { useRosaHcpWizardStrings } from '../../../../stringsProvider/RosaHcpWizardStringsContext';
 

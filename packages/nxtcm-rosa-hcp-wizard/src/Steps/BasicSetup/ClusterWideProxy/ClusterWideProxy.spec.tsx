@@ -38,6 +38,7 @@ test.describe('ClusterWideProxy (ROSA HCP)', () => {
   test.describe('ClusterWideProxy — current docs link', () => {
     const proxyDocsHref =
       'https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/networking-configure_a_cluster_wide_proxy_intro';
+
     test('should link to current ROSA docs', async ({ mount }) => {
       const component = await mount<typeof ClusterWideProxyMount>(
         'nxtcm-rosa-hcp-wizard/Steps/BasicSetup/ClusterWideProxy/ClusterWideProxy/ClusterWideProxyMount'

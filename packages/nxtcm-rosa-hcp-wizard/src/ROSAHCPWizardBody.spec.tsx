@@ -606,6 +606,5 @@ test.describe('ROSAHCPWizardBody', () => {
       });
       await expect(autoscaleLink).toHaveAttribute('href', expect.stringContaining(rosaDocsBase));
     });
-
   });
 });
