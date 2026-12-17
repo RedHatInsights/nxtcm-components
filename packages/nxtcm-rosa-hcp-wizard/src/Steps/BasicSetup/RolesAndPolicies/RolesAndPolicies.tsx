@@ -17,7 +17,7 @@ import { Section } from '../../../components/Section';
 import { WizSelect } from '../../../components/WizFields/WizSelect';
 import { WizTextInput } from '../../../components/WizFields/WizTextInput';
 import { FIELD_NAME } from '../../../constants';
-import { useGetDocsVersion } from '../../../constants/links';
+import { docsLinks } from '../../../constants/rawLinks';
 import { useRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { ROSAHCPCluster, ROSAHCPWizardData, SelectedSecret } from '../../../types';
 import { clusterValidationSchema } from '../../../yupSchemas';
@@ -56,11 +56,7 @@ export const RolesAndPolicies = (props: RolesAndPoliciesStepProps) => {
 
   const rosaCommand = useRosaCommand();
 
-  const clusterVersion =
-    useWatch<ROSAHCPCluster, typeof FIELD_NAME.CLUSTER_VERSION>({
-      name: FIELD_NAME.CLUSTER_VERSION,
-    }) ?? '';
-  const links = useGetDocsVersion(clusterVersion);
+  const links = docsLinks;
 
   const hasNoRoles = !roles.isFetching && !roles.error && roles.data.length === 0;
   const showMissingArnsError = hasNoRoles || isIncompleteRoleSet;

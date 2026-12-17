@@ -287,7 +287,7 @@ export type RosaHCPWizardProps = {
   config?: WizardConfig;
   selectedSecret?: SelectedSecret;
 
-  // versions of available documentation for links in the wizard
+  /** @deprecated Documentation links now always use the current ROSA documentation. */
   docsVersions?: string[];
 };
 

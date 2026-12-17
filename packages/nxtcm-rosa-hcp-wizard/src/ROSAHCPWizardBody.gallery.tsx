@@ -9,7 +9,6 @@ import { FOOTER_CT_BASE_FORM_VALUES } from './Footer/rosaHcpWizardFooter.ctDefau
 import { VALID_REVIEW_SUBMIT_FORM_VALUES } from './Footer/rosaHcpWizardFooter.test-data';
 import fixtures from './ROSAHCPWizard.fixtures';
 import { ROSAHCPWizardBody } from './ROSAHCPWizardBody';
-import { DocsVersionProvider } from './ROSAHCPWizardDocsVersionProvider';
 import { RosaHcpWizardFormProvider } from './RosaHcpWizardFormProvider';
 import { RosaHcpWizardValidationProvider } from './rosaHcpWizardValidationContext';
 import { mockOpenShiftVersionsData, mockRoles } from './Steps/BasicSetup/Details/Details.fixtures';
@@ -189,34 +188,32 @@ export function RosaHcpWizardBodyPendingSubmissionMount(): React.ReactElement {
   return (
     <>
       <RosaHcpWizardStringsProvider>
-        <DocsVersionProvider>
-          <WizardConfigProvider config={{}}>
-            <FormProvider {...methods}>
-              <RosaHcpWizardValidationProvider>
-                <ROSAHCPWizardBody
-                  {...defaultWizardProps}
-                  enableAllWizardNavSteps
-                  onSubmit={onSubmit}
-                  onSubmitError={submitError}
-                  onBackToReviewStep={() => setSubmitError(false)}
-                  wizardData={{
-                    ...defaultWizardProps.wizardData,
-                    versions: {
-                      ...defaultWizardProps.wizardData.versions,
-                      data: mockOpenShiftVersionsData,
-                    },
-                    roles: { ...defaultWizardProps.wizardData.roles, data: mockRoles },
-                  }}
-                  resourceGenerator={{
-                    ...defaultWizardProps.resourceGenerator,
-                    resourceSchemas: [],
-                    validateYaml: () => [],
-                  }}
-                />
-              </RosaHcpWizardValidationProvider>
-            </FormProvider>
-          </WizardConfigProvider>
-        </DocsVersionProvider>
+        <WizardConfigProvider config={{}}>
+          <FormProvider {...methods}>
+            <RosaHcpWizardValidationProvider>
+              <ROSAHCPWizardBody
+                {...defaultWizardProps}
+                enableAllWizardNavSteps
+                onSubmit={onSubmit}
+                onSubmitError={submitError}
+                onBackToReviewStep={() => setSubmitError(false)}
+                wizardData={{
+                  ...defaultWizardProps.wizardData,
+                  versions: {
+                    ...defaultWizardProps.wizardData.versions,
+                    data: mockOpenShiftVersionsData,
+                  },
+                  roles: { ...defaultWizardProps.wizardData.roles, data: mockRoles },
+                }}
+                resourceGenerator={{
+                  ...defaultWizardProps.resourceGenerator,
+                  resourceSchemas: [],
+                  validateYaml: () => [],
+                }}
+              />
+            </RosaHcpWizardValidationProvider>
+          </FormProvider>
+        </WizardConfigProvider>
       </RosaHcpWizardStringsProvider>
       <button type="button" onClick={() => finishSubmission(false)} disabled={!submittedYaml}>
         Finish submission successfully

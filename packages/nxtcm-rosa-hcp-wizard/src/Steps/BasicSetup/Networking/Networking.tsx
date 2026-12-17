@@ -14,7 +14,7 @@ import { WizRadioGroup } from '../../../components/WizFields/WizRadioGroup';
 import { WizSelect } from '../../../components/WizFields/WizSelect';
 import { WizTextInput } from '../../../components/WizFields/WizTextInput';
 import { FIELD_NAME, STEP_IDS } from '../../../constants';
-import { useGetDocsVersion } from '../../../constants/links';
+import { docsLinks } from '../../../constants/rawLinks';
 import { useRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { ClusterNetwork, ROSAHCPCluster, ROSAHCPWizardData } from '../../../types';
 import {
@@ -46,11 +46,7 @@ export const Networking = (props: NetworkingStepProps): ReactElement => {
   const { networking: n } = useRosaHcpWizardStrings();
   const isProxyStepHidden = useIsStepHidden(STEP_IDS.CLUSTER_WIDE_PROXY);
   const { setValue } = useFormContext<ROSAHCPCluster>();
-  const clusterVersion =
-    useWatch<ROSAHCPCluster, typeof FIELD_NAME.CLUSTER_VERSION>({
-      name: FIELD_NAME.CLUSTER_VERSION,
-    }) ?? '';
-  const links = useGetDocsVersion(clusterVersion);
+  const links = docsLinks;
 
   const cidrDefaultChecked = useWatch<ROSAHCPCluster, typeof FIELD_NAME.CIDR_DEFAULT>({
     name: FIELD_NAME.CIDR_DEFAULT,

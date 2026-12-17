@@ -117,7 +117,7 @@ function DefaultWithInitialLoading(props: React.ComponentProps<typeof ROSAHCPWiz
     }),
     [props.wizardData]
   );
-  return <ROSAHCPWizard {...props} wizardData={wizardData} docsVersions={['5']} />;
+  return <ROSAHCPWizard {...props} wizardData={wizardData} />;
 }
 
 function StoryWithClusterNameValidation({
@@ -153,7 +153,7 @@ function StoryWithClusterNameValidation({
     }),
     [props.wizardData, isFetching, clusterNameValidation, checkClusterNameUniqueness]
   );
-  return <ROSAHCPWizard {...props} wizardData={wizardData} docsVersions={['5']} />;
+  return <ROSAHCPWizard {...props} wizardData={wizardData} />;
 }
 
 /** Keeps the developer navigation story's original initial loading behavior. */

@@ -33,7 +33,7 @@ function sourceLinks(file, add) {
     return;
   }
   const text = readFileSync(file, 'utf8');
-  if (!/https?:\/\/|useGetDocsVersion|rawLinks/i.test(text)) return;
+  if (!/https?:\/\/|rawLinks/i.test(text)) return;
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
   function visit(node) {
     if (ts.isStringLiteralLike(node) && /^https?:\/\/\S+$/i.test(node.text)) {

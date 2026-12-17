@@ -16,7 +16,7 @@ export const awsLinks = {
   AWS_CONSOLE_SECURITY_GROUPS: 'https://console.aws.amazon.com/ec2/home#SecurityGroups',
 };
 
-export const getDocsLinks = (_docsVersion: string = '4') => {
+export const getDocsLinks = () => {
   // Red Hat publishes these ROSA topics under current for every cluster version.
   const redHatRosaDocsBaseUrl = `${redHatDocsBaseUrl}/red_hat_openshift_service_on_aws/current`;
 
@@ -42,3 +42,5 @@ export const getDocsLinks = (_docsVersion: string = '4') => {
     ROSA_SECURITY_GROUPS: `${redHatRosaDocsBaseUrl}/administer-rosa_creating_a_machine_pool_ocm`,
   };
 };
+
+export const docsLinks = getDocsLinks();
