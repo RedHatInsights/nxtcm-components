@@ -25,7 +25,7 @@ When reproducing a focus issue, use the keyboard rather than calling `focus()` o
 
 | Area | What to watch for |
 | --- | --- |
-| YAML editor | The code area can scroll horizontally at 320px; the surrounding page should not. Monaco syntax colors are excluded from the automated contrast scan; the discard dialog is still scanned. |
+| YAML editor | The code area can scroll horizontally at 320px; the surrounding page should not. The YAML editor’s E2E axe scans disable `color-contrast` across the page, not just for Monaco syntax highlighting. Check editor controls and validation messages for contrast manually. The discard dialog has a separate contrast scan. |
 | Dashboard at 200% text | Fixed-height PatternFly tiles can scroll internally. A tile with no focusable child can be inaccessible to keyboard scrolling. |
 | Wizard Review at 320px | PatternFly's non-wrapping footer can push Cancel off-screen. Edit step links may break mid-word but should remain operable. |
 | Forced colors | An open select can lose its border and shadow, but its options, selected value, and focus should remain visible. The wizard's current-step indicator is not visually distinguishable; `aria-current="step"` still exposes it to assistive technology. |
