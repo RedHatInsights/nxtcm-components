@@ -21,7 +21,6 @@ import {
   useStoryClusterNameValidation,
 } from './ROSAHCPWizard.stories.helpers';
 import { ROSAHCPWizardBody } from './ROSAHCPWizardBody';
-import { DocsVersionProvider } from './ROSAHCPWizardDocsVersionProvider';
 import { RosaHcpWizardValidationProvider } from './rosaHcpWizardValidationContext';
 import { mockOpenShiftVersionsData, mockRoles } from './Steps/BasicSetup/Details/Details.fixtures';
 import { defaultRosaHcpWizardStrings } from './stringsProvider/rosaHcpWizardStrings.defaults';
@@ -117,7 +116,7 @@ function DefaultWithInitialLoading(props: React.ComponentProps<typeof ROSAHCPWiz
     }),
     [props.wizardData]
   );
-  return <ROSAHCPWizard {...props} wizardData={wizardData} docsVersions={['5']} />;
+  return <ROSAHCPWizard {...props} wizardData={wizardData} />;
 }
 
 function StoryWithClusterNameValidation({
@@ -153,7 +152,7 @@ function StoryWithClusterNameValidation({
     }),
     [props.wizardData, isFetching, clusterNameValidation, checkClusterNameUniqueness]
   );
-  return <ROSAHCPWizard {...props} wizardData={wizardData} docsVersions={['5']} />;
+  return <ROSAHCPWizard {...props} wizardData={wizardData} />;
 }
 
 /** Keeps the developer navigation story's original initial loading behavior. */
@@ -193,21 +192,19 @@ function SubmissionStoryForm({
   }, [mode]);
 
   return (
-    <DocsVersionProvider docsVersions={props.docsVersions}>
-      <WizardConfigProvider config={props.config ?? {}}>
-        <FormProvider {...methods}>
-          <RosaHcpWizardValidationProvider>
-            <ROSAHCPWizardBody
-              {...props}
-              enableAllWizardNavSteps
-              onSubmit={onSubmit}
-              onSubmitError={submitError}
-              onBackToReviewStep={() => setSubmitError(undefined)}
-            />
-          </RosaHcpWizardValidationProvider>
-        </FormProvider>
-      </WizardConfigProvider>
-    </DocsVersionProvider>
+    <WizardConfigProvider config={props.config ?? {}}>
+      <FormProvider {...methods}>
+        <RosaHcpWizardValidationProvider>
+          <ROSAHCPWizardBody
+            {...props}
+            enableAllWizardNavSteps
+            onSubmit={onSubmit}
+            onSubmitError={submitError}
+            onBackToReviewStep={() => setSubmitError(undefined)}
+          />
+        </RosaHcpWizardValidationProvider>
+      </FormProvider>
+    </WizardConfigProvider>
   );
 }
 

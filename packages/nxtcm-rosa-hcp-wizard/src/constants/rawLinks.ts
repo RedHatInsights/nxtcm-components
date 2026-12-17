@@ -16,28 +16,31 @@ export const awsLinks = {
   AWS_CONSOLE_SECURITY_GROUPS: 'https://console.aws.amazon.com/ec2/home#SecurityGroups',
 };
 
-export const getDocsLinks = (docsVersion: string = '4') => {
-  const redHatRosaDocsBaseUrl = `${redHatDocsBaseUrl}/red_hat_openshift_service_on_aws/${docsVersion}/html`;
+export const getDocsLinks = () => {
+  // Red Hat publishes these ROSA topics under current for every cluster version.
+  const redHatRosaDocsBaseUrl = `${redHatDocsBaseUrl}/red_hat_openshift_service_on_aws/current`;
 
   return {
-    IAM_RESOURCES: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/rosa-hcp-about-iam-resources`,
-    CONFIGURE_PRIVATE_CONNECTIONS: `${redHatRosaDocsBaseUrl}/cluster_administration/configuring-private-connections#rosa-configuring-private-connections`,
-    ROSA_AWS_ACCOUNT_ASSOCIATION: `${redHatRosaDocsBaseUrl}/prepare_your_environment/rosa-cloud-expert-prereq-checklist`,
-    ROSA_SERVICE_ETCD_ENCRYPTION: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/policies-and-service-definition#rosa-sdpolicy-etcd-encryption_rosa-hcp-service-definition`,
-    CIDR_RANGE_DEFINITIONS_ROSA: `${redHatRosaDocsBaseUrl}/networking_overview/cidr-range-definitions`,
-    CIDR_MACHINE: `${redHatRosaDocsBaseUrl}/networking_overview/cidr-range-definitions#machine-cidr-description_cidr-range-definitions`,
-    CIDR_SERVICE: `${redHatRosaDocsBaseUrl}/networking_overview/cidr-range-definitions#service-cidr-description_cidr-range-definitions`,
-    CIDR_POD: `${redHatRosaDocsBaseUrl}/networking_overview/cidr-range-definitions#pod-cidr-description_cidr-range-definitions`,
-    CIDR_HOST_PREFIX: `${redHatRosaDocsBaseUrl}/networking_overview/cidr-range-definitions#host-prefix-description_cidr-range-definitions`,
-    CONFIGURE_PROXY_URL: `${redHatRosaDocsBaseUrl}/ovn-kubernetes_network_plugin/configuring-a-cluster-wide-proxy`,
-    ROSA_Z_STREAM: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/policies-and-service-definition#rosa-patch-versions_rosa-hcp-life-cycle`,
-    ROSA_LIFE_CYCLE: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/policies-and-service-definition#life-cycle-overview_rosa-hcp-life-cycle`,
-    ROSA_CLUSTER_AUTOSCALING: `${redHatRosaDocsBaseUrl}/cluster_administration/rosa-cluster-autoscaling-hcp`,
-    ROSA_WORKER_NODE_COUNT: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/policies-and-service-definition#rosa-sdpolicy-instance-types_rosa-hcp-service-definition`,
-    ROSA_INSTANCE_TYPES: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/policies-and-service-definition#rosa-hcp-instance-types`,
-    ROSA_SHARED_VPC: `${redHatRosaDocsBaseUrl}/install_clusters/rosa-hcp-shared-vpc-config`,
-    ROSA_ROLES_LEARN_MORE: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/rosa-hcp-about-iam-resources`,
-    ROSA_OIDC_LEARN_MORE: `${redHatRosaDocsBaseUrl}/introduction_to_rosa/rosa-hcp-about-iam-resources#rosa-sts-oidc-requirements-for-operators_rosa-sts-about-iam-resources`,
-    ROSA_SECURITY_GROUPS: `${redHatRosaDocsBaseUrl}/prepare_your_environment/rosa-hcp-prereqs#rosa-security-groups_rosa-hcp-prereqs`,
+    IAM_RESOURCES: `${redHatRosaDocsBaseUrl}/discover-rosa_explore_sts_resources_for_iam_clusters`,
+    CONFIGURE_PRIVATE_CONNECTIONS: `${redHatRosaDocsBaseUrl}/configure-configure_private_connections_for_a_private_cluster`,
+    ROSA_AWS_ACCOUNT_ASSOCIATION: `${redHatRosaDocsBaseUrl}/troubleshoot-rosa_sts_aws_requirements_creating_association`,
+    ROSA_SERVICE_ETCD_ENCRYPTION: `${redHatRosaDocsBaseUrl}/discover-rosa_review_the_service_definition#rosa-sdpolicy-security__rosa-sdpolicy-etcd-encryption`,
+    CIDR_RANGE_DEFINITIONS_ROSA: `${redHatRosaDocsBaseUrl}/plan-plan_network_capacity_and_placement_intro`,
+    CIDR_MACHINE: `${redHatRosaDocsBaseUrl}/plan-machine_cidr_description`,
+    CIDR_SERVICE: `${redHatRosaDocsBaseUrl}/plan-service_cidr_description`,
+    CIDR_POD: `${redHatRosaDocsBaseUrl}/plan-pod_cidr_description`,
+    CIDR_HOST_PREFIX: `${redHatRosaDocsBaseUrl}/plan-host_prefix_description`,
+    CONFIGURE_PROXY_URL: `${redHatRosaDocsBaseUrl}/networking-configure_a_cluster_wide_proxy_intro`,
+    ROSA_Z_STREAM: `${redHatRosaDocsBaseUrl}/discover-rosa_update_life_cycle#patch-versions`,
+    ROSA_LIFE_CYCLE: `${redHatRosaDocsBaseUrl}/discover-rosa_update_life_cycle#life-cycle-overview`,
+    ROSA_CLUSTER_AUTOSCALING: `${redHatRosaDocsBaseUrl}/optimize-understand_cluster_autoscaling_intro`,
+    ROSA_WORKER_NODE_COUNT: `${redHatRosaDocsBaseUrl}/discover-rosa_review_the_service_definition#rosa-sdpolicy-instance-types`,
+    ROSA_INSTANCE_TYPES: `${redHatRosaDocsBaseUrl}/discover-rosa_review_supported_instance_types`,
+    ROSA_SHARED_VPC: `${redHatRosaDocsBaseUrl}/install-create_a_shared_virtual_private_cloud`,
+    ROSA_ROLES_LEARN_MORE: `${redHatRosaDocsBaseUrl}/discover-rosa_explore_sts_resources_for_iam_clusters`,
+    ROSA_OIDC_LEARN_MORE: `${redHatRosaDocsBaseUrl}/discover-rosa_explore_sts_resources_for_iam_clusters#rosa-sts-oidc-requirements-for-operators`,
+    ROSA_SECURITY_GROUPS: `${redHatRosaDocsBaseUrl}/administer-rosa_creating_a_machine_pool_ocm`,
   };
 };
+
+export const docsLinks = getDocsLinks();

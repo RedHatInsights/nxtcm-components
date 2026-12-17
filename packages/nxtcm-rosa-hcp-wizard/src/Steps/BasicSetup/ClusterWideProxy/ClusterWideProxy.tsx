@@ -7,7 +7,7 @@ import { Section } from '../../../components/Section';
 import { WizFileUpload } from '../../../components/WizFields/WizFileUpload';
 import { WizTextInput } from '../../../components/WizFields/WizTextInput';
 import { FIELD_NAME } from '../../../constants';
-import { useGetDocsVersion } from '../../../constants/links';
+import { docsLinks } from '../../../constants/rawLinks';
 import { useRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { ROSAHCPCluster } from '../../../types';
 import { clusterValidationSchema } from '../../../yupSchemas';
@@ -23,10 +23,7 @@ export const ClusterWideProxy = () => {
   const isHttpsValid = !!httpsProxyValue && !httpsState.error;
   const disableNoProxyDomains = !isHttpValid && !isHttpsValid;
 
-  const clusterVersion = useWatch<ROSAHCPCluster, typeof FIELD_NAME.CLUSTER_VERSION>({
-    name: FIELD_NAME.CLUSTER_VERSION,
-  });
-  const links = useGetDocsVersion(clusterVersion);
+  const links = docsLinks;
 
   return (
     <Section label={cw.sectionLabel} description={cw.intro}>

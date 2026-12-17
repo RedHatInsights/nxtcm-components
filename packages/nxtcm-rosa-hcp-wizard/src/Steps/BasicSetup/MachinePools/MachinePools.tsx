@@ -7,7 +7,7 @@ import { FieldWrapper } from '../../../components/FieldWrapper';
 import { Section } from '../../../components/Section';
 import { WizCheckbox, WizNumberInput, WizSelect } from '../../../components/WizFields';
 import { FIELD_NAME } from '../../../constants';
-import { useGetDocsVersion } from '../../../constants/links';
+import { docsLinks } from '../../../constants/rawLinks';
 import { useRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import type { ROSAHCPCluster, ROSAHCPWizardData, VPCRefetchArgs } from '../../../types';
 import { getAutoscalingMaxNodes } from '../../../utilities/getAutoscalingMaxNodes';
@@ -50,7 +50,7 @@ export const MachinePools = (props: MachinePoolsProps) => {
   const maxAutoscalingNodes = getAutoscalingMaxNodes(clusterVersion);
   const isComputeCountHidden = useIsFieldHidden(FIELD_NAME.NODES_COMPUTE);
 
-  const links = useGetDocsVersion(clusterVersion);
+  const links = docsLinks;
 
   const selectedVPC = useMemo(
     () => resolveSelectedVpc(selectedVpcRaw, vpcList.data),

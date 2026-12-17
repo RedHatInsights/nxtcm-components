@@ -16,8 +16,8 @@ import { checkAccessibility } from './test-helpers';
 const { createCluster, submitError: submitErrorStrings, wizard } = defaultRosaHcpWizardStrings;
 const ERROR_MESSAGE = 'There has been an error creating the cluster';
 
-const rosaDocsBase = (version: string): string =>
-  `https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/${version}/html`;
+const rosaDocsBase =
+  'https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/';
 
 async function requiredBox(
   locator: Locator
@@ -569,12 +569,12 @@ test.describe('ROSAHCPWizardBody', () => {
       .toBe(editedYaml);
   });
 
-  test.describe('docsVersions prop — versioned docs links', () => {
+  test.describe('current documentation links', () => {
     const { details, autoscaling } = defaultRosaHcpWizardStrings;
 
     /**
      * Selects a version from the OpenShift version typeahead dropdown,
-     * then navigates to the Machine pool step where a versioned docs link
+     * then navigates to the Machine pool step where a docs link
      * is directly visible in the autoscaling helper text.
      */
     async function selectVersionAndGoToMachinePool(
@@ -590,7 +590,7 @@ test.describe('ROSAHCPWizardBody', () => {
       await component.getByRole('button', { name: wizard.stepLabels.machinePools }).click();
     }
 
-    test('should use v4 docs links when v5 is not in docsVersions and a v5 cluster version is selected', async ({
+    test('should use current docs links when a v5 cluster version is selected', async ({
       mount,
       page,
     }) => {
@@ -604,50 +604,7 @@ test.describe('ROSAHCPWizardBody', () => {
       const autoscaleLink = component.getByRole('link', {
         name: autoscaling.learnMoreAutoscaling,
       });
-      await expect(autoscaleLink).toHaveAttribute(
-        'href',
-        expect.stringContaining(rosaDocsBase('4'))
-      );
-    });
-
-    test('should use v5 docs links when docsVersions includes 5 and a v5 cluster version is selected', async ({
-      mount,
-      page,
-    }) => {
-      const component = await mount<typeof RosaHcpWizardBodyMount>(
-        'nxtcm-rosa-hcp-wizard/ROSAHCPWizardBody/RosaHcpWizardBodyMount',
-        { enableAllWizardNavSteps: true, docsVersions: ['4', '5'] }
-      );
-
-      await selectVersionAndGoToMachinePool(component, page, 'OpenShift 5.21.8');
-
-      const autoscaleLink = component.getByRole('link', {
-        name: autoscaling.learnMoreAutoscaling,
-      });
-      await expect(autoscaleLink).toHaveAttribute(
-        'href',
-        expect.stringContaining(rosaDocsBase('5'))
-      );
-    });
-
-    test('should use v4 docs links when docsVersions includes both 4 and 5 and a v4 cluster version is selected', async ({
-      mount,
-      page,
-    }) => {
-      const component = await mount<typeof RosaHcpWizardBodyMount>(
-        'nxtcm-rosa-hcp-wizard/ROSAHCPWizardBody/RosaHcpWizardBodyMount',
-        { enableAllWizardNavSteps: true, docsVersions: ['4', '5'] }
-      );
-
-      await selectVersionAndGoToMachinePool(component, page, 'OpenShift 4.12.0');
-
-      const autoscaleLink = component.getByRole('link', {
-        name: autoscaling.learnMoreAutoscaling,
-      });
-      await expect(autoscaleLink).toHaveAttribute(
-        'href',
-        expect.stringContaining(rosaDocsBase('4'))
-      );
+      await expect(autoscaleLink).toHaveAttribute('href', expect.stringContaining(rosaDocsBase));
     });
   });
 });

@@ -3,7 +3,6 @@ import { useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { ROSAHCPWizardBody } from './ROSAHCPWizardBody';
-import { DocsVersionProvider } from './ROSAHCPWizardDocsVersionProvider';
 import { RosaHcpWizardValidationProvider } from './rosaHcpWizardValidationContext';
 import { useRosaHcpWizardValidators } from './stringsProvider/RosaHcpWizardStringsContext';
 import type { ROSAHCPCluster, RosaHCPWizardProps } from './types';
@@ -24,14 +23,12 @@ export function RosaHcpWizardFormProvider(props: RosaHCPWizardProps) {
   });
 
   return (
-    <DocsVersionProvider docsVersions={props?.docsVersions}>
-      <WizardConfigProvider config={config}>
-        <FormProvider {...methods}>
-          <RosaHcpWizardValidationProvider>
-            <ROSAHCPWizardBody {...restProps} />
-          </RosaHcpWizardValidationProvider>
-        </FormProvider>
-      </WizardConfigProvider>
-    </DocsVersionProvider>
+    <WizardConfigProvider config={config}>
+      <FormProvider {...methods}>
+        <RosaHcpWizardValidationProvider>
+          <ROSAHCPWizardBody {...restProps} />
+        </RosaHcpWizardValidationProvider>
+      </FormProvider>
+    </WizardConfigProvider>
   );
 }

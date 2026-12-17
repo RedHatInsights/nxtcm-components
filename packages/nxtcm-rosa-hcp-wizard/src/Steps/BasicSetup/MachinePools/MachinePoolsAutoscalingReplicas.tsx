@@ -4,7 +4,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import ExternalLink from '../../../components/ExternalLink';
 import { WizNumberInput } from '../../../components/WizFields';
 import { FIELD_NAME } from '../../../constants';
-import { useGetDocsVersion } from '../../../constants/links';
+import { docsLinks } from '../../../constants/rawLinks';
 import { useRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import type { ROSAHCPCluster } from '../../../types';
 import { clusterValidationSchema, minReplicasSchema } from '../../../yupSchemas';
@@ -13,11 +13,7 @@ const minReplicasUiMin = minReplicasSchema.getDefault() as number;
 
 function AutoscalingReplicasLabelHelp({ helpText }: { helpText: string }) {
   const a = useRosaHcpWizardStrings().autoscaling;
-  const clusterVersion =
-    useWatch<ROSAHCPCluster, typeof FIELD_NAME.CLUSTER_VERSION>({
-      name: FIELD_NAME.CLUSTER_VERSION,
-    }) ?? '';
-  const links = useGetDocsVersion(clusterVersion);
+  const links = docsLinks;
   return (
     <>
       {helpText}{' '}

@@ -8,8 +8,7 @@ import { Radio } from '../../../components/Fields/RadioGroup';
 import { Section } from '../../../components/Section';
 import { WizRadioGroup } from '../../../components/WizFields/WizRadioGroup';
 import { FIELD_NAME, STEP_IDS } from '../../../constants';
-import { useGetDocsVersion } from '../../../constants/links';
-import { securityLinks } from '../../../constants/rawLinks';
+import { docsLinks, securityLinks } from '../../../constants/rawLinks';
 import { useRosaHcpWizardStrings } from '../../../stringsProvider/RosaHcpWizardStringsContext';
 import { ClusterUpgrade, type ROSAHCPCluster } from '../../../types';
 import { clusterValidationSchema } from '../../../yupSchemas';
@@ -23,7 +22,7 @@ export const ClusterUpdates = () => {
     name: FIELD_NAME.CLUSTER_VERSION,
   });
 
-  const links = useGetDocsVersion(clusterVersion);
+  const links = docsLinks;
 
   return (
     <Section label={cu.sectionLabel}>

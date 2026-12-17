@@ -8,7 +8,6 @@ import { Form } from '@patternfly/react-core/dist/dynamic/components/Form';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { withRosaCt } from '../../../components/WizFields/wizFieldCtSpecHelpers';
-import { DocsVersionProvider } from '../../../ROSAHCPWizardDocsVersionProvider';
 import { defaultRosaHcpWizardValidatorStrings } from '../../../stringsProvider/rosaHcpWizardStrings.defaults';
 import {
   makeDefaultRosaHcpCtWizardData,
@@ -56,15 +55,12 @@ const DEFAULT_ROSA_HCP_CT_FORM_VALUES: Partial<ROSAHCPCluster> = {
 
 export type ClusterWideProxyMountProps = {
   defaultValues?: Partial<ROSAHCPCluster>;
-  /** Published docs majors supplied to DocsVersionProvider (defaults to `[]`). */
-  docsVersions?: string[];
 };
 
 const CT_WIZARD_DATA = makeDefaultRosaHcpCtWizardData();
 
 export const ClusterWideProxyMount: React.FC<ClusterWideProxyMountProps> = ({
   defaultValues = {},
-  docsVersions,
 }) => {
   const resolver = useMemo(
     () => createClusterValidationResolver(defaultRosaHcpWizardValidatorStrings),
@@ -78,13 +74,11 @@ export const ClusterWideProxyMount: React.FC<ClusterWideProxyMountProps> = ({
   });
 
   return withRosaCt(
-    <DocsVersionProvider docsVersions={docsVersions}>
-      <FormProvider {...methods}>
-        <Form>
-          <WizardFieldMetaChangeEffectsCtHarness wizardData={CT_WIZARD_DATA} />
-          <ClusterWideProxy />
-        </Form>
-      </FormProvider>
-    </DocsVersionProvider>
+    <FormProvider {...methods}>
+      <Form>
+        <WizardFieldMetaChangeEffectsCtHarness wizardData={CT_WIZARD_DATA} />
+        <ClusterWideProxy />
+      </Form>
+    </FormProvider>
   );
 };

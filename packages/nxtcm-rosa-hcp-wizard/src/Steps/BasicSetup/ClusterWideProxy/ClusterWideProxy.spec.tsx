@@ -35,45 +35,17 @@ test.describe('ClusterWideProxy (ROSA HCP)', () => {
     await expect(component.getByText(cw.learnMoreLink)).toBeVisible();
   });
 
-  test.describe('ClusterWideProxy — versioned docs link', () => {
-    const proxyDocsHref = (docsVersion: string): string =>
-      `https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/${docsVersion}/html/ovn-kubernetes_network_plugin/configuring-a-cluster-wide-proxy`;
-    const docsVersionCases = [
-      { clusterVersion: '4.16.2', docsVersion: '4', reason: 'published major' },
-      { clusterVersion: '5.1.0', docsVersion: '4', reason: 'unpublished major falls back' },
-    ] as const;
-    for (const { clusterVersion, docsVersion, reason } of docsVersionCases) {
-      test(`should link to OpenShift ${docsVersion} docs when cluster version is ${clusterVersion} (${reason})`, async ({
-        mount,
-      }) => {
-        const component = await mount<typeof ClusterWideProxyMount>(
-          'nxtcm-rosa-hcp-wizard/Steps/BasicSetup/ClusterWideProxy/ClusterWideProxy/ClusterWideProxyMount',
-          { defaultValues: { cluster_version: clusterVersion } }
-        );
-        const link = component.getByRole('link', { name: cw.learnMoreLink });
-        await expect(link).toHaveAttribute('href', proxyDocsHref(docsVersion));
-      });
-    }
+  test.describe('ClusterWideProxy — current docs link', () => {
+    const proxyDocsHref =
+      'https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/networking-configure_a_cluster_wide_proxy_intro';
 
-    const bothPublishedCases = [
-      { clusterVersion: '4.16.2', docsVersion: '4' },
-      { clusterVersion: '5.1.0', docsVersion: '5' },
-    ] as const;
-    for (const { clusterVersion, docsVersion } of bothPublishedCases) {
-      test(`should link to OpenShift ${docsVersion} docs when both v4 and v5 are published and cluster version is ${clusterVersion}`, async ({
-        mount,
-      }) => {
-        const component = await mount<typeof ClusterWideProxyMount>(
-          'nxtcm-rosa-hcp-wizard/Steps/BasicSetup/ClusterWideProxy/ClusterWideProxy/ClusterWideProxyMount',
-          {
-            defaultValues: { cluster_version: clusterVersion },
-            docsVersions: ['4', '5'],
-          }
-        );
-        const link = component.getByRole('link', { name: cw.learnMoreLink });
-        await expect(link).toHaveAttribute('href', proxyDocsHref(docsVersion));
-      });
-    }
+    test('should link to current ROSA docs', async ({ mount }) => {
+      const component = await mount<typeof ClusterWideProxyMount>(
+        'nxtcm-rosa-hcp-wizard/Steps/BasicSetup/ClusterWideProxy/ClusterWideProxy/ClusterWideProxyMount'
+      );
+      const link = component.getByRole('link', { name: cw.learnMoreLink });
+      await expect(link).toHaveAttribute('href', proxyDocsHref);
+    });
   });
 
   test('should render the configure at least 1 field alert', async ({ mount }) => {
