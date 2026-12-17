@@ -33,7 +33,7 @@ npm run test:e2e -- playwright/e2e/rosa-wizard.spec.ts
 npm run test:e2e:firefox    # also test:e2e:webkit, test:e2e:all-browsers
 ```
 
-Native E2E runs exclude `*-visual.spec.ts` files. See [Visual comparisons](../../CONTRIBUTING.md#visual-comparisons) for container setup and commands.
+Native E2E runs exclude `*-visual.spec.ts` files. To reproduce a visual failure, use the [container commands in Visual comparisons](../../CONTRIBUTING.md#visual-comparisons) and set `PLAYWRIGHT_BROWSER` to the browser from the failing CI job.
 
 ## visual regression coverage
 
