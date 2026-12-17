@@ -21,7 +21,7 @@ always add a comment with the human-readable version after the SHA.
 ## contracts to preserve when changing the test matrix
 
 - Keep the stable required check names and make each summary check wait for every leg. See [CI](../../.github/workflows/ci.yml) for the current matrix.
-- Compare screenshot baselines only on Chromium.
+- Keep visual comparisons in every containerized E2E matrix leg, using browser-specific baselines. Preserve E2E report and screenshot artifact uploads on failure so regressions can be diagnosed.
 - Keep extra browser legs out of the coverage contract. The canonical `test-coverage-data` artifact is consumed by EPD; do not double-count browser results.
 - Coordinate CT job and artifact name changes with the [triage workflow](../../.github/workflows/ct-triage-comment.yml) and its [parser](../../utils/ct-triage-comment.mjs). Missing reports must not count as passing. Keep a single comment per PR and do not let old runs overwrite results for the current head.
 

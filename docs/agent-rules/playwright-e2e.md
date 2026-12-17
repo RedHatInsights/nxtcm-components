@@ -41,7 +41,7 @@ See the [visual spec](../../playwright/e2e/rosa-wizard-visual.spec.ts) for curre
 
 Generate baselines only in the pinned container. Inspect every added or changed PNG
 under `playwright/e2e/rosa-wizard-visual.spec.ts-snapshots/` before committing, then
-rerun the comparison without updating the baselines. Investigate unexpected differences
+rerun the comparison with the same browser, without updating the baselines. Investigate unexpected differences
 using the HTML report and actual/expected/diff images; do not regenerate baselines
 just to clear a failure.
 
