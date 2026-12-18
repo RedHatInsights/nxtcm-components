@@ -2,8 +2,11 @@
 
 reference for Playwright CT/E2E runs, Istanbul coverage, and common failure modes.
 
+For Vitest unit coverage, see [Test layers](../../CONTRIBUTING.md#test-layers).
+
 ## configuration files
 
+- `vitest.config.ts` — unit test and V8 coverage configuration
 - `playwright-ct.config.ts` — CT config and gallery server (port 3100)
 - `playwright-e2e.config.ts` — E2E config and E2E app server (port 3200)
 - `playwright/shared-config.ts` — settings both configs share (CI retries, workers, reporter)
