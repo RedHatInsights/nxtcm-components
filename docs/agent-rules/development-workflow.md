@@ -4,23 +4,20 @@ Practical rules for day-to-day development: validation, targeted test runs, PR c
 
 ## Mandatory Validation Checklist
 
-**Never claim a task is complete without running all of these:**
+For code changes, run the agent validation commands from the repo root before reporting the work ready:
 
 ```bash
-# 1. TypeScript compilation
 npm run build
-
-# 2. Linting (must be zero errors)
 npm run lint
-
-# 3. Unit tests and Playwright component tests
 npm run test:all:quiet
-
-# 4. E2E tests (runs separately from `test:all:quiet`)
 npm run test:e2e
 ```
 
-All four **must** pass with exit code 0. Any failure means the work is not done.
+Use `test:all:quiet` rather than `test:all` to reduce Playwright log noise in the agent's context. It still runs Vitest, ESLint rule tests, and Chromium component tests. E2E runs separately.
+
+For prose-only Markdown changes, review the diff and verify affected links and anchors. Skip local build, lint, and application tests. For executable docs or references checked by tests, run the relevant check instead. This does not change what CI runs.
+
+Report what actually ran and what did not; don't claim a skipped check passed.
 
 ### Critical: Failure Ownership Rule
 
@@ -28,7 +25,7 @@ All four **must** pass with exit code 0. Any failure means the work is not done.
 
 Don't assume failures are "pre-existing" because you didn't modify those files. Your changes break files you didn't touch (changed props break consumers, removed exports break importers, type changes break dependents).
 
-**Don't rationalize failures ("deps issues", "env problems"). To verify ownership, run the full validation checklist on the base branch (main)**. 
+**Don't assume a failure predates the change.** To verify, run the relevant failing check on the PR's base branch under the same conditions, without disturbing local work.
 
 Base passes + your branch fails → you broke it, fix it. Base also fails → document in Jira before proceeding.
 
@@ -38,44 +35,10 @@ Base passes + your branch fails → you broke it, fix it. Base also fails → do
 
 ### Targeted runs (fast iteration)
 
-Use these to iterate on a single file or component without running the full suite:
-
-```bash
-# Unit test — single file (Vitest)
-npm test -- packages/nxtcm-rosa-hcp-wizard/src/yupSchemas/yupSchemas.test.ts
-
-# Unit test — pattern match (runs all matching files)
-npm test -- Footer
-
-# Component test — single spec (Playwright CT)
-npm run test:ct -- packages/nxtcm-rosa-hcp-wizard/src/Footer/RosaHcpWizardFooter.spec.tsx
-
-# Component test — pattern match by file/directory name
-npm run test:ct -- Footer
-
-# Component test — grep by test title
-npm run test:ct -- --grep "should render"
-
-# Component test — another engine, or all three (local default is Chromium)
-npm run test:ct:firefox
-npm run test:ct:webkit
-npm run test:ct:all-browsers
-
-# Lint — single file
-npm run lint -- packages/nxtcm-rosa-hcp-wizard/src/Footer/RosaHcpWizardFooter.tsx
-
-```
-
-For final validation before pushing, use `npm run test:all:quiet` and `npm run test:e2e`.
-
-Local CT and E2E scripts run Chromium only; CI also runs Firefox and WebKit on React 19. If CI fails on one of them, reproduce it with `npm run test:ct:firefox` / `test:ct:webkit` (and `test:e2e:firefox` / `test:e2e:webkit`); install missing engines with `npx playwright install`. `npm run test:ct -- --project=…` does not narrow the run (the script's own `--project` is combined with yours), so use those scripts.
+Use [targeted runs](../../CONTRIBUTING.md#running-specific-tests) while iterating. For an engine-specific failure, use the matching [browser command](../../CONTRIBUTING.md#browser-coverage).
 
 ---
 
 ## PRs rules
 
-When opening a PR, always follow the template located at `.github/pull_request_template.md`.
-
-The PR title should follow the pattern: "[Jira code] Jira ticket title", for example "[FCN-123] Fix indentation issue".
-
-If the PR is only covering part of the implementation of the ticket, you can replace the Jira ticket title with something reflecting the PR content.
+Follow [Opening the PR](../../CONTRIBUTING.md#opening-the-pr) for the template and title convention.

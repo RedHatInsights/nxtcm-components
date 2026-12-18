@@ -34,7 +34,7 @@ async function expectTextEquivalents(page: Page, view: DisplayView): Promise<voi
 /**
  * Display-setting checks run against every representative view. Specs register one
  * test per (view, check) so results stay attributed to the spec file.
- * Coverage matrix and documented exceptions: docs/accessibility/display-coverage.md
+ * Accessibility testing and known limitations: docs/accessibility-testing.md
  */
 export const displayChecks: Record<
   string,

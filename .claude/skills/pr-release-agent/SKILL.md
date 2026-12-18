@@ -139,18 +139,7 @@ Fill every section using **`AUTHOR_EMAIL`-scoped commits and patches**, **plus**
 
 #### Title generation
 
-Generate a concise PR title following this pattern:
-
-```
-[TICKET-ID] <type>(<scope>): <short summary>
-```
-
-Base the title on **your** scoped work only (commits by `AUTHOR_EMAIL` + unstaged/staged edits).
-
-- `TICKET-ID`: the extracted Jira ID; omit if none found
-- `type`: feat | fix | refactor | test | docs | chore | perf | style
-- `scope`: affected component or area (e.g. `RosaWizard`, `build`)
-- `short summary`: imperative mood, max ~60 chars
+Follow [Opening the PR](../../../CONTRIBUTING.md#opening-the-pr). Base the title on the scoped work only (commits by `AUTHOR_EMAIL` and intended local edits).
 
 
 ### Step 3 — Save the draft
@@ -159,16 +148,7 @@ Write the filled-out template to `pr_draft.md` in the workspace root.
 
 ### Step 4 — Validate
 
-Run the repository's mandatory validation commands. **Stop the release process and do not proceed to Step 5 if any command fails.**
-
-```bash
-npm run build
-npm run lint
-npm run test:all:quiet
-npm run test:e2e
-```
-
-All four must exit with code 0. Any failure means the branch is not ready to release.
+Follow the [agent validation checklist](../../../docs/agent-rules/development-workflow.md#mandatory-validation-checklist) for the changes in scope. Stop before staging if a required check fails.
 
 ### Step 5 — Stage and commit
 

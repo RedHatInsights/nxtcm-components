@@ -40,17 +40,7 @@ npm ci
 
 ### Verify everything works
 
-run all five checks before starting any work:
-
-```bash
-npm run lint            # eslint — check only, no auto-fix
-npm run type-check      # tsc --noEmit
-npm run test:all        # vitest + playwright CT
-npm run build           # builds both workspace packages
-npm run prettier:check  # formatting — CI enforces this
-```
-
-if all five pass, you're good to go.
+For a new development setup, use the [pre-PR checks](#before-opening-a-pr) to verify the toolchain. For prose-only work, follow the documentation checks there instead.
 
 ---
 
@@ -61,7 +51,7 @@ if all five pass, you're good to go.
 | dashboard widget (card, chart, panel)  | `packages/nxtcm-dashboard/src/`       |
 | ROSA wizard step, field, or validation | `packages/nxtcm-rosa-hcp-wizard/src/` |
 
-new features go into the workspace packages. the root `src/` is legacy and currently empty, do not target it for new work.
+new components go into the workspace packages. the root `src/` contains the Storybook introduction, not library code.
 
 ### File structure
 
@@ -116,7 +106,7 @@ the `.husky/pre-commit` hook runs two steps in order before every commit (instal
 1. `npx lint-staged` runs eslint and prettier on staged files only.
 2. `npm run type-check` runs `tsc --noEmit` across the whole workspace, not just staged files.
 
-if either step fails, the commit is blocked. see [docs/HUSKY_SETUP.md](docs/HUSKY_SETUP.md) for details and troubleshooting.
+if either step fails, the commit is blocked. if the hook is missing, run `npm run prepare`. to reproduce a failure, run `npx lint-staged` against your staged files (it may reformat them) or run `npm run type-check` for workspace-wide type errors. see [`.husky/pre-commit`](.husky/pre-commit) and the `lint-staged` settings in [`package.json`](package.json) for the exact commands.
 
 ---
 
@@ -205,6 +195,8 @@ There is no default `playwright.config.ts`, so direct `npx playwright test` call
 - test behavior, not implementation details
 - cover: happy path, loading state, error state, empty state, user interactions
 
+For UI changes that affect layout, theme, or keyboard interaction, see [Accessibility testing](docs/accessibility-testing.md) for manual checks and known limitations.
+
 ### Visual comparisons
 
 Screenshot baselines are shared across host operating systems. Generate and compare them
@@ -218,13 +210,19 @@ enables these specs for both visual-only runs and the full E2E suite (`--all`).
 Start Docker or rootless Podman, then run:
 
 ```bash
-npm run test:visual                 # compare all 17 visual scenarios (Chromium)
+npm run test:visual                 # compare screenshots against committed baselines
 npm run test:visual:update          # regenerate intentional changes
 npm run test:e2e:container          # all E2E tests, including screenshots
+```
+
+To generate an HTML report for a visual comparison, run `npm run test:visual -- --reporter=list,html`.
+
+Chromium is the default. Set `PLAYWRIGHT_BROWSER=firefox` or `webkit` to compare or
+update that browser's baselines:
+
+```bash
 PLAYWRIGHT_BROWSER=firefox npm run test:visual
-PLAYWRIGHT_BROWSER=webkit npm run test:visual
 PLAYWRIGHT_BROWSER=firefox npm run test:visual:update
-PLAYWRIGHT_BROWSER=webkit npm run test:visual:update
 ```
 
 The runner prefers Docker and falls back to Podman. Set `CONTAINER_ENGINE=podman` or
@@ -233,14 +231,12 @@ through the container runtime's emulation support; on Apple Silicon this must be
 (see [Apple Silicon (macOS)](#apple-silicon-macos)).
 
 Dependencies are installed inside the image; host `node_modules` is not used or changed.
-Baselines remain in the spec's `*-snapshots/` directory, using `-e2e-chromium.png`,
-`-e2e-firefox.png`, and `-e2e-webkit.png` names without OS suffixes. Each browser compares
-the same 17 scenarios against its own baselines. Reports and expected/actual/diff PNGs are written to `playwright-report/`
-and `test-results/`. Comparison runs mount the baselines read-only. CI never creates
-or updates them; commit regenerated images after reviewing the changes.
+Baselines remain in the spec's `*-snapshots/` directory, with a separate set for each browser.
+Comparison runs mount the baselines read-only. CI never creates or updates them; commit
+regenerated images after reviewing the changes.
 
-CI runs Chromium on React 18 and 19, plus Firefox and WebKit on React 19. Every matrix
-leg includes visual comparisons and must pass the required E2E check. To reproduce a matrix run:
+Every CI E2E leg includes visual comparisons: Chromium on React 18 and 19, and Firefox
+and WebKit on React 19. To reproduce a matrix leg:
 
 ```bash
 PLAYWRIGHT_REACT_VERSION=18 npm run test:e2e:container
@@ -249,18 +245,10 @@ PLAYWRIGHT_REACT_VERSION=19 PLAYWRIGHT_BROWSER=firefox npm run test:e2e:containe
 PLAYWRIGHT_REACT_VERSION=19 PLAYWRIGHT_BROWSER=webkit npm run test:e2e:container
 ```
 
-After a CI failure, open the run's **Artifacts** section and download
-`playwright-report-react-<version>-<browser>`. It contains the HTML report in
-`playwright-report/` and the raw expected, actual, and diff PNGs under `test-results/`.
-Artifacts are uploaded even when tests fail and are retained for seven days. Open
-the extracted HTML report with `npx playwright show-report <path>/playwright-report`.
-
-The image already includes all three engines. Set `PLAYWRIGHT_BROWSER=firefox` or `webkit` (default
-`chromium`) to run the E2E specs on another engine in it, as the CI matrix legs do:
-
-```bash
-PLAYWRIGHT_BROWSER=firefox npm run test:e2e:container
-```
+After a CI failure, download `playwright-report-react-<version>-<browser>` from the
+workflow run's **Artifacts** section. It contains the HTML report in `playwright-report/`
+and the expected, actual, and diff PNGs in `test-results/`. Reports are retained for seven days.
+To open an extracted report, run `npx playwright show-report <path>/playwright-report`.
 
 The image pins Node and Playwright in `playwright/visual.Dockerfile`. When upgrading
 Playwright, update its image version to match `package-lock.json` and regenerate the
@@ -337,45 +325,7 @@ both paths are deployed atomically as one combined site so neither overwrites th
 
 ### Writing stories
 
-use CSF3 format (the only format used here):
-
-```tsx
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MyComponent } from './MyComponent';
-
-const meta: Meta<typeof MyComponent> = {
-  title: 'Components/Dashboard/MyComponent',
-  component: MyComponent,
-  tags: ['autodocs'],
-};
-export default meta;
-type Story = StoryObj<typeof MyComponent>;
-
-export const Default: Story = {
-  args: { title: 'Example' },
-};
-```
-
-### Public vs internal visibility & title conventions
-
-| Kind | Package / Type | Title pattern | Tags | Visibility |
-| --- | --- | --- | --- | --- |
-| **Public** (exported from package `index.ts`) | dashboard widgets | `Components/Dashboard/<Name>` | `['autodocs']` | Local dev, static build, GitHub Pages |
-| **Public** | full wizard | `Wizards/RosaHCPWizard` | `['autodocs']` | Local dev, static build, GitHub Pages |
-| **Internal** | wizard base fields | `Internal/Form Elements/<Name>` | `['autodocs', 'internal']` | Local sidebar; hidden on build/Pages (direct URL opens) |
-| **Internal** | wizard connected fields | `Internal/Form Elements/Connected Form Elements/<Name>` | `['autodocs', 'internal']` | Local sidebar; hidden on build/Pages (direct URL opens) |
-| **Internal** | dashboard subcomponents | `Internal/Dashboard/<Name>` | `['autodocs', 'internal']` | Local sidebar; hidden on build/Pages (direct URL opens) |
-
-Every story file must export a `Default` story. Add `Loading`, `Error`, and `Empty` stories for components that handle those states. Non-UI elements (hooks, schemas, utilities, contexts) never get stories.
-
-### Verification
-
-after writing a story, open it in the browser and verify it renders in both light and dark mode. check that controls work and the autodocs page generates correctly.
-
-```bash
-npm run build-storybook:internal  # static build with internal stories in sidebar (debug only)
-npm run storybook:assert-public   # assert static build index contains all required public stories
-```
+See the [Storybook conventions](docs/agent-rules/storybook.md) for when to add stories, public vs. internal visibility, and what to verify before review.
 
 ---
 
@@ -383,13 +333,15 @@ npm run storybook:assert-public   # assert static build index contains all requi
 
 ### Before opening a PR
 
-run all six checks and make sure they pass:
+for Markdown-only prose and link changes, review the diff and verify changed links and anchors. You do not need to run build, lint, or application tests locally for prose-only changes; CI still runs its configured checks. Run the relevant checks for executable docs such as Storybook MDX or references guarded by tests, such as the wizard localization catalog.
+
+for code changes, run these checks and make sure they pass:
 
 ```bash
 npm run lint
 npm run type-check
-npm run test:all        # vitest + CT (not E2E)
-npm run test:e2e        # E2E separately
+npm run test:all        # Vitest, ESLint rule tests, and Chromium component tests
+npm run test:e2e        # Chromium E2E, without visual comparisons
 npm run build
 npm run prettier:check  # formatting
 ```
@@ -403,6 +355,8 @@ npm run allthethings
 ### Opening the PR
 
 use the [PR template](.github/pull_request_template.md) — it will auto-populate when you create the PR. fill in all sections; don't delete the template or replace it with your own format.
+
+use `[Jira code] Jira ticket title` when there is a ticket. If the PR covers only part of it, use a title that describes the PR instead of the full ticket. Omit the prefix when there is no ticket.
 
 ```bash
 git push -u origin HEAD

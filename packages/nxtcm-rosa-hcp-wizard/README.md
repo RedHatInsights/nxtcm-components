@@ -80,18 +80,18 @@ To help with that, the package exports a few schema-library-agnostic helpers for
 - `findLineForPath(content, instancePath)` — resolves a JSON-pointer-style path to a line number within a single document.
 - `yamlExceptionToValidationError(error, lineOffset?)` — converts a caught `js-yaml` parse exception into a `ValidationError`.
 
-See `createTemplateBasedGenerator` in the test fixtures for a full reference implementation that pairs these with Ajv (one compiled validator per resource `kind`) — that file itself isn't published, but the pattern is meant to be adapted, e.g. with whatever JSON schema validation library the consuming app already uses.
+See `createTemplateBasedGenerator` in the test fixtures for a reference implementation that pairs these with Ajv (one compiled validator per resource `kind`). The fixture isn't published; adapt the pattern to the schema validator your application uses.
 
 ## Usage
+
+The example uses a stub generator to show where it plugs in. A real integration must render the resources it will submit and validate each document; returning `[]` unconditionally does not validate anything.
+
+`onSubmit` receives a YAML string, whether it was generated from the form or edited in the YAML editor.
 
 ```tsx
 import '@redhat-cloud-services/nxtcm-rosa-hcp-wizard/index.css';
 import { RosaHCPWizard } from '@redhat-cloud-services/nxtcm-rosa-hcp-wizard';
-import type {
-  ROSAHCPCluster,
-  ROSAHCPWizardData,
-  YamlResourceGenerator,
-} from '@redhat-cloud-services/nxtcm-rosa-hcp-wizard';
+import type { ROSAHCPWizardData, YamlResourceGenerator } from '@redhat-cloud-services/nxtcm-rosa-hcp-wizard';
 
 const resourceGenerator: YamlResourceGenerator = {
   renderYaml: (formValues) => JSON.stringify(formValues, null, 2),
@@ -104,8 +104,8 @@ export const CreateClusterWizard = ({ wizardData }: { wizardData: ROSAHCPWizardD
     title="Create ROSA HCP cluster"
     wizardData={wizardData}
     resourceGenerator={resourceGenerator}
-    onSubmit={async (cluster: ROSAHCPCluster) => {
-      // host app calls its cluster creation API
+    onSubmit={async (yamlString: string) => {
+      // Send yamlString to the host application's cluster creation API.
     }}
     onCancel={() => {
       // host app handles navigation

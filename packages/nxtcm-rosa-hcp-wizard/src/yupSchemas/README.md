@@ -8,28 +8,27 @@ Type definitions live in [`types.ts`](./types.ts). Read meta at runtime with [`r
 
 ## Declaring metadata
 
-Attach metadata to a field schema and type-check it with `satisfies WizardFieldMeta`:
+Attach metadata to a field schema with `.meta({ ... } satisfies WizardFieldMeta)`. This example shows how [`regionSchema`](./detailsFields.ts) uses the region metadata constants (`YUP.DETAILS.REGION_SCHEMA.META` in [`constants.ts`](./constants.ts)) without redefining its dependencies:
 
 ```ts
-import { STEP_IDS } from '../constants';
-import type { WizardFieldMeta } from './types';
+import { YUP } from './constants';
 import { rosaRequiredStringField } from './helpers';
+import type { WizardFieldMeta } from './types';
+
+const meta = YUP.DETAILS.REGION_SCHEMA.META;
 
 export const regionSchema = rosaRequiredStringField().meta({
-    id: 'region',
-    labelKey: 'details.regionLabel',
-    placeholderKey: 'details.regionPlaceholder',
-    stepId: STEP_IDS.DETAILS,
-    fieldType: 'select',
-    optionsWizardDataResource: 'regions',
-    reconcileValueWithOptions: true,
-    noEditAfterSubmit: true,
-    resetsFieldsToDefaultOnChange: ['selected_vpc', 'machine_pools_subnets'],
-    refetchesResourcesOnChange: [
-      { resource: 'vpcList' },
-      { resource: 'machineTypes', argFromField: 'region' },
-    ],
-  } satisfies WizardFieldMeta);
+  id: meta.ID,
+  labelKey: meta.LABEL_KEY,
+  placeholderKey: meta.PLACEHOLDER_KEY,
+  stepId: meta.STEP_ID,
+  fieldType: meta.FIELD_TYPE,
+  noEditAfterSubmit: meta.NO_EDIT_AFTER_SUBMIT,
+  optionsWizardDataResource: meta.OPTIONS_WIZARD_DATA_RESOURCE,
+  reconcileValueWithOptions: meta.RECONCILE_VALUE_WITH_OPTIONS,
+  resetsFieldsToDefaultOnChange: meta.RESETS_FIELDS_TO_DEFAULT_ON_CHANGE,
+  refetchesResourcesOnChange: meta.REFETCHES_RESOURCES_ON_CHANGE,
+} satisfies WizardFieldMeta);
 ```
 
 **Conventions**
@@ -111,16 +110,34 @@ When a **source field** changes, [`useWizardFieldMetaChangeEffects`](../fieldMet
 
 **`refetchesResourcesOnChange` entry**
 
-```ts
-// No-arg fetch (e.g. reload VPC list after region change)
-{ resource: 'vpcList' }
+These are separate examples of the supported entry shapes, not a single list of effects:
 
-// Fetch with an argument taken from another form field
-{ resource: 'machineTypes', argFromField: 'region' }
-{ resource: 'roles', argFromField: 'associated_aws_id' }
+```ts
+import type { WizardResourceRefetchOnChange } from './types';
+
+// No arguments (illustrative; not a region-change effect).
+const reloadVersions = { resource: 'versions' } satisfies WizardResourceRefetchOnChange;
+
+// A single string from a form field.
+const reloadRoles = {
+  resource: 'roles',
+  argFromField: 'associated_aws_id',
+} satisfies WizardResourceRefetchOnChange;
+
+// An argument object: map each argument key to its source form field.
+const reloadVpcList = {
+  resource: 'vpcList',
+  argsFromFields: {
+    account_id: 'associated_aws_id',
+    role_arn: 'installer_role_arn',
+    region: 'region',
+  },
+} satisfies WizardResourceRefetchOnChange;
 ```
 
-Refetch runs when the source value changes to a non-empty string (or on any change after the first value). If `argFromField` is set, refetch is skipped until that argument field has a usable string value.
+For the full region-change configuration, including `machineTypes`, see `YUP.DETAILS.REGION_SCHEMA.META` in [`constants.ts`](./constants.ts).
+
+If the previous value is `undefined`, a refetch is attempted only when the new value is a non-empty string. Otherwise, an unchanged value does not trigger a refetch. If the fetch arguments can't be resolved from the referenced fields, the fetch is skipped.
 
 **`syncsFieldsOnChange` entry**
 

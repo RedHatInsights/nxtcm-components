@@ -10,7 +10,7 @@ npm workspaces monorepo of shared react component libraries for Red Hat ACM (Adv
 
 1. never make http calls from components. consuming apps own backend communication.
 2. before writing or reviewing code, load the matching doc from the [task routing](#task-routing) list. do not skip this step.
-3. follow [development workflow](docs/agent-rules/development-workflow.md) before finishing changes, including the [verification commands](docs/agent-rules/development-workflow.md#mandatory-validation-checklist).
+3. follow the [development workflow](docs/agent-rules/development-workflow.md) and its [validation guidance](docs/agent-rules/development-workflow.md#mandatory-validation-checklist).
 
 ## layering model
 
@@ -31,7 +31,14 @@ load the matching package overlay when the task is package-specific. load the fo
 
 - `@redhat-cloud-services/nxtcm-dashboard` → `packages/nxtcm-dashboard/src`
 - `@redhat-cloud-services/nxtcm-rosa-hcp-wizard` → `packages/nxtcm-rosa-hcp-wizard/src`
-- `@/*` → repo root. TypeScript, the root Vite config, and Vitest resolve it there (`ct-fixture.ts`, `test-helpers.ts`). Storybook still aliases `@/` to `src/`, and that directory is not in this repo.
+- prefer workspace package aliases for cross-package imports. `@/` points at the repo root in TypeScript and most tooling, but at `src/` in Storybook. See [architecture](docs/architecture.md#path-aliases).
+
+## documentation
+
+- **Leave docs and agent guidance unchanged by default.** Do not create or edit docs just to record what you did. Put implementation summaries, test results, investigations, and follow-ups in the PR or issue.
+- **Update human-facing docs only when asked, or when your change makes existing instructions wrong or leaves readers without information they need to use, contribute to, or release the project.** Update the smallest relevant section. Use package READMEs for consumer setup, Storybook for interactive examples, `CONTRIBUTING.md` for onboarding, and `docs/` for design decisions, runbooks, and manual QA. If no existing page fits, propose a new one before creating it.
+- **Do not add or change agent rules unless explicitly asked.** A one-off workaround, a pattern you followed, or a mistake you fixed is not a new repo rule. If your change makes a path, link, or command in an existing rule stale, update it in the same PR when there’s a clear replacement that preserves what the rule requires. If there’s no clear replacement, flag it for review. When asked to change guidance, put repo-wide rules here, task rules in `docs/agent-rules/`, and local exceptions in the nearest scoped `AGENTS.md`.
+- **Document each fact once.** Search existing docs before writing. Link to code, tests, or config for exact details instead of copying prop tables, CI matrices, or test inventories. Use prose or diagrams to explain a decision, a constraint, how pieces fit together, or where to make a change.
 
 ## task routing
 

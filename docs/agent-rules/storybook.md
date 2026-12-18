@@ -39,10 +39,6 @@ use a stable path-style title: `<Area>/<Category>/<Name>`.
 - **Internal Wizard Connected Fields**: `Internal/Form Elements/Connected Form Elements/<Name>`
 - **Internal Dashboard Components**: `Internal/Dashboard/<Name>`
 
-for package-specific prefixes, check the relevant package overlay:
-- `packages/nxtcm-dashboard/AGENTS.md`
-- `packages/nxtcm-rosa-hcp-wizard/AGENTS.md`
-
 ## required elements
 
 - `tags` array:

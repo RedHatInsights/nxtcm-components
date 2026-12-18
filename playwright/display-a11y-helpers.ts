@@ -3,7 +3,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 /**
  * Display-setting helpers shared by component and E2E accessibility specs.
  *
- * Coverage matrix and documented exceptions: docs/accessibility/display-coverage.md
+ * Accessibility testing and known limitations: docs/accessibility-testing.md
  */
 
 /** WCAG 1.4.10 reference: 1280 CSS px at 400% zoom. */

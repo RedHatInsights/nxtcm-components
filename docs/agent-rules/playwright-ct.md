@@ -136,7 +136,7 @@ await checkAccessibility({ component });
 
 ## display settings (dark theme, reflow, text size, forced colors)
 
-use the helpers in `playwright/display-a11y-helpers.ts` (`setDarkTheme`, `setTextScale`, `REFLOW_VIEWPORT`, `expectNoHorizontalOverflow`, `expectReachable`, `expectFocusIndicator`). to cover a new view under all four conditions, add it to the `views` list in that package's `displayAccessibility.spec.tsx`. coverage matrix, exceptions, and manual checklist: [display-coverage.md](../accessibility/display-coverage.md).
+Use the [shared display helpers](../../playwright/display-a11y-helpers.ts) and add new views to the package's `displayAccessibility.spec.tsx`. See [Accessibility testing](../accessibility-testing.md#display-settings) for display settings, limitations, and manual checks.
 
 ## common pitfalls
 
@@ -144,5 +144,6 @@ use the helpers in `playwright/display-a11y-helpers.ts` (`setDarkTheme`, `setTex
 - **broad locators** like `locator('svg')` — add `data-testid` to the specific element instead.
 - **inline JSX mounts** — add a named `*.gallery.tsx` export and mount its exact gallery ID.
 - **missing `await`** on assertions — playwright assertions are async, always await.
+- **hard-coded Tab keys** — when navigating to buttons or links, use the shared `tabKey` and `shiftTabKey` fixtures instead of literal `Tab` or `Shift+Tab` so the test uses the shortcut configured for its browser project.
 - **testing component from wrong package** — verify import path matches the package the component lives in.
 - **a11y scan during CSS transition** — axe-core flags intermediate opacity as contrast failure. use `getAnimations()` pattern above.

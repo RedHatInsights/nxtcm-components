@@ -27,18 +27,7 @@ npm install @redhat-cloud-services/nxtcm-dashboard
 npm install @redhat-cloud-services/nxtcm-rosa-hcp-wizard
 ```
 
-Make sure your application provides compatible versions of the peer dependencies listed below.
-
-## Peer dependencies and styles
-
-| Package | Peer dependencies | Stylesheet import |
-| --- | --- | --- |
-| `nxtcm-dashboard` | `react`, `react-dom`, `@patternfly/react-core`, `@patternfly/react-icons`, `@patternfly/react-table`, `@patternfly/react-charts`, `@patternfly/widgetized-dashboard` | `import '@redhat-cloud-services/nxtcm-dashboard/index.css';` |
-| `nxtcm-rosa-hcp-wizard` | `react`, `react-dom`, `@patternfly/react-core`, `@patternfly/react-icons`, `@patternfly/react-code-editor`, `@monaco-editor/react`, `monaco-editor` (`<0.55.0`), `monaco-yaml`, `js-yaml` | `import '@redhat-cloud-services/nxtcm-rosa-hcp-wizard/index.css';` |
-
-- Both packages target **React 18** and **PatternFly 6**. Exact version ranges are in each package's `package.json`.
-- Import the package stylesheet once in your application entry point. PatternFly base styles are expected to be loaded by the host application.
-- The wizard requires additional host-app setup (Monaco web workers and a YAML resource generator) before it is rendered — see the [wizard README](packages/nxtcm-rosa-hcp-wizard/README.md#prerequisites).
+Both packages support **React 18 and 19** and use **PatternFly 6**.
 
 ## Documentation
 
@@ -46,10 +35,10 @@ View our live component documentation and examples at:
 
 | Path | Content |
 | --- | --- |
-| **https://redhatinsights.github.io/nxtcm-components/** | Released documentation — matches the latest npm-published version |
+| **https://redhatinsights.github.io/nxtcm-components/** | Release Storybook — built from the latest package release tag |
 | **https://redhatinsights.github.io/nxtcm-components/next/** | Preview documentation — latest `main` branch (unreleased changes) |
 
-The released documentation updates after a successful npm publish. The preview updates on every push to `main`. See [docs/publishing.md](docs/publishing.md) for deployment details.
+Both packages are shown from the same release commit, so the package that wasn't released may show changes not yet published to npm. See the [publishing runbook](docs/publishing.md#storybook-deployment) for deployment details.
 
 ## Contributing
 

@@ -2,15 +2,6 @@
 
 reference for Playwright CT/E2E runs, Istanbul coverage, and common failure modes.
 
-## suite scale (approximate)
-
-| Suite | Command | Scale |
-|-------|---------|-------|
-| Component tests (CT) | `npm run test:ct` | ~849 tests in 63 files |
-| E2E | `npm run test:e2e` | ~45 tests in 2 files |
-| CT + coverage | `npm run test:ct:coverage` | same CT count; slower build |
-| E2E + coverage | `npm run test:e2e:coverage` | same E2E count |
-
 ## configuration files
 
 - `playwright-ct.config.ts` — CT config and gallery server (port 3100)
@@ -18,7 +9,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 - `playwright/shared-config.ts` — settings both configs share (CI retries, workers, reporter)
 - `playwright/vite.config.ts` — CT gallery Vite config: Istanbul plugin loading, path aliases
 - `playwright/istanbul-plugin.cjs` — custom Istanbul/Vite plugin (not `vite-plugin-istanbul` v8+)
-- `ct-fixture.ts` — writes Istanbul JSON after each CT. Only specs that `import { test } from '@/ct-fixture'` run this fixture. Specs that import `@playwright/experimental-ct-react` directly do not (most wizard specs).
+- `playwright/ct-fixture.ts` — captures Istanbul coverage after each component test when the page has coverage data.
 - `playwright/e2e/fixtures.ts` — E2E coverage capture
 - `.nycrc.json` — NYC reporting
 - `.github/workflows/ci.yml` — CI test jobs
@@ -42,7 +33,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 1. Stale Playwright cache — `rm -rf playwright/.cache .nyc_output`
 2. Plugin not in the `playwright/vite.config.ts` (CT) or `vite.e2e.config.ts` (E2E) plugins array
 3. `COVERAGE=true` not set for coverage scripts
-4. The spec does not import `@/ct-fixture`. Coverage JSON is written only by that fixture (`{ auto: true, scope: 'test' }` in `ct-fixture.ts`). A wizard spec that imports `@playwright/experimental-ct-react` can pass with instrumentation on and still leave `.nyc_output/` empty. The CVECard smoke spec does import `@/ct-fixture`.
+4. For CT, check that the spec imports `test` from `@/playwright/ct-fixture`. A spec can pass with instrumentation enabled but leave `.nyc_output/` empty if it bypasses the coverage fixture.
 
 ### Coverage at 0% or 100%
 
@@ -51,7 +42,7 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 
 ### Tests timeout with coverage only
 
-- Istanbul adds build overhead; CT coverage script uses extended timeout in `package.json`
+- Istanbul adds build overhead; compare against the same spec without instrumentation before increasing a timeout.
 - For wizard-heavy specs, consider per-test timeout increases when `COVERAGE=true`
 
 ### Module resolution after rebase
@@ -63,9 +54,4 @@ reference for Playwright CT/E2E runs, Istanbul coverage, and common failure mode
 
 Use `playwright/istanbul-plugin.cjs` (already in repo); official plugin v8+ is ESM-only and incompatible with CT config compilation.
 
-## success criteria (full verification)
-
-- CT without coverage: exit 0
-- E2E without coverage: exit 0
-- Optional coverage: `.nyc_output/` populated, `nyc report` shows reasonable percentages (not all 0% or 100%)
-- CI jobs green for the changed branch
+For coverage runs, verify `.nyc_output/` is populated and use `nyc report` to spot unexpected gaps. See the [agent validation checklist](development-workflow.md#mandatory-validation-checklist) before opening a PR.
