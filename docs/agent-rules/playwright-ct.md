@@ -144,5 +144,6 @@ Use the [shared display helpers](../../playwright/display-a11y-helpers.ts) and a
 - **broad locators** like `locator('svg')` — add `data-testid` to the specific element instead.
 - **inline JSX mounts** — add a named `*.gallery.tsx` export and mount its exact gallery ID.
 - **missing `await`** on assertions — playwright assertions are async, always await.
+- **hard-coded Tab keys** — when navigating to buttons or links, use the shared `tabKey` and `shiftTabKey` fixtures instead of literal `Tab` or `Shift+Tab` so the test uses the shortcut configured for its browser project.
 - **testing component from wrong package** — verify import path matches the package the component lives in.
 - **a11y scan during CSS transition** — axe-core flags intermediate opacity as contrast failure. use `getAnimations()` pattern above.
